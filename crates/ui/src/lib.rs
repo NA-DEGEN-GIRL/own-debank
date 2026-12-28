@@ -2,6 +2,8 @@
 #[cfg(target_os = "android")]
 pub mod android;
 mod backend;
+#[cfg(target_os = "android")]
+mod fonts;
 mod format;
 #[cfg(feature = "mock")]
 pub mod mock;
@@ -65,6 +67,8 @@ pub fn run(data_dir: PathBuf, factory: impl FnOnce(PathBuf, OnChange) -> Arc<dyn
     if cfg!(windows) {
         window.set_font("Malgun Gothic".into());
     }
+    #[cfg(target_os = "android")]
+    fonts::set_fallbacks();
     let backend = factory(data_dir, on_change(window.as_weak()));
     let ui = Rc::new(Ui {
         window: window.as_weak(),
@@ -179,6 +183,12 @@ impl Ui {
                 s.disabled_chains.push(id as u64);
             }
         }));
+        let ui = Rc::downgrade(self);
+        window.global::<Fields>().on_commit(move || {
+            if let Some(ui) = ui.upgrade() {
+                ui.leave_field();
+            }
+        });
         on!(on_save_quicknode, |ui, v: SharedString| {
             if ui.change(|s| s.quicknode_url = v.trim().into()) {
                 ui.with(|s| s.set_new_quicknode(SharedString::new()));
@@ -275,7 +285,6 @@ impl Ui {
 
     /// Looks up ENS names, so it leaves the UI thread.
     fn add_account(&self, input: &str, label: &str) {
-        self.leave_field();
         self.with(|s| {
             s.set_adding(true);
             s.set_account_error(SharedString::new());

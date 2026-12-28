@@ -3875,7 +3875,7 @@ dependencies = [
 
 [[package]]
 name = "odb-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "ruint",
  "serde",
@@ -3886,7 +3886,7 @@ dependencies = [
 
 [[package]]
 name = "odb-engine"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "odb-core",
  "serde",
@@ -3895,7 +3895,7 @@ dependencies = [
 
 [[package]]
 name = "odb-hyperliquid"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "odb-core",
  "serde",
@@ -3904,7 +3904,7 @@ dependencies = [
 
 [[package]]
 name = "odb-lending"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "odb-core",
  "serde",
@@ -3913,7 +3913,7 @@ dependencies = [
 
 [[package]]
 name = "odb-lighter"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "odb-core",
  "serde",
@@ -3922,7 +3922,7 @@ dependencies = [
 
 [[package]]
 name = "odb-liquidity"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "odb-core",
  "serde",
@@ -3931,7 +3931,7 @@ dependencies = [
 
 [[package]]
 name = "odb-ui"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "jni 0.22.5",
  "odb-core",
@@ -3943,7 +3943,7 @@ dependencies = [
 
 [[package]]
 name = "odb-wallet"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "odb-core",
  "serde",
@@ -3952,7 +3952,7 @@ dependencies = [
 
 [[package]]
 name = "odb-yield"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "odb-core",
  "serde",
@@ -4000,7 +4000,7 @@ dependencies = [
 
 [[package]]
 name = "own-debank-android"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "odb-engine",
  "odb-hyperliquid",
@@ -4014,7 +4014,7 @@ dependencies = [
 
 [[package]]
 name = "own-debank-cli"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "odb-core",
  "odb-engine",
@@ -4028,7 +4028,7 @@ dependencies = [
 
 [[package]]
 name = "own-debank-desktop"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "embed-resource",
  "odb-engine",

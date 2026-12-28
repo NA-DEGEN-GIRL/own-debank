@@ -57,12 +57,17 @@ export component IconButton {
     touch := TouchArea { mouse-cursor: pointer; }
 }
 
+/// A soft keyboard holds the word being typed outside the field's text until the field loses the focus.
+export global Fields {
+    callback commit();
+}
+
 export component TextButton {
     in property <string> text;
     in property <bool> primary;
     in property <color> tint: Theme.text;
     in property <bool> enabled: true;
-    callback clicked <=> touch.clicked;
+    callback clicked();
     height: 44px;
     min-width: label.preferred-width + 28px;
     horizontal-stretch: 0;
@@ -83,7 +88,12 @@ export component TextButton {
         horizontal-alignment: center;
         vertical-alignment: center;
     }
-    touch := TouchArea { enabled: root.enabled; mouse-cursor: pointer; }
+    touch := TouchArea {
+        enabled: root.enabled;
+        mouse-cursor: pointer;
+        // First, so that the handler reads the whole text.
+        clicked => { Fields.commit(); root.clicked(); }
+    }
 }
 
 export component Chip {

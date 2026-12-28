@@ -127,7 +127,7 @@ component AccountsPage inherits VerticalLayout {
         TextButton {
             text: State.adding ? "확인하는 중" : "추가";
             primary: true;
-            enabled: !State.adding && State.new-address != "";
+            enabled: !State.adding; // not by the text, which may still be with the keyboard
             clicked => { State.add-account(State.new-address, State.new-label); }
         }
         Hint { text: "주소로 공개 정보만 읽습니다. 개인 키나 서명은 쓰지 않습니다."; }
@@ -253,7 +253,6 @@ component SettingsPage inherits VerticalLayout {
         TextButton {
             text: "토큰 추가";
             primary: true;
-            enabled: State.new-token != "";
             clicked => { State.add-token(State.new-token-chain, State.new-token); }
         }
     }
