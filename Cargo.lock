@@ -3874,8 +3874,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "odb-arcus"
+version = "0.1.2"
+dependencies = [
+ "odb-core",
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "odb-core"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "ruint",
  "serde",
@@ -3886,7 +3895,7 @@ dependencies = [
 
 [[package]]
 name = "odb-engine"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "odb-core",
  "serde",
@@ -3895,7 +3904,7 @@ dependencies = [
 
 [[package]]
 name = "odb-hyperliquid"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "odb-core",
  "serde",
@@ -3904,7 +3913,7 @@ dependencies = [
 
 [[package]]
 name = "odb-lending"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "odb-core",
  "serde",
@@ -3913,7 +3922,7 @@ dependencies = [
 
 [[package]]
 name = "odb-lighter"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "odb-core",
  "serde",
@@ -3922,7 +3931,7 @@ dependencies = [
 
 [[package]]
 name = "odb-liquidity"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "odb-core",
  "serde",
@@ -3931,7 +3940,7 @@ dependencies = [
 
 [[package]]
 name = "odb-ui"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "jni 0.22.5",
  "odb-core",
@@ -3943,7 +3952,7 @@ dependencies = [
 
 [[package]]
 name = "odb-wallet"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "odb-core",
  "serde",
@@ -3952,7 +3961,7 @@ dependencies = [
 
 [[package]]
 name = "odb-yield"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "odb-core",
  "serde",
@@ -4000,8 +4009,9 @@ dependencies = [
 
 [[package]]
 name = "own-debank-android"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
+ "odb-arcus",
  "odb-engine",
  "odb-hyperliquid",
  "odb-lending",
@@ -4014,8 +4024,9 @@ dependencies = [
 
 [[package]]
 name = "own-debank-cli"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
+ "odb-arcus",
  "odb-core",
  "odb-engine",
  "odb-hyperliquid",
@@ -4028,9 +4039,10 @@ dependencies = [
 
 [[package]]
 name = "own-debank-desktop"
-version = "0.1.1"
+version = "0.1.2"
 dependencies = [
  "embed-resource",
+ "odb-arcus",
  "odb-engine",
  "odb-hyperliquid",
  "odb-lending",

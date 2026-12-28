@@ -4,7 +4,7 @@ members = ["crates/*", "apps/*"]
 exclude = ["prototypes"]
 
 [workspace.package]
-version = "0.1.1"
+version = "0.1.2"
 edition = "2024"
 rust-version = "1.92"
 publish = false
@@ -14,6 +14,7 @@ odb-core = { path = "crates/core" }
 odb-wallet = { path = "crates/wallet" }
 odb-hyperliquid = { path = "crates/hyperliquid" }
 odb-lighter = { path = "crates/lighter" }
+odb-arcus = { path = "crates/arcus" }
 odb-lending = { path = "crates/lending" }
 odb-liquidity = { path = "crates/liquidity" }
 odb-yield = { path = "crates/yield" }

@@ -7,7 +7,7 @@ No web view, async runtime, database or background service. Read-only: addresses
 |---|---|
 | `crates/core` | Model, HTTP with host budgets, RPC pool, ABI helpers, chains, disk cache, `Source` / `PriceSource` traits |
 | `crates/wallet` | Embedded token list, balance scanner, native coins, prices, ENS |
-| `crates/hyperliquid`, `crates/lighter` | HyperCore; Lighter Core and Robinhood deployments |
+| `crates/hyperliquid`, `crates/lighter`, `crates/arcus` | HyperCore; Lighter Core and Robinhood deployments; Arcus perps |
 | `crates/lending` | Aave v3 family, Aave v4, Compound v3, Morpho, Euler, Fluid |
 | `crates/liquidity` | Uniswap v3 family incl. farms, Uniswap v4, Curve/Convex, Pendle |
 | `crates/yield` | Staking/yield tokens, ERC-4626, withdrawal queues, Merkl, optional Zerion |
@@ -19,7 +19,7 @@ No web view, async runtime, database or background service. Read-only: addresses
 
 1. At launch draw the cached snapshot first, then refresh. Every source and the prices refresh, fail and are timestamped independently.
 2. Unknown is never zero. A failed part keeps its old value and old `as_of`.
-3. Amounts come from sources; prices come from the price service. Source prices are used for assets it cannot know (HL, Lighter) or as fallback.
+3. Amounts come from sources; prices come from the price service. Source prices are used for assets it cannot know (HL, Lighter, Arcus) or as fallback.
 4. No double counting: a source lists every receipt, debt or duplicate token it accounts for in `Snapshot::claimed`; the engine hides those wallet rows. Perp PnL is already in the equity holding; `Perp` rows are display only.
 5. Error texts carry the host only, never a URL (user RPC URLs hold an API key).
 6. Each adapter reads all of its sub-calls at one block where the RPC allows it.

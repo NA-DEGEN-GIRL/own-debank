@@ -16,6 +16,18 @@ impl Address {
         format!("{}…{}", &s[..6], &s[38..])
     }
 }
+impl Address {
+    /// Mixed-case form of EIP-55, which wallets and explorers can check for typing errors.
+    pub fn checksum(&self) -> String {
+        let plain = self.to_string();
+        let hash = crate::abi::keccak(&plain.as_bytes()[2..]);
+        let digit = |(i, c): (usize, char)| {
+            let nibble = hash[i / 2] >> (4 * (1 - i % 2)) & 15;
+            if nibble > 7 { c.to_ascii_uppercase() } else { c }
+        };
+        "0x".chars().chain(plain[2..].chars().enumerate().map(digit)).collect()
+    }
+}
 impl fmt::Display for Address {
     /// Lowercase hex with 0x.
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {

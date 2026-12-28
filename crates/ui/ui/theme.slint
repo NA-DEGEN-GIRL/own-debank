@@ -25,6 +25,7 @@ export global Icons {
     out property <string> up: "M6 15 L12 9 L18 15";
     out property <string> close: "M6 6 L18 18 M18 6 L6 18";
     out property <string> link: "M14 5 H19 V10 M19 5 L10 14 M11 6 H5 V19 H18 V13";
+    out property <string> grip: "M5 9 H19 M5 15 H19";
     out property <string> check: "M5 12 L10 17 L19 7";
 }
 
@@ -136,27 +137,6 @@ export component Tag {
         padding-left: 6px;
         padding-right: 6px;
         Text { text: root.text; color: root.tint; font-size: 11px; vertical-alignment: center; }
-    }
-}
-
-export component Badge {
-    in property <string> text;
-    in property <color> tint;
-    in property <length> size: 34px;
-    in property <bool> square;
-    width: root.size;
-    height: root.size;
-    Rectangle {
-        border-radius: root.square ? root.size * 0.28 : root.size / 2;
-        background: root.tint;
-    }
-    Text {
-        text: root.text;
-        color: white;
-        font-size: root.size * 0.38;
-        font-weight: 700;
-        horizontal-alignment: center;
-        vertical-alignment: center;
     }
 }
 

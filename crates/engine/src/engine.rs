@@ -710,7 +710,7 @@ impl State {
 
 /// Fast exchanges with their own balances: shown first, and independent of chain settings.
 fn is_venue(id: &str) -> bool {
-    id.starts_with("hyperliquid") || id.starts_with("lighter")
+    ["hyperliquid", "lighter", "arcus"].iter().any(|v| id.starts_with(v))
 }
 fn build_ctx(http: &Arc<Http>, store: &Store, s: &Settings, derive: UrlDeriver) -> Ctx {
     Ctx {

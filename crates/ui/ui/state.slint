@@ -1,7 +1,7 @@
 import { Tone } from "theme.slint";
 
-export enum RowKind { hero, chips, empty, card, columns, section, token, perp, link, more, note, footer }
-export enum Page { none, accounts, sources, settings }
+export enum RowKind { hero, chips, empty, card, columns, section, token, part, contract, perp, link, more, note, footer }
+export enum Page { none, accounts, sources, settings, token }
 
 export struct PerpCells { size: string, notional: string, entry: string, mark: string, liquidation: string, funding: string }
 
@@ -18,20 +18,23 @@ export struct Row {
     change: string,
     note: string,
     tag: string,
-    badge: string,
-    color: color,
     tone: Tone,
     change-tone: Tone,
     note-tone: Tone,
     tag-tone: Tone,
+    /// The token is held by several accounts, and a tap lists them.
+    foldable: bool,
     expanded: bool,
     /// Last row of its card.
     last: bool,
     perp: PerpCells,
+    /// Where a token lives. The contract is empty for a coin of the chain itself, and both are for a balance inside an exchange.
+    chain: string,
+    contract: string,
 }
 
 /// `label` is what is shown, `name` what the user typed.
-export struct AccountItem { address: string, sub: string, label: string, name: string, badge: string, color: color, enabled: bool, selected: bool }
+export struct AccountItem { address: string, sub: string, label: string, name: string, enabled: bool, selected: bool }
 export struct ChainItem { id: int, name: string, value: string, on: bool }
 export struct SourceItem { title: string, sub: string, problem: string, tone: Tone }
 export struct TokenItem { id: string, title: string }
@@ -40,9 +43,13 @@ export struct TokenItem { id: string, title: string }
 export global State {
     in-out property <Page> page;
     in-out property <int> tab;
+    /// Shown by `Page.token`.
+    in-out property <Row> token;
     in-out property <length> chips-x;
     in-out property <bool> wide;
     in property <bool> mobile;
+    /// The main list is scrolling or came to rest only just now.
+    in-out property <bool> list-moving;
 
     in property <[Row]> rows;
     in property <string> account-title;
@@ -104,6 +111,8 @@ export global State {
     callback add-account(string, string);
     callback save-account(address: string, label: string, enabled: bool);
     callback remove-account(string);
+    /// The place counts from 0 and leaves out the "all accounts" row.
+    callback move-account(address: string, place: int);
     callback set-chain(int, bool);
     callback save-quicknode(string);
     callback save-zerion(string);

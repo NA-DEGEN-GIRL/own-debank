@@ -1,8 +1,8 @@
 import { ListView } from "std-widgets.slint";
-import { Fields, Theme, Icon, Icons, IconButton, Badge } from "theme.slint";
+import { Fields, Theme, Icon, Icons, IconButton } from "theme.slint";
 import { State, Page, RowKind } from "state.slint";
 import { Hero, RowView } from "rows.slint";
-import { Sheet } from "sheets.slint";
+import { Sheet, TokenCard } from "sheets.slint";
 
 export { Fields, State, Theme }
 
@@ -153,6 +153,7 @@ export component App inherits Window {
                     vertical-stretch: 1;
                     horizontal-scrollbar-policy: always-off;
                     vertical-scrollbar-policy: State.mobile ? ScrollBarPolicy.always-off : ScrollBarPolicy.as-needed;
+                    changed content-y => { State.list-moving = true; rest.restart(); }
                     for row in State.rows: RowView { item: row; }
                 }
                 if !root.wide: Rectangle {
@@ -163,6 +164,8 @@ export component App inherits Window {
                 }
             }
         }
+        // Longer than the 100 ms by which Slint delays a press on a list.
+        rest := Timer { interval: 150ms; running: State.list-moving; triggered => { State.list-moving = false; } }
         // Does not move anything when it appears.
         if State.refreshing: Rectangle {
             x: 0;
@@ -171,6 +174,7 @@ export component App inherits Window {
             height: 2px;
             background: Theme.accent;
         }
-        if State.page != Page.none: Sheet { close => { root.close-page(); } }
+        if State.page == Page.token: TokenCard { close => { root.close-page(); } }
+        if State.page != Page.none && State.page != Page.token: Sheet { close => { root.close-page(); } }
     }
 }

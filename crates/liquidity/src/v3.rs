@@ -376,7 +376,8 @@ fn reward(d: &Deployment, amount: U256) -> Holding {
         Farm::MasterChef(_, cake) => ("CAKE", TokenRef::new(d.chain, addr(cake)), "파밍 보상"),
         Farm::AerodromeGauges => ("AERO", TokenRef::new(8453, addr(AERO_OLD)), "게이지 보상"),
         _ if d.chain == 8453 => ("AERO", TokenRef::new(8453, addr(AERO)), "게이지 보상"),
-        _ => ("xAERO", TokenRef::new(8453, addr(AERO)), "게이지 보상 · Base AERO로 1:1 상환"),
+        // Named like the token it refers to, whose address can be looked up.
+        _ => ("AERO", TokenRef::new(8453, addr(AERO)), "게이지 보상 · xAERO로 지급, Base AERO로 1:1 상환"),
     };
     Holding::token(symbol, Role::Reward, units(amount, 18), token).note(note)
 }

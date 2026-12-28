@@ -1,6 +1,6 @@
 import { AboutSlint, LineEdit, ScrollView } from "std-widgets.slint";
-import { Theme, Tone, Icon, Icons, IconButton, TextButton, Chip, Tag, Badge, Toggle } from "theme.slint";
-import { State, Page, AccountItem } from "state.slint";
+import { Theme, Tone, Icon, Icons, IconButton, TextButton, Chip, Tag, Toggle } from "theme.slint";
+import { State, Page, Row, AccountItem } from "state.slint";
 
 component Heading inherits Text {
     font-size: 13px;
@@ -41,21 +41,43 @@ component PasteField inherits HorizontalLayout {
     }
 }
 
+/// Rows of the account list have one height while none is open for editing, so a place is a matter of arithmetic.
+global AccountList {
+    out property <length> row: 60px;
+    out property <length> gap: 8px;
+    out property <length> step: row + gap;
+    out property <length> grip: 40px;
+    /// With several accounts the first row stands for all of them and stays where it is.
+    out property <bool> movable: State.accounts.length > 1 && State.editing == "";
+}
+
 component AccountRow {
     in property <AccountItem> item;
+    /// Being dragged: drawn above the list.
+    in property <bool> lifted;
+    /// Drawn off its place, to make room for the row being dragged.
+    in property <length> shift;
+    property <length> offset: root.shift;
+    in property <duration> glide;
+    animate offset { duration: root.glide; easing: ease-out; }
     property <bool> open: item.address != "" && State.editing == item.address;
     property <bool> confirming;
     callback done();
+    // Not taken from the box by itself, because the box sets its y.
+    min-height: box.min-height;
     preferred-height: box.preferred-height;
     Rectangle {
+        y: root.offset;
+        height: 100%;
         border-radius: 12px;
-        background: Theme.card;
-        border-width: item.selected ? 1px : 0px;
+        background: root.lifted ? Theme.raised : Theme.card;
+        border-width: item.selected || root.lifted ? 1px : 0px;
         border-color: Theme.accent;
     }
     box := VerticalLayout {
+        y: root.offset;
         Rectangle {
-            height: 60px;
+            height: AccountList.row;
             TouchArea {
                 mouse-cursor: pointer;
                 clicked => { State.select-account(item.address); root.done(); }
@@ -64,7 +86,6 @@ component AccountRow {
                 padding-left: 14px;
                 padding-right: 6px;
                 spacing: 10px;
-                VerticalLayout { alignment: center; Badge { text: item.badge; tint: item.color; } }
                 VerticalLayout {
                     alignment: center;
                     horizontal-stretch: 1;
@@ -82,6 +103,11 @@ component AccountRow {
                             State.editing = root.open ? "" : item.address;
                         }
                     }
+                }
+                // `Sheet` lays the touch area over it.
+                if item.address != "" && State.accounts.length > 1: Rectangle {
+                    width: AccountList.grip - parent.spacing;
+                    if AccountList.movable: Icon { commands: Icons.grip; tint: root.lifted ? Theme.text : Theme.dim; }
                 }
             }
         }
@@ -117,8 +143,19 @@ component AccountRow {
 
 component AccountsPage inherits VerticalLayout {
     callback done();
-    spacing: 8px;
-    for a in State.accounts: AccountRow { item: a; done => { root.done(); } }
+    in property <int> from;
+    in property <int> to;
+    spacing: AccountList.gap;
+    for a[i] in State.accounts: AccountRow {
+        item: a;
+        opacity: i == root.from ? 0 : 1;
+        shift: root.from < 0 || i == root.from ? 0px
+            : i > root.from && i <= root.to ? -AccountList.step
+            : i < root.from && i >= root.to ? AccountList.step : 0px;
+        // The drop puts the rows in their new order at once.
+        glide: root.from < 0 ? 0ms : 140ms;
+        done => { root.done(); }
+    }
     Panel {
         Text { text: "계정 추가"; color: Theme.text; font-weight: 700; }
         PasteField { placeholder: "0x 주소 또는 ENS 이름"; text <=> State.new-address; enabled: !State.adding; }
@@ -277,6 +314,34 @@ export component Sheet inherits Rectangle {
     width: 100%;
     height: 100%;
     callback close();
+
+    /// Index of the account row being dragged, or -1, and where it would land.
+    property <int> from: -1;
+    property <int> to: clamp(round(root.lifted-y / AccountList.step), 1, State.accounts.length - 1);
+    /// Pointer in the visible part of the list, and the point where it holds the row.
+    property <length> pointer;
+    property <length> hold;
+    /// Where the pointer went down. Without a real move from there nothing scrolls and nothing changes its place.
+    property <length> pressed-at;
+    property <bool> moved;
+    property <length> lifted-y: clamp(root.pointer - root.hold - scroll.content-y, AccountList.step, (State.accounts.length - 1) * AccountList.step);
+    property <int> count: State.accounts.length;
+    changed count => { root.from = -1; }
+    Timer {
+        // Near an edge the list scrolls on by itself.
+        property <length> top: min(48px, root.pressed-at);
+        property <length> bottom: max(scroll.visible-height - 48px, root.pressed-at);
+        property <length> by: clamp(root.pointer < top ? (top - root.pointer) / 4 : root.pointer > bottom ? (bottom - root.pointer) / 4 : 0px, -12px, 12px);
+        /// Shows the last row; what follows the rows is no place to drop on.
+        property <length> rows-end: max(min(0px, scroll.visible-height - scroll.content-height), min(0px, scroll.visible-height - State.accounts.length * AccountList.step));
+        interval: 16ms;
+        running: root.from >= 0 && root.moved && self.by != 0;
+        triggered => {
+            scroll.content-y = self.by > 0 ? min(scroll.content-y + self.by, 0px)
+                : max(scroll.content-y + self.by, min(scroll.content-y, self.rows-end));
+        }
+    }
+
     TouchArea { clicked => { root.close(); } }
     Rectangle { background: #000000a0; }
     panel := Rectangle {
@@ -302,7 +367,7 @@ export component Sheet inherits Rectangle {
                     IconButton { icon: Icons.close; label: "닫기"; clicked => { root.close(); } }
                 }
             }
-            ScrollView {
+            scroll := ScrollView {
                 horizontal-scrollbar-policy: always-off;
                 content-width: self.width;
                 VerticalLayout {
@@ -310,10 +375,103 @@ export component Sheet inherits Rectangle {
                     padding-top: 0;
                     padding-bottom: 24px;
                     alignment: start;
-                    if State.page == Page.accounts: AccountsPage { done => { root.close(); } }
+                    if State.page == Page.accounts: AccountsPage { from: root.from; to: root.to; done => { root.close(); } }
                     if State.page == Page.sources: SourcesPage { }
                     if State.page == Page.settings: SettingsPage { }
                 }
+            }
+        }
+        // Not inside the ScrollView, which would take a vertical drag for scrolling.
+        if State.page == Page.accounts && AccountList.movable: Rectangle {
+            y: scroll.absolute-position.y - panel.absolute-position.y;
+            height: scroll.height;
+            clip: true;
+            for a[i] in State.accounts: grip := TouchArea {
+                x: parent.width - 12px - 6px - self.width;
+                y: i * AccountList.step + scroll.content-y;
+                width: AccountList.grip;
+                height: AccountList.row;
+                enabled: a.address != "";
+                mouse-cursor: root.from >= 0 ? grabbing : grab;
+                pointer-event(e) => {
+                    if e.kind == PointerEventKind.down && e.button == PointerEventButton.left {
+                        root.pointer = self.y + self.mouse-y;
+                        root.pressed-at = root.pointer;
+                        root.moved = false;
+                        root.hold = self.mouse-y;
+                        root.from = i;
+                    } else if e.kind == PointerEventKind.up && root.from == i {
+                        if root.moved && root.to != i { State.move-account(a.address, root.to - 1); }
+                        root.from = -1;
+                    } else if e.kind == PointerEventKind.cancel {
+                        root.from = -1;
+                    }
+                }
+                moved => {
+                    root.pointer = self.y + self.mouse-y;
+                    if abs(root.pointer - root.pressed-at) > 6px { root.moved = true; }
+                }
+            }
+            if root.from >= 0: AccountRow {
+                x: 12px;
+                y: root.lifted-y + scroll.content-y;
+                width: parent.width - 24px;
+                height: AccountList.row;
+                item: State.accounts[root.from];
+                lifted: true;
+            }
+        }
+    }
+}
+
+/// Contract address of the tapped token.
+export component TokenCard inherits Rectangle {
+    width: 100%;
+    height: 100%;
+    callback close();
+    property <Row> token: State.token;
+    property <bool> copied;
+    TouchArea { clicked => { root.close(); } }
+    Rectangle { background: #000000a0; }
+    // Slint copies only out of a text field.
+    source := TextInput { width: 0; height: 0; opacity: 0; read-only: true; text: root.token.contract; }
+    Rectangle {
+        width: min(root.width - 24px, 440px);
+        height: body.preferred-height;
+        y: State.wide ? (root.height - self.height) / 2 : root.height - self.height - 12px;
+        border-radius: 16px;
+        background: Theme.card;
+        TouchArea { }
+        body := VerticalLayout {
+            padding: 16px;
+            spacing: 14px;
+            HorizontalLayout {
+                spacing: 10px;
+                VerticalLayout {
+                    alignment: center;
+                    horizontal-stretch: 1;
+                    min-width: 0;
+                    Text { text: root.token.title; color: Theme.text; font-size: 16px; font-weight: 700; overflow: elide; }
+                    if root.token.chain != "": Text { text: root.token.chain; color: Theme.dim; font-size: 12px; overflow: elide; }
+                }
+                IconButton { icon: Icons.close; label: "닫기"; clicked => { root.close(); } }
+            }
+            if root.token.contract != "": VerticalLayout {
+                spacing: 4px;
+                Text { text: "컨트랙트 주소"; color: Theme.dim; font-size: 12px; }
+                Text { text: root.token.contract; color: Theme.text; font-size: 15px; wrap: char-wrap; }
+            }
+            if root.token.contract != "": TextButton {
+                text: root.copied ? "복사했습니다" : "주소 복사";
+                primary: true;
+                clicked => {
+                    source.select-all();
+                    source.copy();
+                    root.copied = true;
+                }
+            }
+            if root.token.contract == "": Hint {
+                text: root.token.chain != "" ? "체인의 네이티브 코인이라 컨트랙트 주소가 없습니다." : "컨트랙트 주소 정보가 없는 항목입니다.";
             }
         }
     }

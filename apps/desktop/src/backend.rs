@@ -7,6 +7,7 @@ pub fn start(data_dir: PathBuf, on_change: OnChange) -> Arc<dyn Backend> {
     let sources = [
         odb_hyperliquid::sources(),
         odb_lighter::sources(),
+        odb_arcus::sources(),
         odb_wallet::sources(),
         odb_lending::sources(),
         odb_liquidity::sources(),

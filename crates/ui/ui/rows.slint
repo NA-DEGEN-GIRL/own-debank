@@ -1,4 +1,4 @@
-import { Theme, Tone, Icon, Icons, Chip, Tag, Badge, TextButton } from "theme.slint";
+import { Theme, Tone, Icon, Icons, Chip, Tag, TextButton } from "theme.slint";
 import { State, Row, RowKind, Page } from "state.slint";
 
 export component Hero {
@@ -126,7 +126,6 @@ component CardRow inherits HorizontalLayout {
     padding-left: 14px;
     padding-right: 12px;
     spacing: 10px;
-    VerticalLayout { alignment: center; Badge { text: item.badge; tint: item.color; square: true; } }
     VerticalLayout {
         alignment: center;
         spacing: 2px;
@@ -188,7 +187,6 @@ component TokenRow inherits HorizontalLayout {
     padding-left: 14px;
     padding-right: 14px;
     spacing: 10px;
-    VerticalLayout { alignment: center; Badge { text: item.badge; tint: item.color; size: 30px; } }
     VerticalLayout {
         alignment: center;
         spacing: 2px;
@@ -199,6 +197,7 @@ component TokenRow inherits HorizontalLayout {
             spacing: 6px;
             Text { text: item.title; color: Theme.text; font-weight: 600; overflow: elide; vertical-alignment: center; min-width: 0; }
             if item.tag != "": Tag { text: item.tag; tint: Theme.tone(item.tag-tone); }
+            if item.foldable: VerticalLayout { alignment: center; Icon { commands: item.expanded ? Icons.up : Icons.down; width: 16px; height: 16px; } }
             Rectangle { horizontal-stretch: 1; }
         }
         if !root.wide || item.sub != "": Text {
@@ -226,11 +225,33 @@ component TokenRow inherits HorizontalLayout {
     }
 }
 
+/// What one account holds of the token above, in the same columns.
+component PartRow inherits HorizontalLayout {
+    in property <Row> item;
+    in property <bool> wide;
+    padding-left: 14px;
+    padding-right: 14px;
+    spacing: 10px;
+    HorizontalLayout {
+        horizontal-stretch: 3;
+        min-width: 0;
+        preferred-width: 0;
+        padding-left: 16px;
+        Text { text: item.title; color: Theme.dim; font-size: 13px; overflow: elide; vertical-alignment: center; min-width: 0; }
+    }
+    if root.wide: Column { }
+    if root.wide: Column { horizontal-stretch: 1; min-width: 64px; }
+    if root.wide: Column { text: item.amount; }
+    if root.wide: Column { text: item.value; color: Theme.tone(item.tone); }
+    // Figures are never cut; a long name gives way.
+    if !root.wide: Text { text: item.amount; color: Theme.dim; font-size: 13px; vertical-alignment: center; horizontal-stretch: 0; }
+    if !root.wide: Text { text: item.value; color: Theme.tone(item.tone); font-size: 13px; vertical-alignment: center; horizontal-stretch: 0; }
+}
+
 component ColumnsRow inherits HorizontalLayout {
     padding-left: 14px;
     padding-right: 14px;
     spacing: 10px;
-    Rectangle { width: 30px; }
     Column { text: "자산"; font-size: 11px; horizontal-alignment: left; horizontal-stretch: 3; }
     Column { text: "가격"; font-size: 11px; }
     Column { text: "24시간"; font-size: 11px; horizontal-stretch: 1; min-width: 64px; }
@@ -244,7 +265,16 @@ export component RowView {
     /// Room for one column per figure. A phone on its side has two panes but not this.
     property <bool> table: self.width >= 680px;
     property <bool> in-card: item.kind != RowKind.hero && item.kind != RowKind.chips && item.kind != RowKind.empty && item.kind != RowKind.footer;
-    property <bool> clickable: item.kind == RowKind.card || item.kind == RowKind.link || item.kind == RowKind.more;
+    property <bool> clickable: item.kind == RowKind.card || item.kind == RowKind.link || item.kind == RowKind.more
+        || item.kind == RowKind.token || item.kind == RowKind.contract;
+    function activate() {
+        if item.kind == RowKind.contract || (item.kind == RowKind.token && !item.foldable) {
+            State.token = item;
+            State.page = Page.token;
+        } else {
+            State.tap(item.id);
+        }
+    }
     /// Starts a new card.
     property <bool> first: item.kind == RowKind.card || item.kind == RowKind.more;
     property <length> gap: root.first ? 10px : 0px;
@@ -256,6 +286,8 @@ export component RowView {
         : item.kind == RowKind.columns ? (root.table ? 28px : 0px)
         : item.kind == RowKind.section ? 46px
         : item.kind == RowKind.token ? 56px
+        : item.kind == RowKind.part ? 34px
+        : item.kind == RowKind.contract ? 44px
         : item.kind == RowKind.perp ? (root.table ? 82px : 122px)
         : item.kind == RowKind.link ? 46px
         : item.kind == RowKind.more ? 56px
@@ -299,14 +331,19 @@ export component RowView {
             touch := TouchArea {
                 enabled: root.clickable;
                 mouse-cursor: pointer;
-                clicked => { State.tap(item.id); }
+                // On a phone a touch that stops the moving list is not meant for the row under it.
+                property <bool> stopped-list;
+                pointer-event(e) => {
+                    if e.kind == PointerEventKind.down { self.stopped-list = State.mobile && State.list-moving; }
+                }
+                clicked => { if !self.stopped-list { root.activate(); } }
             }
             if root.clickable: Rectangle {
                 accessible-role: button;
                 accessible-label: item.title;
-                accessible-expandable: item.kind == RowKind.card;
+                accessible-expandable: item.kind == RowKind.card || item.foldable;
                 accessible-expanded: item.expanded;
-                accessible-action-default => { State.tap(item.id); }
+                accessible-action-default => { root.activate(); }
             }
             if item.kind == RowKind.section || item.kind == RowKind.link || item.kind == RowKind.columns: Rectangle {
                 y: 0;
@@ -317,6 +354,16 @@ export component RowView {
             if item.kind == RowKind.columns: ColumnsRow { }
             if item.kind == RowKind.section: SectionRow { item: item; }
             if item.kind == RowKind.token: TokenRow { item: item; wide: root.table; }
+            if item.kind == RowKind.part: PartRow { item: item; wide: root.table; }
+            if item.kind == RowKind.contract: Text {
+                x: 30px;
+                width: parent.width - 44px;
+                text: "컨트랙트 주소 " + item.sub;
+                color: Theme.accent;
+                font-size: 13px;
+                overflow: elide;
+                vertical-alignment: center;
+            }
             if item.kind == RowKind.perp: PerpRow { item: item; wide: root.table; }
             if item.kind == RowKind.link || item.kind == RowKind.more: Text {
                 text: item.title;

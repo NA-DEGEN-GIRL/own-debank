@@ -11,6 +11,8 @@ const LIMITS: &[(&str, f64)] = &[
     ("api.hyperliquid.xyz", 1100.0),
     ("mainnet.zklighter.elliot.ai", 50.0),
     ("api.rh.lighter.xyz", 50.0),
+    // An account costs 2 of its 1500.
+    ("api.arcus.xyz", 700.0),
     ("api.dexscreener.com", 240.0),
     ("api.coingecko.com", 5.0),
     ("api.morpho.org", 120.0),

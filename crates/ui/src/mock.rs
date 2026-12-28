@@ -175,7 +175,9 @@ fn row(symbol: &str, role: Role, chain: u64, amount: f64, price: Option<f64>, ch
         chain: (chain != 0).then_some(chain),
         token: (chain != 0).then(|| {
             let mut address = Address::ZERO;
-            symbol.bytes().zip(&mut address.0).for_each(|(b, a)| *a = b);
+            if odb_core::chains::chain(chain).is_none_or(|c| c.native != symbol) {
+                symbol.bytes().zip(&mut address.0).for_each(|(b, a)| *a = b);
+            }
             TokenRef::new(chain, address)
         }),
         amount,

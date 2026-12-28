@@ -1,8 +1,8 @@
 //! Flattens the portfolio into the rows of the one virtual list.
 use crate::{PerpCells, Row, RowKind, Tone, format::{self, Money}};
-use odb_core::{Kind, Perp, Role, TokenRef, chains::chain_name};
+use odb_core::{Address, Kind, Perp, Role, TokenRef, chains::chain_name};
 use odb_engine::{GroupView, PortfolioView, RowView, SectionView};
-use slint::{Color, SharedString};
+use slint::SharedString;
 use std::collections::{HashMap, HashSet};
 
 const WALLET: &str = "wallet";
@@ -35,6 +35,8 @@ pub struct Folds {
     /// Cards switched away from their default state on a tab.
     flipped: HashSet<(Tab, String)>,
     show_small: bool,
+    /// Tokens whose accounts are listed.
+    tokens: HashSet<String>,
 }
 
 pub enum Action {
@@ -50,6 +52,12 @@ impl Folds {
                 let key = (tab, g.to_owned());
                 if !self.flipped.remove(&key) {
                     self.flipped.insert(key);
+                }
+                Action::Changed
+            }
+            Some(("token", t)) => {
+                if !self.tokens.remove(t) {
+                    self.tokens.insert(t.to_owned());
                 }
                 Action::Changed
             }
@@ -154,7 +162,7 @@ impl Context<'_> {
             if self.view.refreshing { ("불러오는 중", "처음 조회는 조금 걸립니다.") } else { ("아직 데이터가 없습니다", "새로고침을 눌러 주세요.") }
         } else {
             match self.tab {
-                Tab::Exchange => ("거래소 포지션이 없습니다", "Hyperliquid, Lighter 등의 포지션이 여기에 나옵니다."),
+                Tab::Exchange => ("거래소 포지션이 없습니다", "Hyperliquid, Lighter, Arcus 등의 포지션이 여기에 나옵니다."),
                 Tab::Defi => ("DeFi 포지션이 없습니다", "예치, 대출, 유동성 포지션이 여기에 나옵니다."),
                 _ => ("표시할 자산이 없습니다", ""),
             }
@@ -198,8 +206,6 @@ impl Context<'_> {
             note: format!("{sep}{note}").into(),
             note_tone,
             tag: if g.stale { format::age(self.now, g.as_of).into() } else { Default::default() },
-            badge: initial(&g.name),
-            color: color_of(&g.id),
             tone,
             expanded: open,
             last: !open,
@@ -225,18 +231,19 @@ impl Context<'_> {
         out.extend(self.stale_note(g));
         out.push(Row { kind: RowKind::Columns, id: "columns".into(), ..Default::default() });
         let (main, rest): (Vec<_>, Vec<_>) =
-            merge_tokens(&g.sections).into_iter().partition(|(r, _)| !r.excluded && r.usd.is_some_and(|u| u >= self.hide_small));
+            merge_tokens(&g.sections).into_iter().partition(|h| !h.row.excluded && h.row.usd.is_some_and(|u| u >= self.hide_small));
+        let several = g.sections.iter().any(|s| s.account != g.sections[0].account);
         let limit = if self.tab == Tab::All { OVERVIEW_TOKENS } else { usize::MAX };
-        out.extend(main.iter().take(limit).map(|(r, account)| self.token(&g.id, r, account)));
+        main.iter().take(limit).for_each(|h| self.held(h, several, out));
         let link = |id: &str, title: String| Row { kind: RowKind::Link, id: id.into(), title: title.into(), ..Default::default() };
         if main.len() > limit {
             out.push(link("all:wallet", format!("지갑 토큰 {}개 모두 보기", main.len() + rest.len())));
         } else if !rest.is_empty() {
-            let unknown = rest.iter().filter(|(r, _)| r.excluded).count();
+            let unknown = rest.iter().filter(|h| h.row.excluded).count();
             let small = rest.len() - unknown;
             let mut parts = Vec::new();
             if small > 0 {
-                let sum = rest.iter().filter(|(r, _)| !r.excluded).filter_map(|(r, _)| r.usd).sum();
+                let sum = rest.iter().filter(|h| !h.row.excluded).filter_map(|h| h.row.usd).sum();
                 parts.push(format!("소액 {small}개 ({})", self.money.value(sum)));
             }
             if unknown > 0 {
@@ -245,11 +252,49 @@ impl Context<'_> {
             let verb = if self.folds.show_small { "접기" } else { "보기" };
             out.push(link("small:tokens", format!("{} {verb}", parts.join(", "))));
             if self.folds.show_small {
-                out.extend(rest.iter().map(|(r, account)| self.token(&g.id, r, account)));
+                rest.iter().for_each(|h| self.held(h, several, out));
             }
         }
         if let Some(r) = out.last_mut() {
             r.last = true;
+        }
+    }
+
+    /// A wallet token, and below it what each account holds once it is opened.
+    fn held(&self, h: &Held, several: bool, out: &mut Vec<Row>) {
+        let (Some(token), 2..) = (h.row.token, h.parts.len()) else {
+            out.push(self.token(WALLET, &h.row, if several { &h.parts[0].0 } else { "" }));
+            return;
+        };
+        let expanded = self.folds.tokens.contains(&token.to_string());
+        let row = self.token(WALLET, &h.row, &format!("계정 {}개", h.parts.len()));
+        let link = Row {
+            kind: RowKind::Contract,
+            id: format!("contract:{token}").into(),
+            title: row.title.clone(),
+            sub: token.address.short().into(),
+            chain: row.chain.clone(),
+            contract: row.contract.clone(),
+            ..Default::default()
+        };
+        out.push(Row { id: format!("token:{token}").into(), foldable: true, expanded, ..row });
+        if !expanded {
+            return;
+        }
+        out.extend(h.parts.iter().enumerate().map(|(i, (account, amount, usd))| {
+            let (value, tone) = self.value(&RowView { usd: *usd, ..h.row.clone() });
+            Row {
+                kind: RowKind::Part,
+                id: format!("part:{token}:{i}").into(),
+                title: account.as_str().into(),
+                amount: format::amount(*amount).into(),
+                value: value.into(),
+                tone,
+                ..Default::default()
+            }
+        }));
+        if !link.contract.is_empty() {
+            out.push(link);
         }
     }
 
@@ -297,7 +342,7 @@ impl Context<'_> {
         };
         let mut sub = Vec::new();
         if self.many_accounts {
-            sub.push(s.account_label.clone());
+            sub.push(account_name(s));
         }
         if !s.note.is_empty() {
             sub.push(s.note.clone());
@@ -325,17 +370,21 @@ impl Context<'_> {
         }
     }
 
-    fn token(&self, owner: &str, r: &RowView, account: &str) -> Row {
-        let mut sub = vec![r.chain.map_or("", chain_name), account, &r.note];
-        sub.retain(|s| !s.is_empty());
-        let token = r.token.map_or_else(|| r.symbol.clone(), |t| t.to_string());
+    fn value(&self, r: &RowView) -> (String, Tone) {
         let debt = r.role == Role::Debt;
-        let (value, tone) = match r.usd {
+        match r.usd {
             None => ("가격 없음".into(), Tone::Dim),
             Some(v) if r.excluded => (format!("({})", self.money.value(v)), Tone::Dim),
             Some(v) if debt => (self.money.value(-v), Tone::Down),
             Some(v) => (self.money.value(v), if r.role == Role::Info { Tone::Dim } else { Tone::Normal }),
-        };
+        }
+    }
+
+    fn token(&self, owner: &str, r: &RowView, account: &str) -> Row {
+        let mut sub = vec![r.chain.map_or("", chain_name), account, &r.note];
+        sub.retain(|s| !s.is_empty());
+        let token = r.token.map_or_else(|| r.symbol.clone(), |t| t.to_string());
+        let (value, tone) = self.value(r);
         // The change of an old price says nothing about today.
         let (change, change_tone) = match r.change_24h {
             _ if r.price_stale => ("지난 가격".into(), Tone::Warn),
@@ -353,8 +402,8 @@ impl Context<'_> {
             price: r.price.map_or("-".into(), |p| self.money.price(p).into()),
             change,
             change_tone,
-            badge: initial(&r.symbol),
-            color: color_of(&r.symbol),
+            chain: r.token.map_or("", |t| chain_name(t.chain)).into(),
+            contract: r.token.filter(|t| t.address != Address::ZERO).map(|t| t.address.checksum()).unwrap_or_default().into(),
             ..Default::default()
         }
     }
@@ -387,27 +436,43 @@ impl Context<'_> {
     }
 }
 
-/// The same token in several accounts is one line; otherwise the line names its account.
-fn merge_tokens(sections: &[SectionView]) -> Vec<(RowView, String)> {
-    let several = sections.iter().any(|s| s.account != sections[0].account);
-    let mut out: Vec<(RowView, String)> = Vec::new();
+/// Accounts without a name go by their address, as in the account list.
+fn account_name(s: &SectionView) -> String {
+    if s.account_label.is_empty() { s.account.short() } else { s.account_label.clone() }
+}
+
+/// A wallet token over all accounts.
+struct Held {
+    row: RowView,
+    /// Name, amount and value per account. Never empty.
+    parts: Vec<(String, f64, Option<f64>)>,
+}
+
+/// The same token in several accounts is one line.
+fn merge_tokens(sections: &[SectionView]) -> Vec<Held> {
+    let mut out: Vec<Held> = Vec::new();
     let mut at: HashMap<TokenRef, usize> = HashMap::new();
     for s in sections {
         for r in &s.rows {
+            let part = (account_name(s), r.amount, r.usd);
             if let Some(i) = r.token.and_then(|t| at.get(&t)) {
-                let (sum, account) = &mut out[*i];
-                sum.amount += r.amount;
-                sum.usd = sum.usd.zip(r.usd).map(|(a, b)| a + b);
-                "여러 계정".clone_into(account);
+                let Held { row, parts } = &mut out[*i];
+                row.amount += r.amount;
+                row.usd = row.usd.zip(r.usd).map(|(a, b)| a + b);
+                parts.push(part);
                 continue;
             }
             if let Some(t) = r.token {
                 at.insert(t, out.len());
             }
-            out.push((r.clone(), if several { s.account_label.clone() } else { String::new() }));
+            out.push(Held { row: r.clone(), parts: vec![part] });
         }
     }
-    out.sort_by(|(a, _), (b, _)| a.excluded.cmp(&b.excluded).then(b.usd.unwrap_or(0.0).total_cmp(&a.usd.unwrap_or(0.0))));
+    let worth = |usd: Option<f64>| usd.unwrap_or(0.0);
+    out.sort_by(|a, b| a.row.excluded.cmp(&b.row.excluded).then(worth(b.row.usd).total_cmp(&worth(a.row.usd))));
+    for h in &mut out {
+        h.parts.sort_by(|a, b| b.1.total_cmp(&a.1));
+    }
     out
 }
 
@@ -467,23 +532,9 @@ fn kind_name(k: Kind) -> &'static str {
     }
 }
 
-pub fn initial(name: &str) -> SharedString {
-    name.chars().find(|c| c.is_alphanumeric()).map(|c| c.to_uppercase().to_string()).unwrap_or_default().into()
-}
-
-/// Steady colour per name; all are dark enough for a white letter.
-pub fn color_of(name: &str) -> Color {
-    const COLORS: [u32; 12] = [
-        0x3b6fd8, 0x7a55d6, 0xb0479b, 0xc44a5c, 0xb8622a, 0x8f7420, 0x4c8a35, 0x1f8a68, 0x1d8594, 0x3a78a8, 0x6470a0, 0x8a6a5a,
-    ];
-    let hash = name.bytes().fold(0x811c_9dc5_u32, |h, b| (h ^ u32::from(b.to_ascii_lowercase())).wrapping_mul(0x0100_0193));
-    Color::from_argb_encoded(0xff00_0000 | COLORS[(hash >> 8) as usize % COLORS.len()])
-}
-
 #[cfg(test)]
 mod tests {
     use super::*;
-    use odb_core::Address;
 
     const NOW: u64 = 1_800_000_000;
 
@@ -542,6 +593,17 @@ mod tests {
     }
 
     #[test]
+    fn contract_of_a_token() {
+        let at = |symbol, token| RowView { token, ..row(symbol, Role::Asset, Some(10.0)) };
+        let usdc = TokenRef::new(1, "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48".parse().unwrap());
+        let s = section(Kind::Vault, vec![at("USDC", Some(usdc)), at("ETH", Some(TokenRef::native(1))), at("HL", None)]);
+        let r = rows(vec![group("x", vec![s])], &Folds::default(), Tab::Defi);
+        let of = |name| { let r = find(&r, name); (r.chain.as_str(), r.contract.as_str()) };
+        assert_eq!(of("USDC"), ("Ethereum", "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48"));
+        assert_eq!((of("ETH"), of("HL")), (("Ethereum", ""), ("", "")));
+    }
+
+    #[test]
     fn perp_row() {
         let mut s = section(Kind::Perps, vec![]);
         s.perps.push(Perp {
@@ -572,9 +634,22 @@ mod tests {
         let one = |n: u8| {
             let mut s = section(Kind::Wallet, vec![RowView { token, ..row("ETH", Role::Asset, Some(10.0)) }]);
             s.account = Address([n; 20]);
+            s.account_label = if n == 1 { "계정 1".into() } else { String::new() };
             s
         };
-        let m = merge_tokens(&[one(1), one(2)]);
-        assert_eq!((m.len(), m[0].0.amount, m[0].0.usd, m[0].1.as_str()), (1, 4.0, Some(20.0), "여러 계정"));
+        let mut folds = Folds::default();
+        let wallet = || vec![group(WALLET, vec![one(1), one(2)])];
+        let r = rows(wallet(), &folds, Tab::Wallet);
+        let eth = find(&r, "ETH");
+        assert_eq!((eth.amount.as_str(), eth.value.as_str(), eth.sub.as_str(), eth.foldable), ("4", "$20.00", "Ethereum · 계정 2개", true));
+        assert!(r.iter().all(|r| r.kind != RowKind::Part));
+        folds.tap(Tab::Wallet, &eth.id);
+        let r = rows(wallet(), &folds, Tab::Wallet);
+        let parts: Vec<_> = r.iter().filter(|r| r.kind == RowKind::Part).map(|r| (r.title.as_str(), r.amount.as_str(), r.value.as_str())).collect();
+        assert_eq!(parts, [("계정 1", "2", "$10.00"), ("0x0202…0202", "2", "$10.00")]);
+        // The coin of a chain has no contract to show.
+        assert!(r.iter().all(|r| r.kind != RowKind::Contract) && r[r.len() - 2].last);
+        // One account alone has nothing to open.
+        assert!(!find(&rows(vec![group(WALLET, vec![one(1)])], &folds, Tab::Wallet), "ETH").foldable);
     }
 }

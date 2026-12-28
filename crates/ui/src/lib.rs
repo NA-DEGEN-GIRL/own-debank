@@ -176,6 +176,11 @@ impl Ui {
                 x.enabled = enabled;
             }
         }));
+        on!(on_move_account, |ui, a: SharedString, place: i32| {
+            if let Ok(a) = a.parse() {
+                ui.change(|s| move_account(&mut s.accounts, a, place.max(0) as usize));
+            }
+        });
         on!(on_remove_account, |ui, a: SharedString| ui.remove_account(&a));
         on!(on_set_chain, |ui, id: i32, on: bool| ui.change(|s| {
             s.disabled_chains.retain(|c| *c != id as u64);
@@ -438,6 +443,13 @@ impl Ui {
     }
 }
 
+fn move_account(accounts: &mut Vec<Account>, address: Address, place: usize) {
+    if let Some(i) = accounts.iter().position(|a| a.address == address) {
+        let a = accounts.remove(i);
+        accounts.insert(place.min(accounts.len()), a);
+    }
+}
+
 fn account_name(a: &Account) -> String {
     if a.label.is_empty() { a.address.short() } else { a.label.clone() }
 }
@@ -474,6 +486,14 @@ fn history_path(points: &[(u64, f64)], w: f32, h: f32) -> SharedString {
 mod tests {
     use super::*;
 
+    #[test]
+    fn account_moves_to_its_place() {
+        let mut list: Vec<_> = (0..4).map(|n| Account { address: Address([n; 20]), label: String::new(), enabled: true }).collect();
+        for (who, place, want) in [(0, 2, [1, 2, 0, 3]), (3, 0, [3, 1, 2, 0]), (1, 1, [3, 1, 2, 0]), (3, 9, [1, 2, 0, 3]), (9, 0, [1, 2, 0, 3])] {
+            move_account(&mut list, Address([who; 20]), place);
+            assert_eq!(list.iter().map(|a| a.address.0[0]).collect::<Vec<_>>(), want);
+        }
+    }
     #[test]
     fn history_line_fills_the_box() {
         assert_eq!(history_path(&[(10, 1.0), (20, 3.0), (30, 2.0)], 100.0, 24.0), "M0.0 22.0 L50.0 2.0 L100.0 12.0 ");

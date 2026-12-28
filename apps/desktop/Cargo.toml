@@ -18,6 +18,7 @@ odb-ui.workspace = true
 odb-wallet.workspace = true
 odb-hyperliquid.workspace = true
 odb-lighter.workspace = true
+odb-arcus.workspace = true
 odb-lending.workspace = true
 odb-liquidity.workspace = true
 odb-yield.workspace = true

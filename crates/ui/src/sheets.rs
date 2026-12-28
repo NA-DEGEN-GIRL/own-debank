@@ -1,5 +1,5 @@
 //! Contents of the chain filter and of the account, status and settings pages.
-use crate::{AccountItem, ChainItem, SourceItem, TokenItem, Tone, account_name, format::{self, Money}, rows::{color_of, initial}};
+use crate::{AccountItem, ChainItem, SourceItem, TokenItem, Tone, account_name, format::{self, Money}};
 use odb_core::{Address, chains::{CHAINS, chain_name}, now};
 use odb_engine::{PortfolioView, Settings};
 
@@ -18,8 +18,7 @@ pub fn chains(view: &PortfolioView, money: Money) -> Vec<ChainItem> {
 pub fn accounts(settings: &Settings, selected: Option<Address>) -> Vec<AccountItem> {
     let all = AccountItem {
         label: "전체 계정".into(),
-        badge: settings.accounts.len().to_string().into(),
-        color: color_of(""),
+        sub: format!("{}개", settings.accounts.len()).into(),
         enabled: true,
         selected: selected.is_none(),
         ..Default::default()
@@ -32,8 +31,6 @@ pub fn accounts(settings: &Settings, selected: Option<Address>) -> Vec<AccountIt
         },
         label: account_name(a).into(),
         name: a.label.as_str().into(),
-        badge: if a.label.is_empty() { a.address.to_string()[2..4].into() } else { initial(&a.label) },
-        color: color_of(&a.address.to_string()),
         enabled: a.enabled,
         selected: selected == Some(a.address),
     });
