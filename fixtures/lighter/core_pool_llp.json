@@ -1,0 +1,78 @@
+{
+ "code": 200,
+ "public_pools": [
+  {
+   "code": 0,
+   "account_index": 281474976710654,
+   "created_at": 1737098583,
+   "master_account_index": 1,
+   "account_type": 3,
+   "name": "Lighter Liquidity Provider (LLP)",
+   "l1_address": "0x0000000000000000000000000000000000000000",
+   "annual_percentage_yield": 16.83280115036757,
+   "sharpe_ratio": 3.709652077309198,
+   "status": 0,
+   "operator_fee": "0.0000",
+   "total_asset_value": "115849647.05688407",
+   "total_spot_value": "5361510.052547",
+   "total_perps_value": "115849647.056884",
+   "total_shares": 32217744366,
+   "assets": [
+    {
+     "symbol": "ETH",
+     "asset_id": 1,
+     "balance": "1400.1500218144",
+     "locked_balance": "0.00000000",
+     "margin_mode": "disabled",
+     "margin_balance": "1400.1500218144",
+     "multiplier": "1.000000000000000000"
+    },
+    {
+     "symbol": "USDC",
+     "asset_id": 3,
+     "balance": "6838968.922443966556",
+     "locked_balance": "0.000000",
+     "margin_mode": "disabled",
+     "margin_balance": "115952801.337918845105",
+     "multiplier": "1.000000000000000000"
+    },
+    {
+     "symbol": "XAUT",
+     "asset_id": 11,
+     "balance": "298.8572650272",
+     "locked_balance": "0.000000",
+     "margin_mode": "disabled",
+     "margin_balance": "298.8572650272",
+     "multiplier": "1.000000000000000000"
+    },
+    {
+     "symbol": "rhSPY",
+     "asset_id": 12,
+     "balance": "209.77808004",
+     "locked_balance": "0.000000",
+     "margin_mode": "disabled",
+     "margin_balance": "209.77808004",
+     "multiplier": "1.003984856563594557"
+    },
+    {
+     "symbol": "rhQQQ",
+     "asset_id": 13,
+     "balance": "130.3543890188",
+     "locked_balance": "0.000000",
+     "margin_mode": "disabled",
+     "margin_balance": "130.3543890188",
+     "multiplier": "1.001904344008846442"
+    },
+    {
+     "symbol": "weETH",
+     "asset_id": 14,
+     "balance": "1010.986801814",
+     "locked_balance": "0.00000000",
+     "margin_mode": "disabled",
+     "margin_balance": "1010.986801814",
+     "multiplier": "1.000000000000000000"
+    }
+   ]
+  }
+ ]
+}

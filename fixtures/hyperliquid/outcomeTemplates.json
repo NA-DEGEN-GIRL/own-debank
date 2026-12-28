@@ -1,0 +1,52 @@
+[
+ {
+  "id": "binaryPrice",
+  "role": {
+   "standaloneOutcome": {
+    "sideNames": [
+     "Yes",
+     "No"
+    ]
+   }
+  },
+  "name": "{perp} above {threshold} at {time}?"
+ },
+ {
+  "id": "priceTouch",
+  "role": {
+   "standaloneOutcome": {
+    "sideNames": [
+     "Yes",
+     "No"
+    ]
+   }
+  },
+  "name": "{perp} touches {target} by {time}"
+ },
+ {
+  "id": "scalarPrice",
+  "role": {
+   "standaloneOutcome": {
+    "sideNames": [
+     "Long",
+     "Short"
+    ]
+   }
+  },
+  "name": "{perp} from {low} to {high} at {time}"
+ },
+ {
+  "id": "sportsTournamentParticipant",
+  "role": {
+   "questionOutcome": {
+    "parent": "sportsTournamentWinner"
+   }
+  },
+  "name": "{participant}"
+ },
+ {
+  "id": "sportsTournamentWinner",
+  "role": "question",
+  "name": "{season} {competition} winner"
+ }
+]

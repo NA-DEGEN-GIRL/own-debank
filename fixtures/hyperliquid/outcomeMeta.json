@@ -1,0 +1,181 @@
+{
+ "outcomes": [
+  {
+   "outcome": 1472,
+   "name": "template fallback",
+   "description": "other",
+   "sideSpecs": [
+    {
+     "name": "Yes"
+    },
+    {
+     "name": "No"
+    }
+   ],
+   "quoteToken": "USDC",
+   "venue": "out",
+   "deployerFeeScale": "1.0"
+  },
+  {
+   "outcome": 1473,
+   "name": "template:sportsTournamentParticipant",
+   "description": "participant:Arsenal",
+   "sideSpecs": [
+    {
+     "name": "Yes"
+    },
+    {
+     "name": "No"
+    }
+   ],
+   "quoteToken": "USDC",
+   "venue": "out",
+   "deployerFeeScale": "1.0"
+  },
+  {
+   "outcome": 1474,
+   "name": "template:sportsTournamentParticipant",
+   "description": "participant:Manchester City",
+   "sideSpecs": [
+    {
+     "name": "Yes"
+    },
+    {
+     "name": "No"
+    }
+   ],
+   "quoteToken": "USDC",
+   "venue": "out",
+   "deployerFeeScale": "1.0"
+  },
+  {
+   "outcome": 1475,
+   "name": "template:sportsTournamentParticipant",
+   "description": "participant:Liverpool",
+   "sideSpecs": [
+    {
+     "name": "Yes"
+    },
+    {
+     "name": "No"
+    }
+   ],
+   "quoteToken": "USDC",
+   "venue": "out",
+   "deployerFeeScale": "1.0"
+  },
+  {
+   "outcome": 1476,
+   "name": "template:sportsTournamentParticipant",
+   "description": "participant:Chelsea",
+   "sideSpecs": [
+    {
+     "name": "Yes"
+    },
+    {
+     "name": "No"
+    }
+   ],
+   "quoteToken": "USDC",
+   "venue": "out",
+   "deployerFeeScale": "1.0"
+  },
+  {
+   "outcome": 1477,
+   "name": "template:sportsTournamentParticipant",
+   "description": "participant:Manchester United",
+   "sideSpecs": [
+    {
+     "name": "Yes"
+    },
+    {
+     "name": "No"
+    }
+   ],
+   "quoteToken": "USDC",
+   "venue": "out",
+   "deployerFeeScale": "1.0"
+  },
+  {
+   "outcome": 1478,
+   "name": "template:sportsTournamentParticipant",
+   "description": "participant:Tottenham Hotspur",
+   "sideSpecs": [
+    {
+     "name": "Yes"
+    },
+    {
+     "name": "No"
+    }
+   ],
+   "quoteToken": "USDC",
+   "venue": "out",
+   "deployerFeeScale": "1.0"
+  },
+  {
+   "outcome": 53892,
+   "name": "template:priceTouch",
+   "description": "perp:HYPE|priceDescription:HYPE-USDC perp mark|seconds:3|target:80|time:20270101-0000",
+   "sideSpecs": [
+    {
+     "name": "template:Yes"
+    },
+    {
+     "name": "template:No"
+    }
+   ],
+   "quoteToken": "USDC",
+   "venue": "out",
+   "deployerFeeScale": "1.0"
+  },
+  {
+   "outcome": 89107,
+   "name": "template:binaryPrice",
+   "description": "perp:xyz:SILVER|priceDescription:xyz:SILVER-USDC perp mark|seconds:60|threshold:42.736|time:20261227-2200",
+   "sideSpecs": [
+    {
+     "name": "template:Yes"
+    },
+    {
+     "name": "template:No"
+    }
+   ],
+   "quoteToken": "USDC",
+   "venue": "out",
+   "deployerFeeScale": "1.0"
+  },
+  {
+   "outcome": 89702,
+   "name": "template:scalarPrice",
+   "description": "high:47000|low:46000|perp:BTC|priceDescription:the Hyperliquid BTC perp trade|seconds:90|time:20261228-0800",
+   "sideSpecs": [
+    {
+     "name": "template:Long"
+    },
+    {
+     "name": "template:Short"
+    }
+   ],
+   "quoteToken": "USDC",
+   "venue": "skew",
+   "deployerFeeScale": "1.0"
+  }
+ ],
+ "questions": [
+  {
+   "question": 198,
+   "name": "template:sportsTournamentWinner",
+   "description": "competition:English Premier League|officialSource:English Premier League|resolutionDeadline:20270605-1200|season:2026/2027|sport:football/soccer",
+   "fallbackOutcome": 1472,
+   "namedOutcomes": [
+    1473,
+    1474,
+    1475,
+    1476,
+    1477,
+    1478
+   ],
+   "settledNamedOutcomes": []
+  }
+ ]
+}

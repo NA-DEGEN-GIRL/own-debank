@@ -1,0 +1,183 @@
+[
+ {
+  "id": "20594",
+  "supply": "140220059",
+  "borrow": "35000850004",
+  "isSupplyPosition": false,
+  "ownerAddress": "0x8f8bf736E4c74bC0BFDecAf9Aec49746B089808a",
+  "vault": {
+   "id": "21",
+   "type": "1",
+   "supplyToken": {
+    "token0": {
+     "address": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+     "symbol": "WBTC",
+     "decimals": 8,
+     "price": "50168.328575731706"
+    },
+    "token1": {
+     "address": "0x0000000000000000000000000000000000000000"
+    }
+   },
+   "borrowToken": {
+    "token0": {
+     "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+     "symbol": "USDC",
+     "decimals": 6,
+     "price": "0.99975047313"
+    },
+    "token1": {
+     "address": "0x0000000000000000000000000000000000000000"
+    }
+   },
+   "liquidationThreshold": 9000,
+   "oraclePriceLiquidate": "501653170546300000000000000000",
+   "supplyDexData": {
+    "token0PerShare": "0",
+    "token1PerShare": "0"
+   },
+   "borrowDexData": {
+    "token0PerShare": "0",
+    "token1PerShare": "0"
+   }
+  }
+ },
+ {
+  "id": "775",
+  "supply": "0",
+  "borrow": "0",
+  "isSupplyPosition": true,
+  "ownerAddress": "0xECE9c5246A6bc5424121f885d92ee2CEF4Aa5cCa",
+  "vault": {
+   "id": "6",
+   "type": "1",
+   "supplyToken": {
+    "token0": {
+     "address": "0xcd5fe23c85820f7b72d0926fc9b05b43e359b7ee",
+     "symbol": "weETH",
+     "decimals": 18,
+     "price": "1782.118552907008"
+    },
+    "token1": {
+     "address": "0x0000000000000000000000000000000000000000"
+    }
+   },
+   "borrowToken": {
+    "token0": {
+     "address": "0x7f39c581f595b53c5cb19bd0b3f8da6c935e2ca0",
+     "symbol": "wstETH",
+     "decimals": 18,
+     "price": "2010.165417057238"
+    },
+    "token1": {
+     "address": "0x0000000000000000000000000000000000000000"
+    }
+   },
+   "liquidationThreshold": 9500,
+   "oraclePriceLiquidate": "887023855870892244414237634",
+   "supplyDexData": {
+    "token0PerShare": "0",
+    "token1PerShare": "0"
+   },
+   "borrowDexData": {
+    "token0PerShare": "0",
+    "token1PerShare": "0"
+   }
+  }
+ },
+ {
+  "id": "20305",
+  "supply": "1568778187669226389504",
+  "borrow": "2788179644",
+  "isSupplyPosition": false,
+  "ownerAddress": "0xECE9c5246A6bc5424121f885d92ee2CEF4Aa5cCa",
+  "vault": {
+   "id": "164",
+   "type": "2",
+   "supplyToken": {
+    "token0": {
+     "address": "0x5086bf358635b81d8c47c66d1c8b9e567db70c72",
+     "symbol": "reUSD",
+     "decimals": 18,
+     "price": "1.120862189524"
+    },
+    "token1": {
+     "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+     "symbol": "USDT",
+     "decimals": 6,
+     "price": "0.999502484308"
+    }
+   },
+   "borrowToken": {
+    "token0": {
+     "address": "0xdac17f958d2ee523a2206206994597c13d831ec7",
+     "symbol": "USDT",
+     "decimals": 6,
+     "price": "0.999502484308"
+    },
+    "token1": {
+     "address": "0x0000000000000000000000000000000000000000"
+    }
+   },
+   "liquidationThreshold": 9000,
+   "oraclePriceLiquidate": "2101105957065124",
+   "supplyDexData": {
+    "token0PerShare": "978494874742549259",
+    "token1PerShare": "1002847"
+   },
+   "borrowDexData": {
+    "token0PerShare": "0",
+    "token1PerShare": "0"
+   }
+  }
+ },
+ {
+  "id": "20314",
+  "supply": "156072350166274478702592",
+  "borrow": "140289334473443383741522",
+  "isSupplyPosition": false,
+  "ownerAddress": "0x859AEE43B2b7433702Aa1aa10ecca2a5c2e5Cc33",
+  "vault": {
+   "id": "61",
+   "type": "4",
+   "supplyToken": {
+    "token0": {
+     "address": "0x40d16fc0246ad3160ccc09b8d0d3a2cd28ae6c2f",
+     "symbol": "GHO",
+     "decimals": 18,
+     "price": "0.999457022854"
+    },
+    "token1": {
+     "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+     "symbol": "USDC",
+     "decimals": 6,
+     "price": "0.999719447309"
+    }
+   },
+   "borrowToken": {
+    "token0": {
+     "address": "0x40d16fc0246ad3160ccc09b8d0d3a2cd28ae6c2f",
+     "symbol": "GHO",
+     "decimals": 18,
+     "price": "0.999457022854"
+    },
+    "token1": {
+     "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+     "symbol": "USDC",
+     "decimals": 6,
+     "price": "0.999719447309"
+    }
+   },
+   "liquidationThreshold": 9500,
+   "oraclePriceLiquidate": "981424158909005038131981066",
+   "supplyDexData": {
+    "token0PerShare": "965965608078442058",
+    "token1PerShare": "1301163"
+   },
+   "borrowDexData": {
+    "token0PerShare": "1325677189354600302",
+    "token1PerShare": "983439"
+   }
+  }
+ }
+]

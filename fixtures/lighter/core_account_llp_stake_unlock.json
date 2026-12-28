@@ -1,0 +1,151 @@
+{
+ "code": 200,
+ "total": 1,
+ "accounts": [
+  {
+   "code": 0,
+   "account_type": 0,
+   "index": 770775,
+   "l1_address": "0x73781209F3B0f195D0D3fA9D6b95bB61c54c1ca6",
+   "cancel_all_time": 0,
+   "total_order_count": 0,
+   "total_isolated_order_count": 0,
+   "pending_order_count": 0,
+   "available_balance": "952734.339435",
+   "status": 0,
+   "collateral": "1985632.258017",
+   "transaction_time": 1798329678510564,
+   "account_trading_mode": 1,
+   "account_index": 770775,
+   "name": "",
+   "description": "",
+   "can_invite": true,
+   "referral_points_percentage": "",
+   "can_rfq": true,
+   "can_rfq_market_ids": [],
+   "agent_enabled": false,
+   "created_at": 0,
+   "metadata": {
+    "color": ""
+   },
+   "positions": [
+    {
+     "market_id": 29,
+     "symbol": "ENA",
+     "initial_margin_fraction": "10.00",
+     "open_order_count": 0,
+     "pending_order_count": 0,
+     "position_tied_order_count": 0,
+     "sign": 1,
+     "position": "25065418.3",
+     "avg_entry_price": "0.12740",
+     "position_value": "3281313.909653",
+     "unrealized_pnl": "87917.287830",
+     "realized_pnl": "0.000000",
+     "liquidation_price": "0.07019868264509666",
+     "total_funding_paid_out": "-5900.654191",
+     "margin_mode": 0,
+     "margin_set_flag": 1,
+     "allocated_margin": "0.000000"
+    },
+    {
+     "market_id": 69,
+     "symbol": "VVV",
+     "initial_margin_fraction": "20.00",
+     "open_order_count": 0,
+     "pending_order_count": 0,
+     "position_tied_order_count": 0,
+     "sign": 1,
+     "position": "10000.00",
+     "avg_entry_price": "33.1398",
+     "position_value": "321310.000000",
+     "unrealized_pnl": "-10087.831099",
+     "realized_pnl": "0.000000",
+     "liquidation_price": "0",
+     "total_funding_paid_out": "-204.702178",
+     "margin_mode": 0,
+     "margin_set_flag": 1,
+     "allocated_margin": "0.000000"
+    },
+    {
+     "market_id": 120,
+     "symbol": "LIT",
+     "initial_margin_fraction": "20.00",
+     "open_order_count": 0,
+     "pending_order_count": 0,
+     "position_tied_order_count": 0,
+     "sign": 1,
+     "position": "1509987.55",
+     "avg_entry_price": "2.6000",
+     "position_value": "4009469.941515",
+     "unrealized_pnl": "83560.003956",
+     "realized_pnl": "0.000000",
+     "liquidation_price": "1.578794065818005",
+     "total_funding_paid_out": "-2090.279412",
+     "margin_mode": 0,
+     "margin_set_flag": 1,
+     "allocated_margin": "0.000000"
+    }
+   ],
+   "bo_positions": [],
+   "assets": [
+    {
+     "symbol": "LIT",
+     "asset_id": 2,
+     "balance": "0.00740610",
+     "locked_balance": "0.00000000",
+     "margin_mode": "disabled",
+     "margin_balance": "0.00000000",
+     "multiplier": "1.000000000000000000"
+    },
+    {
+     "symbol": "USDC",
+     "asset_id": 3,
+     "balance": "0.000000",
+     "locked_balance": "0.000000",
+     "margin_mode": "enabled",
+     "margin_balance": "1985632.258017305479",
+     "multiplier": "1.000000000000000000"
+    }
+   ],
+   "total_asset_value": "2147021.718703",
+   "cross_asset_value": "2147021.718703",
+   "cross_initial_margin_requirement": "1194287.379268",
+   "cross_maintenance_margin_requirement": "716572.427561",
+   "shares": [
+    {
+     "public_pool_index": 281474976624800,
+     "shares_amount": 235180463201,
+     "entry_usdc": "0",
+     "principal_amount": "2495894.13402105",
+     "entry_timestamp": 0
+    },
+    {
+     "public_pool_index": 281474976710654,
+     "shares_amount": 6668427869,
+     "entry_usdc": "25000000.097148",
+     "principal_amount": "25000000.097148",
+     "entry_timestamp": 1797303982905
+    }
+   ],
+   "pending_unlocks": [
+    {
+     "unlock_timestamp": 1798420206939,
+     "asset_index": 2,
+     "amount": "4112.63035289"
+    }
+   ],
+   "approved_integrators": [
+    {
+     "account_index": 281474976496476,
+     "name": "Lighter",
+     "max_perps_taker_fee": 1000,
+     "max_perps_maker_fee": 1000,
+     "max_spot_taker_fee": 10000,
+     "max_spot_maker_fee": 10000,
+     "approval_expiry": 1826836766008
+    }
+   ]
+  }
+ ]
+}

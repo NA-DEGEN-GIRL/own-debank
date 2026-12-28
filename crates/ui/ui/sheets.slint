@@ -1,0 +1,321 @@
+import { AboutSlint, LineEdit, ScrollView } from "std-widgets.slint";
+import { Theme, Tone, Icon, Icons, IconButton, TextButton, Chip, Tag, Badge, Toggle } from "theme.slint";
+import { State, Page, AccountItem } from "state.slint";
+
+component Heading inherits Text {
+    font-size: 13px;
+    font-weight: 700;
+    color: Theme.dim;
+    height: 30px;
+    vertical-alignment: bottom;
+}
+component Hint inherits Text {
+    font-size: 12px;
+    color: Theme.dim;
+    wrap: word-wrap;
+}
+
+component Panel {
+    in property <length> spacing <=> body.spacing;
+    preferred-height: body.preferred-height;
+    Rectangle { background: Theme.card; border-radius: 12px; }
+    body := VerticalLayout {
+        padding: 14px;
+        spacing: 10px;
+        @children
+    }
+}
+
+/// Text field with a paste button, so the soft keyboard is not needed for long values.
+component PasteField inherits HorizontalLayout {
+    in property <string> placeholder <=> edit.placeholder-text;
+    in property <InputType> input-type <=> edit.input-type;
+    in-out property <string> text <=> edit.text;
+    in property <bool> enabled: true;
+    spacing: 8px;
+    edit := LineEdit { height: 44px; horizontal-stretch: 1; enabled: root.enabled; }
+    TextButton {
+        text: "붙여넣기";
+        enabled: root.enabled;
+        clicked => { edit.select-all(); edit.paste(); }
+    }
+}
+
+component AccountRow {
+    in property <AccountItem> item;
+    property <bool> open: item.address != "" && State.editing == item.address;
+    property <bool> confirming;
+    callback done();
+    preferred-height: box.preferred-height;
+    Rectangle {
+        border-radius: 12px;
+        background: Theme.card;
+        border-width: item.selected ? 1px : 0px;
+        border-color: Theme.accent;
+    }
+    box := VerticalLayout {
+        Rectangle {
+            height: 60px;
+            TouchArea {
+                mouse-cursor: pointer;
+                clicked => { State.select-account(item.address); root.done(); }
+            }
+            HorizontalLayout {
+                padding-left: 14px;
+                padding-right: 6px;
+                spacing: 10px;
+                VerticalLayout { alignment: center; Badge { text: item.badge; tint: item.color; } }
+                VerticalLayout {
+                    alignment: center;
+                    horizontal-stretch: 1;
+                    min-width: 0;
+                    Text { text: item.label; color: item.enabled ? Theme.text : Theme.dim; font-weight: 600; overflow: elide; }
+                    if item.sub != "": Text { text: item.sub; color: Theme.dim; font-size: 12px; overflow: elide; }
+                }
+                if item.address != "": VerticalLayout {
+                    alignment: center;
+                    TextButton {
+                        text: root.open ? "닫기" : "편집";
+                        clicked => {
+                            root.confirming = false;
+                            State.edit-label = item.name;
+                            State.editing = root.open ? "" : item.address;
+                        }
+                    }
+                }
+            }
+        }
+        if root.open: VerticalLayout {
+            padding: 14px;
+            padding-top: 0;
+            spacing: 10px;
+            Text { text: item.address; color: Theme.dim; font-size: 11px; wrap: char-wrap; }
+            HorizontalLayout {
+                spacing: 8px;
+                LineEdit { height: 44px; horizontal-stretch: 1; placeholder-text: "이름"; text <=> State.edit-label; }
+                TextButton {
+                    text: "저장";
+                    primary: true;
+                    clicked => { State.save-account(item.address, State.edit-label, item.enabled); State.editing = ""; }
+                }
+            }
+            Toggle {
+                text: "합계에 포함하고 조회";
+                checked: item.enabled;
+                toggled(on) => { State.save-account(item.address, item.name, on); }
+            }
+            if !root.confirming: TextButton { text: "계정 삭제"; tint: Theme.down; clicked => { root.confirming = true; } }
+            if root.confirming: HorizontalLayout {
+                spacing: 8px;
+                Text { text: "이 계정과 저장된 기록을 지울까요?"; color: Theme.text; font-size: 13px; vertical-alignment: center; horizontal-stretch: 1; wrap: word-wrap; min-width: 0; }
+                TextButton { text: "취소"; clicked => { root.confirming = false; } }
+                TextButton { text: "삭제"; tint: Theme.down; clicked => { State.editing = ""; State.remove-account(item.address); } }
+            }
+        }
+    }
+}
+
+component AccountsPage inherits VerticalLayout {
+    callback done();
+    spacing: 8px;
+    for a in State.accounts: AccountRow { item: a; done => { root.done(); } }
+    Panel {
+        Text { text: "계정 추가"; color: Theme.text; font-weight: 700; }
+        PasteField { placeholder: "0x 주소 또는 ENS 이름"; text <=> State.new-address; enabled: !State.adding; }
+        LineEdit { height: 44px; placeholder-text: "이름 (선택)"; text <=> State.new-label; enabled: !State.adding; }
+        if State.account-error != "": Hint { text: State.account-error; color: Theme.down; }
+        TextButton {
+            text: State.adding ? "확인하는 중" : "추가";
+            primary: true;
+            enabled: !State.adding && State.new-address != "";
+            clicked => { State.add-account(State.new-address, State.new-label); }
+        }
+        Hint { text: "주소로 공개 정보만 읽습니다. 개인 키나 서명은 쓰지 않습니다."; }
+    }
+}
+
+component SourcesPage inherits VerticalLayout {
+    spacing: 8px;
+    TextButton {
+        text: State.refreshing ? "새로고침 중" : "모두 새로고침";
+        enabled: !State.refreshing;
+        clicked => { State.refresh(); }
+    }
+    if State.sources.length == 0: Hint { text: "아직 조회한 데이터가 없습니다."; }
+    for s in State.sources: Panel {
+        HorizontalLayout {
+            spacing: 10px;
+            Text { text: s.title; color: Theme.text; overflow: elide; horizontal-stretch: 1; min-width: 0; }
+            Text { text: s.sub; color: Theme.tone(s.tone); font-size: 12px; vertical-alignment: center; }
+        }
+        if s.problem != "": Hint { text: s.problem; color: Theme.warn; }
+    }
+}
+
+component Choice {
+    in property <[{ value: int, text: string }]> options;
+    in property <int> current;
+    callback picked(int);
+    height: 44px;
+    HorizontalLayout {
+        spacing: 6px;
+        alignment: start;
+        for o in root.options: Chip { text: o.text; selected: root.current == o.value; clicked => { root.picked(o.value); } }
+    }
+}
+
+component SecretField inherits VerticalLayout {
+    in property <string> title;
+    in property <string> state;
+    in property <string> placeholder;
+    in-out property <string> text;
+    callback save(string);
+    spacing: 8px;
+    HorizontalLayout {
+        Text { text: root.title; color: Theme.text; horizontal-stretch: 1; }
+        Text { text: root.state == "" ? "없음" : root.state; color: root.state == "" ? Theme.dim : Theme.up; font-size: 12px; vertical-alignment: center; }
+    }
+    PasteField { placeholder: root.placeholder; input-type: password; text <=> root.text; }
+    HorizontalLayout {
+        spacing: 8px;
+        alignment: end;
+        if root.state != "": TextButton { text: "지우기"; tint: Theme.down; clicked => { root.save(""); } }
+        TextButton { text: "저장"; primary: true; enabled: root.text != ""; clicked => { root.save(root.text); } }
+    }
+}
+
+component SettingsPage inherits VerticalLayout {
+    spacing: 8px;
+    if State.settings-error != "": Hint { text: State.settings-error; color: Theme.down; }
+    Heading { text: "표시"; }
+    Panel {
+        Text { text: "통화"; color: Theme.text; }
+        Choice {
+            options: [{ value: 0, text: "달러 USD" }, { value: 1, text: "원 KRW" }];
+            current: State.krw ? 1 : 0;
+            picked(v) => { if (v != self.current) { State.toggle-currency(); } }
+        }
+        Text { text: "이보다 작은 잔액 접기"; color: Theme.text; }
+        Choice {
+            options: [{ value: 0, text: "끔" }, { value: 1, text: "$1" }, { value: 10, text: "$10" }, { value: 100, text: "$100" }];
+            current: State.hide-small;
+            picked(v) => { State.set-hide-small(v); }
+        }
+        Text { text: "자동 새로고침"; color: Theme.text; }
+        Choice {
+            options: [{ value: 0, text: "끔" }, { value: 60, text: "1분" }, { value: 300, text: "5분" }, { value: 900, text: "15분" }];
+            current: State.interval;
+            picked(v) => { State.set-interval(v); }
+        }
+    }
+    Heading { text: "연결"; }
+    Panel {
+        SecretField {
+            title: "QuickNode 주소";
+            state: State.quicknode-state;
+            placeholder: "https:// 로 시작하는 주소";
+            text <=> State.new-quicknode;
+            save(v) => { State.save-quicknode(v); }
+        }
+        Hint { text: "선택 사항입니다. 비워 두면 공개 RPC를 씁니다. 이 기기에만 저장됩니다."; }
+    }
+    Panel {
+        SecretField {
+            title: "Zerion 키";
+            state: State.zerion-state;
+            placeholder: "API 키";
+            text <=> State.new-zerion;
+            save(v) => { State.save-zerion(v); }
+        }
+        Hint { text: "선택 사항입니다. 지원하지 않는 프로토콜을 보완합니다."; }
+    }
+    Heading { text: "직접 추가한 토큰"; }
+    Panel {
+        for t in State.tokens: HorizontalLayout {
+            spacing: 8px;
+            Text { text: t.title; color: Theme.text; font-size: 13px; vertical-alignment: center; horizontal-stretch: 1; overflow: elide; min-width: 0; }
+            TextButton { text: "삭제"; tint: Theme.down; clicked => { State.remove-token(t.id); } }
+        }
+        Flickable {
+            height: 44px;
+            content-width: max(self.width, picks.preferred-width);
+            picks := HorizontalLayout {
+                spacing: 6px;
+                alignment: start;
+                for c in State.all-chains: Chip {
+                    text: c.name;
+                    selected: State.new-token-chain == c.id;
+                    clicked => { State.new-token-chain = c.id; }
+                }
+            }
+        }
+        PasteField { placeholder: "토큰 컨트랙트 0x 주소"; text <=> State.new-token; }
+        TextButton {
+            text: "토큰 추가";
+            primary: true;
+            enabled: State.new-token != "";
+            clicked => { State.add-token(State.new-token-chain, State.new-token); }
+        }
+    }
+    Heading { text: "체인"; }
+    Panel {
+        spacing: 0;
+        for c in State.all-chains: Toggle {
+            text: c.name;
+            checked: c.on;
+            toggled(on) => { State.set-chain(c.id, on); }
+        }
+    }
+    Heading { text: "정보"; }
+    Panel {
+        Text { text: "own-debank " + State.version; color: Theme.text; }
+        Hint { text: "가격과 포지션은 공개 API와 온체인 데이터로 계산한 추정치입니다."; }
+        AboutSlint { height: 90px; }
+    }
+}
+
+export component Sheet inherits Rectangle {
+    width: 100%;
+    height: 100%;
+    callback close();
+    TouchArea { clicked => { root.close(); } }
+    Rectangle { background: #000000a0; }
+    panel := Rectangle {
+        width: State.wide ? min(root.width, 560px) : root.width;
+        x: root.width - self.width;
+        background: Theme.bg;
+        TouchArea { }
+        VerticalLayout {
+            HorizontalLayout {
+                height: 56px;
+                padding-left: 16px;
+                padding-right: 6px;
+                Text {
+                    text: State.page == Page.accounts ? "계정" : State.page == Page.sources ? "데이터 상태" : "설정";
+                    color: Theme.text;
+                    font-size: 18px;
+                    font-weight: 700;
+                    vertical-alignment: center;
+                    horizontal-stretch: 1;
+                }
+                VerticalLayout {
+                    alignment: center;
+                    IconButton { icon: Icons.close; label: "닫기"; clicked => { root.close(); } }
+                }
+            }
+            ScrollView {
+                horizontal-scrollbar-policy: always-off;
+                content-width: self.width;
+                VerticalLayout {
+                    padding: 12px;
+                    padding-top: 0;
+                    padding-bottom: 24px;
+                    alignment: start;
+                    if State.page == Page.accounts: AccountsPage { done => { root.close(); } }
+                    if State.page == Page.sources: SourcesPage { }
+                    if State.page == Page.settings: SettingsPage { }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,638 @@
+{
+ "universe": [
+  {
+   "tokens": [
+    1,
+    0
+   ],
+   "name": "PURR/USDC",
+   "index": 0,
+   "isCanonical": true
+  },
+  {
+   "tokens": [
+    45,
+    0
+   ],
+   "name": "@39",
+   "index": 39,
+   "isCanonical": false
+  },
+  {
+   "tokens": [
+    47,
+    0
+   ],
+   "name": "@42",
+   "index": 42,
+   "isCanonical": false
+  },
+  {
+   "tokens": [
+    58,
+    0
+   ],
+   "name": "@53",
+   "index": 53,
+   "isCanonical": false
+  },
+  {
+   "tokens": [
+    125,
+    0
+   ],
+   "name": "@82",
+   "index": 82,
+   "isCanonical": false
+  },
+  {
+   "tokens": [
+    150,
+    0
+   ],
+   "name": "@107",
+   "index": 107,
+   "isCanonical": false
+  },
+  {
+   "tokens": [
+    98,
+    0
+   ],
+   "name": "@109",
+   "index": 109,
+   "isCanonical": false
+  },
+  {
+   "tokens": [
+    61,
+    0
+   ],
+   "name": "@112",
+   "index": 112,
+   "isCanonical": false
+  },
+  {
+   "tokens": [
+    78,
+    0
+   ],
+   "name": "@113",
+   "index": 113,
+   "isCanonical": false
+  },
+  {
+   "tokens": [
+    146,
+    0
+   ],
+   "name": "@116",
+   "index": 116,
+   "isCanonical": false
+  },
+  {
+   "tokens": [
+    80,
+    0
+   ],
+   "name": "@117",
+   "index": 117,
+   "isCanonical": false
+  },
+  {
+   "tokens": [
+    162,
+    0
+   ],
+   "name": "@124",
+   "index": 124,
+   "isCanonical": false
+  },
+  {
+   "tokens": [
+    106,
+    0
+   ],
+   "name": "@125",
+   "index": 125,
+   "isCanonical": false
+  },
+  {
+   "tokens": [
+    168,
+    0
+   ],
+   "name": "@127",
+   "index": 127,
+   "isCanonical": false
+  },
+  {
+   "tokens": [
+    154,
+    0
+   ],
+   "name": "@134",
+   "index": 134,
+   "isCanonical": false
+  },
+  {
+   "tokens": [
+    197,
+    0
+   ],
+   "name": "@142",
+   "index": 142,
+   "isCanonical": false
+  },
+  {
+   "tokens": [
+    235,
+    0
+   ],
+   "name": "@150",
+   "index": 150,
+   "isCanonical": false
+  },
+  {
+   "tokens": [
+    254,
+    0
+   ],
+   "name": "@156",
+   "index": 156,
+   "isCanonical": false
+  },
+  {
+   "tokens": [
+    268,
+    0
+   ],
+   "name": "@166",
+   "index": 166,
+   "isCanonical": false
+  },
+  {
+   "tokens": [
+    307,
+    0
+   ],
+   "name": "@187",
+   "index": 187,
+   "isCanonical": false
+  },
+  {
+   "tokens": [
+    338,
+    0
+   ],
+   "name": "@206",
+   "index": 206,
+   "isCanonical": false
+  },
+  {
+   "tokens": [
+    150,
+    268
+   ],
+   "name": "@207",
+   "index": 207,
+   "isCanonical": false
+  },
+  {
+   "tokens": [
+    360,
+    0
+   ],
+   "name": "@230",
+   "index": 230,
+   "isCanonical": false
+  },
+  {
+   "tokens": [
+    150,
+    360
+   ],
+   "name": "@232",
+   "index": 232,
+   "isCanonical": false
+  },
+  {
+   "tokens": [
+    197,
+    360
+   ],
+   "name": "@234",
+   "index": 234,
+   "isCanonical": false
+  },
+  {
+   "tokens": [
+    124,
+    360
+   ],
+   "name": "@254",
+   "index": 254,
+   "isCanonical": false
+  },
+  {
+   "tokens": [
+    150,
+    235
+   ],
+   "name": "@255",
+   "index": 255,
+   "isCanonical": false
+  },
+  {
+   "tokens": [
+    419,
+    0
+   ],
+   "name": "@272",
+   "index": 272,
+   "isCanonical": false
+  },
+  {
+   "tokens": [
+    433,
+    0
+   ],
+   "name": "@292",
+   "index": 292,
+   "isCanonical": false
+  },
+  {
+   "tokens": [
+    124,
+    0
+   ],
+   "name": "@334",
+   "index": 334,
+   "isCanonical": false
+  },
+  {
+   "tokens": [
+    734,
+    0
+   ],
+   "name": "@591",
+   "index": 591,
+   "isCanonical": false
+  },
+  {
+   "tokens": [
+    848,
+    0
+   ],
+   "name": "@705",
+   "index": 705,
+   "isCanonical": false
+  }
+ ],
+ "tokens": [
+  {
+   "name": "USDC",
+   "szDecimals": 8,
+   "weiDecimals": 8,
+   "index": 0,
+   "tokenId": "0x6d1e7cde53ba9467b783cb7c530ce054",
+   "isCanonical": true,
+   "evmContract": {
+    "address": "0x6b9e773128f453f5c2c60935ee2de2cbc5390a24",
+    "evm_extra_wei_decimals": -2
+   },
+   "fullName": null,
+   "deployerTradingFeeShare": "0.0"
+  },
+  {
+   "name": "PURR",
+   "szDecimals": 0,
+   "weiDecimals": 5,
+   "index": 1,
+   "tokenId": "0xc1fb593aeffbeb02f85e0308e9956a90",
+   "isCanonical": true,
+   "evmContract": {
+    "address": "0x9b498c3c8a0b8cd8ba1d9851d40d186f1872b44e",
+    "evm_extra_wei_decimals": 13
+   },
+   "fullName": null,
+   "deployerTradingFeeShare": "0.0"
+  },
+  {
+   "name": "PILL",
+   "szDecimals": 2,
+   "weiDecimals": 8,
+   "index": 45,
+   "tokenId": "0xd56f8732f1cae4fc2db2e48863c25d81",
+   "isCanonical": false,
+   "evmContract": null,
+   "fullName": "Take the Hyperliquid pill.",
+   "deployerTradingFeeShare": "0.0"
+  },
+  {
+   "name": "LADY",
+   "szDecimals": 2,
+   "weiDecimals": 7,
+   "index": 47,
+   "tokenId": "0x71378e1ba5403eb35ad4e1af2048c6e3",
+   "isCanonical": false,
+   "evmContract": null,
+   "fullName": null,
+   "deployerTradingFeeShare": "0.0"
+  },
+  {
+   "name": "ARI",
+   "szDecimals": 2,
+   "weiDecimals": 8,
+   "index": 58,
+   "tokenId": "0xb0027f425afd8f8d7bdab3d0e22c7e54",
+   "isCanonical": false,
+   "evmContract": null,
+   "fullName": null,
+   "deployerTradingFeeShare": "0.0"
+  },
+  {
+   "name": "MEOW",
+   "szDecimals": 1,
+   "weiDecimals": 6,
+   "index": 61,
+   "tokenId": "0xcb820fb2715cad58356916847960a73c",
+   "isCanonical": false,
+   "evmContract": null,
+   "fullName": null,
+   "deployerTradingFeeShare": "0.0"
+  },
+  {
+   "name": "NEIRO",
+   "szDecimals": 1,
+   "weiDecimals": 6,
+   "index": 78,
+   "tokenId": "0x0d04cae66af89099270d2931709afb32",
+   "isCanonical": false,
+   "evmContract": null,
+   "fullName": null,
+   "deployerTradingFeeShare": "0.0"
+  },
+  {
+   "name": "BERA",
+   "szDecimals": 1,
+   "weiDecimals": 6,
+   "index": 80,
+   "tokenId": "0x0b6ae68f39bfd088744374daa99db226",
+   "isCanonical": false,
+   "evmContract": null,
+   "fullName": null,
+   "deployerTradingFeeShare": "0.0"
+  },
+  {
+   "name": "WOW",
+   "szDecimals": 0,
+   "weiDecimals": 5,
+   "index": 98,
+   "tokenId": "0xc81b9a04884f4a8107f734c4d88f811a",
+   "isCanonical": false,
+   "evmContract": {
+    "address": "0x93f12d8931e97cf41d5934bb5d302aa0e2623305",
+    "evm_extra_wei_decimals": 13
+   },
+   "fullName": null,
+   "deployerTradingFeeShare": "0.0"
+  },
+  {
+   "name": "VAULT",
+   "szDecimals": 2,
+   "weiDecimals": 8,
+   "index": 106,
+   "tokenId": "0x288553d859333b90ede88640b4279598",
+   "isCanonical": false,
+   "evmContract": null,
+   "fullName": "Vault",
+   "deployerTradingFeeShare": "0.0"
+  },
+  {
+   "name": "KNTQ",
+   "szDecimals": 2,
+   "weiDecimals": 8,
+   "index": 124,
+   "tokenId": "0xbd31bd605c0a1b82c72aae3587f9061f",
+   "isCanonical": false,
+   "evmContract": {
+    "address": "0x000000000000780555bd0bca3791f89f9542c2d6",
+    "evm_extra_wei_decimals": 10
+   },
+   "fullName": "Kinetiq",
+   "deployerTradingFeeShare": "1.0"
+  },
+  {
+   "name": "BUSSY",
+   "szDecimals": 2,
+   "weiDecimals": 8,
+   "index": 125,
+   "tokenId": "0xd27ab3aa48f744ca0c469902a13c8656",
+   "isCanonical": false,
+   "evmContract": null,
+   "fullName": "Bozoussy",
+   "deployerTradingFeeShare": "0.0"
+  },
+  {
+   "name": "MUNCH",
+   "szDecimals": 0,
+   "weiDecimals": 5,
+   "index": 146,
+   "tokenId": "0x26f2bebc98ec2a579febeb5d7b7e3456",
+   "isCanonical": false,
+   "evmContract": null,
+   "fullName": "🍩 Staying Hungry We Keep 🍩n Munching 🍩",
+   "deployerTradingFeeShare": "0.0"
+  },
+  {
+   "name": "HYPE",
+   "szDecimals": 2,
+   "weiDecimals": 8,
+   "index": 150,
+   "tokenId": "0x0d01dc56dcaaca66ad901c959b4011ec",
+   "isCanonical": false,
+   "evmContract": null,
+   "fullName": "Hyperliquid",
+   "deployerTradingFeeShare": "0.0"
+  },
+  {
+   "name": "STAR",
+   "szDecimals": 2,
+   "weiDecimals": 8,
+   "index": 154,
+   "tokenId": "0x68aa39b6a6d8abe04ba97d3953fea816",
+   "isCanonical": false,
+   "evmContract": null,
+   "fullName": null,
+   "deployerTradingFeeShare": "0.0"
+  },
+  {
+   "name": "FLASK",
+   "szDecimals": 2,
+   "weiDecimals": 8,
+   "index": 162,
+   "tokenId": "0x7edce821fc9e272192e73420ac9ad319",
+   "isCanonical": false,
+   "evmContract": null,
+   "fullName": "The flask containing the legendary hyperliquid.",
+   "deployerTradingFeeShare": "0.0"
+  },
+  {
+   "name": "HYENA",
+   "szDecimals": 2,
+   "weiDecimals": 8,
+   "index": 168,
+   "tokenId": "0xf1b242b9725266c3c634909fb575ef10",
+   "isCanonical": false,
+   "evmContract": null,
+   "fullName": "Hyena - The Predator on HyperLiquid",
+   "deployerTradingFeeShare": "0.0"
+  },
+  {
+   "name": "UBTC",
+   "szDecimals": 5,
+   "weiDecimals": 10,
+   "index": 197,
+   "tokenId": "0x8f254b963e8468305d409b33aa137c67",
+   "isCanonical": false,
+   "evmContract": {
+    "address": "0x9fdbda0a5e284c32744d2f17ee5c74b284993463",
+    "evm_extra_wei_decimals": -2
+   },
+   "fullName": "Unit Bitcoin",
+   "deployerTradingFeeShare": "1.0"
+  },
+  {
+   "name": "USDE",
+   "szDecimals": 2,
+   "weiDecimals": 8,
+   "index": 235,
+   "tokenId": "0x2e6d84f2d7ca82e6581e03523e4389f7",
+   "isCanonical": false,
+   "evmContract": {
+    "address": "0x5d3a1ff2b6bab83b63cd9ad0787074081a52ef34",
+    "evm_extra_wei_decimals": 10
+   },
+   "fullName": "USDe",
+   "deployerTradingFeeShare": "0.0"
+  },
+  {
+   "name": "USOL",
+   "szDecimals": 3,
+   "weiDecimals": 8,
+   "index": 254,
+   "tokenId": "0x49b67c39f5566535de22b29b0e51e685",
+   "isCanonical": false,
+   "evmContract": {
+    "address": "0x068f321fa8fb9f0d135f290ef6a3e2813e1c8a29",
+    "evm_extra_wei_decimals": 1
+   },
+   "fullName": "Unit Solana",
+   "deployerTradingFeeShare": "1.0"
+  },
+  {
+   "name": "USDT0",
+   "szDecimals": 2,
+   "weiDecimals": 8,
+   "index": 268,
+   "tokenId": "0x25faedc3f054130dbb4e4203aca63567",
+   "isCanonical": false,
+   "evmContract": {
+    "address": "0xb8ce59fc3717ada4c02eadf9682a9e934f625ebb",
+    "evm_extra_wei_decimals": -2
+   },
+   "fullName": "USDT0",
+   "deployerTradingFeeShare": "0.0"
+  },
+  {
+   "name": "LICKO",
+   "szDecimals": 2,
+   "weiDecimals": 8,
+   "index": 307,
+   "tokenId": "0xaf5f46cd9a9fc7f7028e1028b0c5182b",
+   "isCanonical": false,
+   "evmContract": null,
+   "fullName": "LICKO",
+   "deployerTradingFeeShare": "1.0"
+  },
+  {
+   "name": "UENA",
+   "szDecimals": 1,
+   "weiDecimals": 6,
+   "index": 338,
+   "tokenId": "0x593494b6af79172fa983a0cf1c88e0e0",
+   "isCanonical": false,
+   "evmContract": {
+    "address": "0x58538e6a46e07434d7e7375bc268d3cb839c0133",
+    "evm_extra_wei_decimals": 12
+   },
+   "fullName": "Unit Ethena",
+   "deployerTradingFeeShare": "1.0"
+  },
+  {
+   "name": "USDH",
+   "szDecimals": 2,
+   "weiDecimals": 8,
+   "index": 360,
+   "tokenId": "0x54e00a5988577cb0b0c9ab0cb6ef7f4b",
+   "isCanonical": false,
+   "evmContract": {
+    "address": "0x111111a1a0667d36bd57c0a9f569b98057111111",
+    "evm_extra_wei_decimals": -2
+   },
+   "fullName": "USDH",
+   "deployerTradingFeeShare": "0.0"
+  },
+  {
+   "name": "UZEC",
+   "szDecimals": 4,
+   "weiDecimals": 9,
+   "index": 419,
+   "tokenId": "0x1c994ad3381d31c86c8c2d74ed89a365",
+   "isCanonical": false,
+   "evmContract": null,
+   "fullName": "Unit Zcash",
+   "deployerTradingFeeShare": "1.0"
+  },
+  {
+   "name": "ZAMA",
+   "szDecimals": 2,
+   "weiDecimals": 8,
+   "index": 433,
+   "tokenId": "0x93be47677e2dc084333dc6b59ac5672c",
+   "isCanonical": false,
+   "evmContract": {
+    "address": "0x43cdd2ccbeb38eb62fdf54e17afbabf450ebbb01",
+    "evm_extra_wei_decimals": 10
+   },
+   "fullName": "Zama",
+   "deployerTradingFeeShare": "1.0"
+  },
+  {
+   "name": "MAX",
+   "szDecimals": 1,
+   "weiDecimals": 6,
+   "index": 734,
+   "tokenId": "0x6781b92b6ea5d8ed37d275eb201f64af",
+   "isCanonical": false,
+   "evmContract": null,
+   "fullName": "$MAX",
+   "deployerTradingFeeShare": "1.0"
+  },
+  {
+   "name": "SKHYX",
+   "szDecimals": 2,
+   "weiDecimals": 8,
+   "index": 848,
+   "tokenId": "0xd7721f1acc95fd05516bdc5138ded7bc",
+   "isCanonical": false,
+   "evmContract": {
+    "address": "0x6215a58ed045d71f2561aaabe54f4c885c522998",
+    "evm_extra_wei_decimals": 10
+   },
+   "fullName": "Wrapped SK hynix xStock",
+   "deployerTradingFeeShare": "1.0"
+  }
+ ]
+}

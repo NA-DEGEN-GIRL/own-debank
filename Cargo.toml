@@ -1,0 +1,45 @@
+[workspace]
+resolver = "3"
+members = ["crates/*", "apps/*"]
+exclude = ["prototypes"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.92"
+publish = false
+
+[workspace.dependencies]
+odb-core = { path = "crates/core" }
+odb-wallet = { path = "crates/wallet" }
+odb-hyperliquid = { path = "crates/hyperliquid" }
+odb-lighter = { path = "crates/lighter" }
+odb-lending = { path = "crates/lending" }
+odb-liquidity = { path = "crates/liquidity" }
+odb-yield = { path = "crates/yield" }
+odb-engine = { path = "crates/engine" }
+odb-ui = { path = "crates/ui" }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ureq = { version = "3.6", default-features = false, features = ["rustls", "gzip"] }
+ruint = { version = "1", default-features = false, features = ["std"] }
+tiny-keccak = { version = "2", features = ["keccak"] }
+
+[profile.release]
+opt-level = "s"
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
+
+# Drawing on the CPU (Windows): about a third more frames per second for some 0.6 MB.
+[profile.release.package]
+i-slint-renderer-software.opt-level = 3
+i-slint-core.opt-level = 3
+i-slint-backend-winit.opt-level = 3
+
+# Fast iteration for the APK and the desktop build.
+[profile.quick]
+inherits = "release"
+lto = "off"
+codegen-units = 16

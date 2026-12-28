@@ -1,0 +1,57 @@
+{
+ "userState": {
+  "agentAddress": "0x3b0ba9f7cffe0e66cc3b510cc69d8ade1bd4e04c",
+  "agentValidUntil": 1799086673320,
+  "cumLedger": "658551.78",
+  "serverTime": 1798393454829,
+  "isVault": false,
+  "user": "0x0a3343b600d81cdaac131342652241cd32e14349",
+  "abstraction": "unifiedAccount"
+ },
+ "perpDexStates": [
+  {
+   "totalVaultEquity": "972450.943742",
+   "perpsAtOpenInterestCap": [
+    "CANTO",
+    "FTM",
+    "HMSTR",
+    "JELLY",
+    "LOOM",
+    "PNUT",
+    "RLB",
+    "VINE",
+    "ZEREBRO"
+   ]
+  },
+  {
+   "totalVaultEquity": "0.0"
+  },
+  {
+   "totalVaultEquity": "0.0"
+  },
+  {
+   "totalVaultEquity": "0.0"
+  },
+  {
+   "totalVaultEquity": "0.0"
+  },
+  {
+   "totalVaultEquity": "0.0"
+  },
+  {
+   "totalVaultEquity": "0.0"
+  },
+  {
+   "totalVaultEquity": "0.0"
+  },
+  {
+   "totalVaultEquity": "0.0"
+  },
+  {
+   "totalVaultEquity": "0.0"
+  },
+  {
+   "totalVaultEquity": "0.0"
+  }
+ ]
+}

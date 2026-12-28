@@ -1,0 +1,133 @@
+{
+ "code": 200,
+ "total": 2,
+ "accounts": [
+  {
+   "code": 0,
+   "account_type": 0,
+   "index": 192626,
+   "l1_address": "0xcDC0d0Ef3bB314abd0c0D1CAB9634D8e1C7EC191",
+   "cancel_all_time": 0,
+   "total_order_count": 0,
+   "total_isolated_order_count": 0,
+   "pending_order_count": 0,
+   "available_balance": "19536782.246866",
+   "status": 0,
+   "collateral": "16319807.947076",
+   "transaction_time": 1797430787388006,
+   "account_trading_mode": 1,
+   "account_index": 192626,
+   "name": "",
+   "description": "",
+   "can_invite": true,
+   "referral_points_percentage": "",
+   "can_rfq": true,
+   "can_rfq_market_ids": [],
+   "agent_enabled": false,
+   "created_at": 0,
+   "metadata": {
+    "color": ""
+   },
+   "positions": [
+    {
+     "market_id": 1,
+     "symbol": "BTC",
+     "initial_margin_fraction": "20.00",
+     "open_order_count": 0,
+     "pending_order_count": 0,
+     "position_tied_order_count": 0,
+     "sign": 1,
+     "position": "700.00000",
+     "avg_entry_price": "43991.2",
+     "position_value": "34972560.000000",
+     "unrealized_pnl": "4178694.807009",
+     "realized_pnl": "0.000000",
+     "liquidation_price": "35802.593551489306",
+     "total_funding_paid_out": "-150030.584680",
+     "margin_mode": 1,
+     "margin_set_flag": 1,
+     "allocated_margin": "6032791.492781"
+    }
+   ],
+   "bo_positions": [],
+   "assets": [
+    {
+     "symbol": "USDC",
+     "asset_id": 3,
+     "balance": "0.000000",
+     "locked_balance": "0.000000",
+     "margin_mode": "enabled",
+     "margin_balance": "16319807.947076717275",
+     "multiplier": "1.000000000000000000"
+    }
+   ],
+   "total_asset_value": "26531294.246866",
+   "cross_asset_value": "16319807.947076",
+   "cross_initial_margin_requirement": "0.000000",
+   "cross_maintenance_margin_requirement": "0.000000",
+   "shares": [
+    {
+     "public_pool_index": 281474976624800,
+     "shares_amount": 10000000,
+     "entry_usdc": "0",
+     "principal_amount": "100.00000000",
+     "entry_timestamp": 0
+    },
+    {
+     "public_pool_index": 281474976688087,
+     "shares_amount": 3,
+     "entry_usdc": "0.003571",
+     "principal_amount": "0.003571",
+     "entry_timestamp": 0
+    }
+   ],
+   "pending_unlocks": []
+  },
+  {
+   "code": 0,
+   "account_type": 1,
+   "index": 281474976665535,
+   "l1_address": "0xcDC0d0Ef3bB314abd0c0D1CAB9634D8e1C7EC191",
+   "cancel_all_time": 0,
+   "total_order_count": 0,
+   "total_isolated_order_count": 0,
+   "pending_order_count": 0,
+   "available_balance": "5000000.001417",
+   "status": 0,
+   "collateral": "5000000.001417",
+   "transaction_time": 1795865100810315,
+   "account_trading_mode": 0,
+   "account_index": 281474976665535,
+   "name": "",
+   "description": "",
+   "can_invite": true,
+   "referral_points_percentage": "",
+   "can_rfq": true,
+   "can_rfq_market_ids": [],
+   "agent_enabled": false,
+   "created_at": 0,
+   "metadata": {
+    "color": ""
+   },
+   "positions": [],
+   "bo_positions": [],
+   "assets": [
+    {
+     "symbol": "USDC",
+     "asset_id": 3,
+     "balance": "0.000000",
+     "locked_balance": "0.000000",
+     "margin_mode": "disabled",
+     "margin_balance": "5000000.001417",
+     "multiplier": "1.000000000000000000"
+    }
+   ],
+   "total_asset_value": "5000000.001417",
+   "cross_asset_value": "5000000.001417",
+   "cross_initial_margin_requirement": "0.000000",
+   "cross_maintenance_margin_requirement": "0.000000",
+   "shares": [],
+   "pending_unlocks": []
+  }
+ ]
+}

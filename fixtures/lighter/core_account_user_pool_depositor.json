@@ -1,0 +1,134 @@
+{
+ "code": 200,
+ "total": 1,
+ "accounts": [
+  {
+   "code": 0,
+   "account_type": 0,
+   "index": 237483,
+   "l1_address": "0x0348d6bAf924b9bFE4166186F2BbD70668Ea1b23",
+   "cancel_all_time": 0,
+   "total_order_count": 0,
+   "total_isolated_order_count": 0,
+   "pending_order_count": 0,
+   "available_balance": "887592.240395",
+   "status": 0,
+   "collateral": "463833.939214",
+   "transaction_time": 1795030179334765,
+   "account_trading_mode": 1,
+   "account_index": 237483,
+   "name": "",
+   "description": "",
+   "can_invite": true,
+   "referral_points_percentage": "",
+   "can_rfq": true,
+   "can_rfq_market_ids": [],
+   "agent_enabled": false,
+   "created_at": 0,
+   "metadata": {
+    "color": ""
+   },
+   "positions": [
+    {
+     "market_id": 177,
+     "symbol": "BABA",
+     "initial_margin_fraction": "10.00",
+     "open_order_count": 0,
+     "pending_order_count": 0,
+     "position_tied_order_count": 0,
+     "sign": 1,
+     "position": "2204.9825",
+     "avg_entry_price": "113.99",
+     "position_value": "187644.010750",
+     "unrealized_pnl": "-63708.148279",
+     "realized_pnl": "0.000000",
+     "liquidation_price": "0",
+     "total_funding_paid_out": "-5296.494749",
+     "margin_mode": 0,
+     "margin_set_flag": 1,
+     "allocated_margin": "0.000000"
+    },
+    {
+     "market_id": 192,
+     "symbol": "OPENAI",
+     "initial_margin_fraction": "20.00",
+     "open_order_count": 0,
+     "pending_order_count": 0,
+     "position_tied_order_count": 0,
+     "sign": 1,
+     "position": "749.1084",
+     "avg_entry_price": "1355.35",
+     "position_value": "1220035.395660",
+     "unrealized_pnl": "204727.740842",
+     "realized_pnl": "0.000000",
+     "liquidation_price": "613.9924337326287",
+     "total_funding_paid_out": "-6053.147606",
+     "margin_mode": 1,
+     "margin_set_flag": 1,
+     "allocated_margin": "601355.454137"
+    },
+    {
+     "market_id": 220,
+     "symbol": "UNITREE",
+     "initial_margin_fraction": "20.00",
+     "open_order_count": 0,
+     "pending_order_count": 0,
+     "position_tied_order_count": 0,
+     "sign": 1,
+     "position": "4137.682",
+     "avg_entry_price": "96.219",
+     "position_value": "427848.731846",
+     "unrealized_pnl": "29724.481058",
+     "realized_pnl": "0.000000",
+     "liquidation_price": "2.3800715604184433",
+     "total_funding_paid_out": "42981.793290",
+     "margin_mode": 0,
+     "margin_set_flag": 1,
+     "allocated_margin": "0.000000"
+    }
+   ],
+   "bo_positions": [],
+   "assets": [
+    {
+     "symbol": "LIT",
+     "asset_id": 2,
+     "balance": "0.00000153",
+     "locked_balance": "0.00000000",
+     "margin_mode": "disabled",
+     "margin_balance": "0.00000000",
+     "multiplier": "1.000000000000000000"
+    },
+    {
+     "symbol": "USDC",
+     "asset_id": 3,
+     "balance": "0.000000",
+     "locked_balance": "0.000000",
+     "margin_mode": "enabled",
+     "margin_balance": "463833.939214673302",
+     "multiplier": "1.000000000000000000"
+    }
+   ],
+   "total_asset_value": "1235933.4669709997",
+   "cross_asset_value": "429850.271992",
+   "cross_initial_margin_requirement": "104334.147444",
+   "cross_maintenance_margin_requirement": "36929.564556",
+   "shares": [
+    {
+     "public_pool_index": 281474976624800,
+     "shares_amount": 2748414374,
+     "entry_usdc": "0",
+     "principal_amount": "28687.79999847",
+     "entry_timestamp": 0
+    },
+    {
+     "public_pool_index": 281474976688087,
+     "shares_amount": 182685692,
+     "entry_usdc": "212020.075628",
+     "principal_amount": "212020.075628",
+     "entry_timestamp": 0
+    }
+   ],
+   "pending_unlocks": []
+  }
+ ]
+}

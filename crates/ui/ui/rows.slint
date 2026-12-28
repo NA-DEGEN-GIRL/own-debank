@@ -1,0 +1,341 @@
+import { Theme, Tone, Icon, Icons, Chip, Tag, Badge, TextButton } from "theme.slint";
+import { State, Row, RowKind, Page } from "state.slint";
+
+export component Hero {
+    height: 206px;
+    VerticalLayout {
+        alignment: start;
+        Rectangle {
+            height: 50px;
+            accessible-role: button;
+            accessible-label: "총 자산 " + State.total + ", 통화 바꾸기";
+            accessible-action-default => { State.toggle-currency(); }
+            total := Text {
+                x: 0;
+                width: parent.width;
+                text: State.total;
+                color: Theme.text;
+                font-size: 32px;
+                font-weight: 700;
+                vertical-alignment: center;
+                overflow: elide;
+            }
+            TouchArea { mouse-cursor: pointer; clicked => { State.toggle-currency(); } }
+        }
+        Text { height: 22px; text: State.change; color: Theme.tone(State.change-tone); vertical-alignment: center; overflow: elide; }
+        Rectangle {
+            height: 44px;
+            HorizontalLayout {
+                spacing: 8px;
+                alignment: start;
+                Text {
+                    text: State.updated;
+                    color: Theme.tone(State.updated-tone);
+                    font-size: 12px;
+                    vertical-alignment: center;
+                }
+                if State.problem != "": VerticalLayout {
+                    alignment: center;
+                    Tag { text: State.problem; tint: Theme.warn; }
+                }
+            }
+            TouchArea { mouse-cursor: pointer; clicked => { State.page = Page.sources; } }
+        }
+        Rectangle {
+            height: 64px;
+            clip: true;
+            if State.has-history: Path {
+                width: parent.width;
+                height: parent.height;
+                viewbox-width: self.width / 1px;
+                viewbox-height: self.height / 1px;
+                commands: State.history-path(self.width, self.height, State.history-version);
+                stroke: Theme.tone(State.change-tone == Tone.dim ? Tone.normal : State.change-tone);
+                stroke-width: 1.5px;
+            }
+        }
+        Text { height: 20px; text: State.history-span; color: Theme.dim; font-size: 11px; vertical-alignment: center; }
+    }
+}
+
+component ChipRow inherits Flickable {
+    height: 48px;
+    content-width: max(self.width, chips.preferred-width);
+    content-x <=> State.chips-x;
+    chips := HorizontalLayout {
+        padding-left: 14px;
+        padding-right: 14px;
+        spacing: 8px;
+        alignment: start;
+        for c in State.chains: Chip {
+            text: c.name;
+            detail: c.value;
+            selected: State.chain == c.id;
+            clicked => { State.select-chain(c.id); }
+        }
+    }
+}
+
+component Cell inherits VerticalLayout {
+    in property <string> label;
+    in property <string> value;
+    horizontal-stretch: 1;
+    min-width: 0;
+    preferred-width: 0;
+    Text { text: root.label; color: Theme.dim; font-size: 11px; overflow: elide; }
+    Text { text: root.value; color: Theme.text; font-size: 13px; overflow: elide; }
+}
+
+component PerpRow inherits VerticalLayout {
+    in property <Row> item;
+    in property <bool> wide;
+    padding-left: 14px;
+    padding-right: 14px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    spacing: 6px;
+    HorizontalLayout {
+        height: 24px;
+        spacing: 8px;
+        Text { text: item.title; color: Theme.text; font-weight: 700; vertical-alignment: center; overflow: elide; }
+        VerticalLayout { alignment: center; Tag { text: item.tag; tint: Theme.tone(item.tag-tone); } }
+        Text { text: item.sub; color: Theme.dim; font-size: 12px; vertical-alignment: center; }
+        Rectangle { horizontal-stretch: 1; }
+        Text { text: item.value; color: Theme.tone(item.tone); font-weight: 700; vertical-alignment: center; }
+        Text { text: item.change; color: Theme.tone(item.tone); font-size: 12px; vertical-alignment: center; }
+    }
+    HorizontalLayout {
+        spacing: 8px;
+        Cell { label: "규모"; value: item.perp.notional; }
+        Cell { label: "수량"; value: item.perp.size; }
+        Cell { label: "펀딩"; value: item.perp.funding; }
+        if root.wide: Cell { label: "진입가"; value: item.perp.entry; }
+        if root.wide: Cell { label: "현재가"; value: item.perp.mark; }
+        if root.wide: Cell { label: "청산가"; value: item.perp.liquidation; }
+    }
+    if !root.wide: HorizontalLayout {
+        spacing: 8px;
+        Cell { label: "진입가"; value: item.perp.entry; }
+        Cell { label: "현재가"; value: item.perp.mark; }
+        Cell { label: "청산가"; value: item.perp.liquidation; }
+    }
+}
+
+component CardRow inherits HorizontalLayout {
+    in property <Row> item;
+    padding-left: 14px;
+    padding-right: 12px;
+    spacing: 10px;
+    VerticalLayout { alignment: center; Badge { text: item.badge; tint: item.color; square: true; } }
+    VerticalLayout {
+        alignment: center;
+        spacing: 2px;
+        horizontal-stretch: 1;
+        min-width: 0;
+        Text { text: item.title; color: Theme.text; font-size: 15px; font-weight: 700; overflow: elide; }
+        HorizontalLayout {
+            spacing: 6px;
+            if item.sub != "": Text { text: item.sub; color: Theme.dim; font-size: 12px; overflow: elide; vertical-alignment: center; min-width: 0; }
+            if item.note != "": Text { text: item.note; color: Theme.tone(item.note-tone); font-size: 12px; vertical-alignment: center; }
+            Rectangle { horizontal-stretch: 1; }
+        }
+    }
+    VerticalLayout {
+        alignment: center;
+        spacing: 2px;
+        horizontal-stretch: 0;
+        Text { text: item.value; color: Theme.tone(item.tone); font-size: 15px; font-weight: 700; horizontal-alignment: right; }
+        if item.tag != "": Text { text: item.tag; color: Theme.warn; font-size: 11px; horizontal-alignment: right; }
+    }
+    VerticalLayout { alignment: center; Icon { commands: item.expanded ? Icons.up : Icons.down; width: 18px; height: 18px; } }
+}
+
+component SectionRow inherits HorizontalLayout {
+    in property <Row> item;
+    padding-left: 14px;
+    padding-right: 14px;
+    spacing: 8px;
+    VerticalLayout { alignment: center; Tag { text: item.tag; tint: Theme.accent; } }
+    VerticalLayout {
+        alignment: center;
+        horizontal-stretch: 1;
+        min-width: 0;
+        Text { text: item.title; color: Theme.text; font-size: 13px; overflow: elide; }
+        if item.sub != "": Text { text: item.sub; color: Theme.dim; font-size: 11px; overflow: elide; }
+    }
+    VerticalLayout {
+        alignment: center;
+        horizontal-stretch: 0;
+        Text { text: item.value; color: Theme.tone(item.tone); font-size: 13px; horizontal-alignment: right; }
+        if item.note != "": Text { text: item.note; color: Theme.tone(item.note-tone); font-size: 11px; horizontal-alignment: right; }
+    }
+}
+
+component Column inherits Text {
+    horizontal-stretch: 2;
+    min-width: 0;
+    preferred-width: 0;
+    color: Theme.dim;
+    font-size: 13px;
+    horizontal-alignment: right;
+    vertical-alignment: center;
+    overflow: elide;
+}
+
+component TokenRow inherits HorizontalLayout {
+    in property <Row> item;
+    in property <bool> wide;
+    padding-left: 14px;
+    padding-right: 14px;
+    spacing: 10px;
+    VerticalLayout { alignment: center; Badge { text: item.badge; tint: item.color; size: 30px; } }
+    VerticalLayout {
+        alignment: center;
+        spacing: 2px;
+        horizontal-stretch: 3;
+        min-width: 0;
+        preferred-width: 0;
+        HorizontalLayout {
+            spacing: 6px;
+            Text { text: item.title; color: Theme.text; font-weight: 600; overflow: elide; vertical-alignment: center; min-width: 0; }
+            if item.tag != "": Tag { text: item.tag; tint: Theme.tone(item.tag-tone); }
+            Rectangle { horizontal-stretch: 1; }
+        }
+        if !root.wide || item.sub != "": Text {
+            text: !root.wide ? (item.sub == "" ? item.amount : item.amount + " · " + item.sub) : item.sub;
+            color: Theme.dim;
+            font-size: 12px;
+            overflow: elide;
+        }
+    }
+    if root.wide: Column { text: item.price; }
+    if root.wide: Column { text: item.change; color: Theme.tone(item.change-tone); horizontal-stretch: 1; min-width: 64px; }
+    if root.wide: Column { text: item.amount; }
+    if root.wide: Column { text: item.value; color: Theme.tone(item.tone); font-size: 14px; }
+    if !root.wide: VerticalLayout {
+        alignment: center;
+        spacing: 2px;
+        horizontal-stretch: 0;
+        Text { text: item.value; color: Theme.tone(item.tone); horizontal-alignment: right; }
+        HorizontalLayout {
+            spacing: 5px;
+            alignment: end;
+            Text { text: item.price; color: Theme.dim; font-size: 12px; }
+            if item.change != "": Text { text: item.change; color: Theme.tone(item.change-tone); font-size: 12px; }
+        }
+    }
+}
+
+component ColumnsRow inherits HorizontalLayout {
+    padding-left: 14px;
+    padding-right: 14px;
+    spacing: 10px;
+    Rectangle { width: 30px; }
+    Column { text: "자산"; font-size: 11px; horizontal-alignment: left; horizontal-stretch: 3; }
+    Column { text: "가격"; font-size: 11px; }
+    Column { text: "24시간"; font-size: 11px; horizontal-stretch: 1; min-width: 64px; }
+    Column { text: "수량"; font-size: 11px; }
+    Column { text: "가치"; font-size: 11px; }
+}
+
+export component RowView {
+    in property <Row> item;
+    in property <bool> wide: State.wide;
+    /// Room for one column per figure. A phone on its side has two panes but not this.
+    property <bool> table: self.width >= 680px;
+    property <bool> in-card: item.kind != RowKind.hero && item.kind != RowKind.chips && item.kind != RowKind.empty && item.kind != RowKind.footer;
+    property <bool> clickable: item.kind == RowKind.card || item.kind == RowKind.link || item.kind == RowKind.more;
+    /// Starts a new card.
+    property <bool> first: item.kind == RowKind.card || item.kind == RowKind.more;
+    property <length> gap: root.first ? 10px : 0px;
+
+    height: item.kind == RowKind.hero ? (root.wide ? 0px : 212px)
+        : item.kind == RowKind.chips ? (root.wide ? 0px : 48px)
+        : item.kind == RowKind.empty ? 180px
+        : item.kind == RowKind.card ? 72px
+        : item.kind == RowKind.columns ? (root.table ? 28px : 0px)
+        : item.kind == RowKind.section ? 46px
+        : item.kind == RowKind.token ? 56px
+        : item.kind == RowKind.perp ? (root.table ? 82px : 122px)
+        : item.kind == RowKind.link ? 46px
+        : item.kind == RowKind.more ? 56px
+        : item.kind == RowKind.note ? 30px
+        : 44px;
+
+    if item.kind == RowKind.chips && !root.wide: ChipRow { width: root.width; }
+
+    // Cards keep a readable width in a wide window; the list itself still scrolls everywhere.
+    Rectangle {
+        x: (root.width - self.width) / 2;
+        width: min(root.width - (root.wide ? 32px : 20px), 1000px);
+
+        if item.kind == RowKind.hero && !root.wide: Hero {
+            x: 6px;
+            y: 6px;
+            width: parent.width - 12px;
+        }
+        if item.kind == RowKind.empty: VerticalLayout {
+            alignment: center;
+            spacing: 8px;
+            Text { text: item.title; color: Theme.text; font-size: 16px; font-weight: 700; horizontal-alignment: center; }
+            Text { text: item.sub; color: Theme.dim; font-size: 13px; horizontal-alignment: center; wrap: word-wrap; }
+            if item.tag != "": HorizontalLayout {
+                alignment: center;
+                padding-top: 8px;
+                TextButton { text: item.tag; primary: true; clicked => { State.tap(item.id); } }
+            }
+        }
+        if item.kind == RowKind.footer: Text { text: item.title; color: Theme.dim; font-size: 12px; }
+
+        if root.in-card && root.height > 0: Rectangle {
+            y: root.gap;
+            height: root.height - root.gap;
+            background: root.clickable && (touch.pressed || touch.has-hover) ? Theme.hover : Theme.card;
+            border-top-left-radius: root.first ? 12px : 0px;
+            border-top-right-radius: self.border-top-left-radius;
+            border-bottom-left-radius: item.last ? 12px : 0px;
+            border-bottom-right-radius: self.border-bottom-left-radius;
+
+            touch := TouchArea {
+                enabled: root.clickable;
+                mouse-cursor: pointer;
+                clicked => { State.tap(item.id); }
+            }
+            if root.clickable: Rectangle {
+                accessible-role: button;
+                accessible-label: item.title;
+                accessible-expandable: item.kind == RowKind.card;
+                accessible-expanded: item.expanded;
+                accessible-action-default => { State.tap(item.id); }
+            }
+            if item.kind == RowKind.section || item.kind == RowKind.link || item.kind == RowKind.columns: Rectangle {
+                y: 0;
+                height: 1px;
+                background: Theme.line;
+            }
+            if item.kind == RowKind.card: CardRow { item: item; }
+            if item.kind == RowKind.columns: ColumnsRow { }
+            if item.kind == RowKind.section: SectionRow { item: item; }
+            if item.kind == RowKind.token: TokenRow { item: item; wide: root.table; }
+            if item.kind == RowKind.perp: PerpRow { item: item; wide: root.table; }
+            if item.kind == RowKind.link || item.kind == RowKind.more: Text {
+                text: item.title;
+                color: Theme.accent;
+                font-size: 13px;
+                overflow: elide;
+                width: parent.width - 28px;
+                horizontal-alignment: center;
+                vertical-alignment: center;
+            }
+            if item.kind == RowKind.note: Text {
+                x: 14px;
+                width: parent.width - 28px;
+                text: item.title;
+                color: Theme.warn;
+                font-size: 12px;
+                overflow: elide;
+                vertical-alignment: center;
+            }
+        }
+    }
+}

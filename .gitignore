@@ -1,0 +1,10 @@
+target/
+target-*/
+out/
+*.keystore
+*.jks
+prototypes/ui-spike/target/
+prototypes/ui-spike/out/
+*.password
+*.idsig
+settings.json

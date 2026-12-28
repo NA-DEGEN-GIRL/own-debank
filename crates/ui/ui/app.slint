@@ -1,0 +1,176 @@
+import { ListView } from "std-widgets.slint";
+import { Theme, Icon, Icons, IconButton, Badge } from "theme.slint";
+import { State, Page, RowKind } from "state.slint";
+import { Hero, RowView } from "rows.slint";
+import { Sheet } from "sheets.slint";
+
+export { State, Theme }
+
+component AccountButton {
+    height: 44px;
+    accessible-role: button;
+    accessible-label: "계정 " + State.account-title;
+    accessible-action-default => { State.page = Page.accounts; }
+    Rectangle { border-radius: 10px; background: touch.pressed || touch.has-hover ? Theme.raised : Theme.card; }
+    HorizontalLayout {
+        padding-left: 12px;
+        padding-right: 8px;
+        spacing: 6px;
+        Text { text: State.account-title; color: Theme.text; font-weight: 700; vertical-alignment: center; overflow: elide; min-width: 0; }
+        VerticalLayout { alignment: center; Icon { commands: Icons.down; width: 18px; height: 18px; } }
+    }
+    touch := TouchArea { mouse-cursor: pointer; clicked => { State.page = Page.accounts; } }
+}
+
+component Tabs inherits HorizontalLayout {
+    in property <bool> bottom;
+    height: 48px;
+    for name[i] in ["전체", "지갑", "DeFi", "거래소"]: Rectangle {
+        horizontal-stretch: 1;
+        min-width: 76px;
+        accessible-role: tab;
+        accessible-label: name;
+        accessible-item-selected: State.tab == i;
+        accessible-action-default => { State.tab = i; State.tab-selected(); }
+        Text {
+            text: name;
+            color: State.tab == i ? Theme.text : touch.has-hover ? Theme.text : Theme.dim;
+            font-weight: State.tab == i ? 700 : 400;
+        }
+        Rectangle {
+            y: root.bottom ? 0px : parent.height - 2px;
+            width: 40px;
+            height: 2px;
+            background: State.tab == i ? Theme.accent : transparent;
+        }
+        touch := TouchArea { mouse-cursor: pointer; clicked => { State.tab = i; State.tab-selected(); } }
+    }
+}
+
+component Actions inherits HorizontalLayout {
+    horizontal-stretch: 0;
+    IconButton { icon: Icons.refresh; label: "새로고침"; tint: State.refreshing ? Theme.accent : Theme.dim; clicked => { State.refresh(); } }
+    IconButton { icon: Icons.settings; label: "설정"; clicked => { State.page = Page.settings; } }
+}
+
+component Sidebar inherits Rectangle {
+    width: 320px;
+    background: Theme.bg;
+    VerticalLayout {
+        padding: 16px;
+        padding-top: 10px;
+        spacing: 12px;
+        AccountButton { }
+        Hero { }
+        ListView {
+            vertical-stretch: 1;
+            for c in State.chains: Rectangle {
+                height: 44px;
+                accessible-role: button;
+                accessible-label: c.name;
+                accessible-action-default => { State.select-chain(c.id); }
+                Rectangle {
+                    border-radius: 8px;
+                    background: State.chain == c.id ? Theme.raised : touch.has-hover ? Theme.hover : transparent;
+                }
+                HorizontalLayout {
+                    padding-left: 12px;
+                    padding-right: 12px;
+                    Text { text: c.name; color: State.chain == c.id ? Theme.text : Theme.dim; vertical-alignment: center; horizontal-stretch: 1; overflow: elide; }
+                    Text { text: c.value; color: Theme.text; font-size: 13px; vertical-alignment: center; }
+                }
+                touch := TouchArea { mouse-cursor: pointer; clicked => { State.select-chain(c.id); } }
+            }
+        }
+    }
+    Rectangle { x: parent.width - 1px; width: 1px; background: Theme.line; }
+}
+
+export component App inherits Window {
+    in property <string> font;
+    title: "own-debank";
+    background: Theme.bg;
+    default-font-family: root.font;
+    default-font-size: 14px;
+    preferred-width: 1080px;
+    preferred-height: 760px;
+    min-width: 340px;
+    min-height: 320px;
+
+    function close-page() {
+        State.page = Page.none;
+        State.editing = "";
+        scope.focus();
+    }
+    /// Takes the focus from a text field, which closes the soft keyboard. Back needs something focused.
+    public function leave-field() { scope.focus(); }
+    /// Setting content-y is not enough: the list keeps guessing from the rows it showed before.
+    public function show-top() { list.ensure-row-visible(0, ScrollBehavior.instant); }
+    property <bool> wide: self.width >= 860px;
+    init => { State.wide = root.wide; }
+    changed wide => { State.wide = root.wide; }
+
+    // Everything sits in one FocusScope so an unhandled Back/Escape bubbles up to it.
+    forward-focus: scope;
+    scope := FocusScope {
+        x: root.safe-area-insets.left;
+        y: root.safe-area-insets.top;
+        width: root.width - root.safe-area-insets.left - root.safe-area-insets.right;
+        height: root.height - root.safe-area-insets.top - max(root.safe-area-insets.bottom, root.virtual-keyboard-size.height);
+        key-pressed(e) => {
+            if (e.text == Key.Back || e.text == Key.Escape) {
+                if (State.page != Page.none) {
+                    root.close-page();
+                    return accept;
+                }
+                if (State.tab != 0) {
+                    State.tab = 0;
+                    State.tab-selected();
+                    return accept;
+                }
+            }
+            if (e.text == Key.F5) {
+                State.refresh();
+                return accept;
+            }
+            return reject; // a rejected Back makes the Android backend finish the activity
+        }
+        changed has-focus => { if (self.has-focus) { State.focus-returned(); } }
+
+        HorizontalLayout {
+            if root.wide: Sidebar { }
+            VerticalLayout {
+                HorizontalLayout {
+                    height: 56px;
+                    padding: 6px;
+                    padding-left: 12px;
+                    if root.wide: Tabs { width: 400px; }
+                    if !root.wide: AccountButton { }
+                    Rectangle { horizontal-stretch: 1; }
+                    Actions { }
+                }
+                list := ListView {
+                    vertical-stretch: 1;
+                    horizontal-scrollbar-policy: always-off;
+                    vertical-scrollbar-policy: State.mobile ? ScrollBarPolicy.always-off : ScrollBarPolicy.as-needed;
+                    for row in State.rows: RowView { item: row; }
+                }
+                if !root.wide: Rectangle {
+                    height: 49px;
+                    background: Theme.card;
+                    Rectangle { y: 0; height: 1px; background: Theme.line; }
+                    Tabs { y: 1px; bottom: true; }
+                }
+            }
+        }
+        // Does not move anything when it appears.
+        if State.refreshing: Rectangle {
+            x: 0;
+            y: 0;
+            width: parent.width * max(0.04, State.progress);
+            height: 2px;
+            background: Theme.accent;
+        }
+        if State.page != Page.none: Sheet { close => { root.close-page(); } }
+    }
+}

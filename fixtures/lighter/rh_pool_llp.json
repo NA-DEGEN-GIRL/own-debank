@@ -1,0 +1,249 @@
+{
+ "code": 200,
+ "public_pools": [
+  {
+   "code": 0,
+   "account_index": 281474976710654,
+   "created_at": 1782506002,
+   "master_account_index": 1,
+   "account_type": 3,
+   "name": "",
+   "l1_address": "0x0000000000000000000000000000000000000000",
+   "annual_percentage_yield": 83.64625299408571,
+   "sharpe_ratio": 5.240204981227959,
+   "status": 0,
+   "operator_fee": "0.0000",
+   "total_asset_value": "1190417.8653619986",
+   "total_spot_value": "515364.310218",
+   "total_perps_value": "1190417.865362",
+   "total_shares": 723915848,
+   "assets": [
+    {
+     "symbol": "AAPL",
+     "asset_id": 4,
+     "balance": "61.2943997959",
+     "locked_balance": "0.000000",
+     "margin_mode": "disabled",
+     "margin_balance": "61.2943997959",
+     "multiplier": "1.001090616965388660"
+    },
+    {
+     "symbol": "ORCL",
+     "asset_id": 11,
+     "balance": "235.4385599194",
+     "locked_balance": "0.000000",
+     "margin_mode": "disabled",
+     "margin_balance": "235.4385599194",
+     "multiplier": "1.004762916906792672"
+    },
+    {
+     "symbol": "BABA",
+     "asset_id": 13,
+     "balance": "171.130918873",
+     "locked_balance": "0.000000",
+     "margin_mode": "disabled",
+     "margin_balance": "171.130918873",
+     "multiplier": "1.000000000000000000"
+    },
+    {
+     "symbol": "CRCL",
+     "asset_id": 18,
+     "balance": "334.645794555",
+     "locked_balance": "0.000000",
+     "margin_mode": "disabled",
+     "margin_balance": "334.645794555",
+     "multiplier": "1.000000000000000000"
+    },
+    {
+     "symbol": "PLTR",
+     "asset_id": 28,
+     "balance": "123.258102766",
+     "locked_balance": "0.000000",
+     "margin_mode": "disabled",
+     "margin_balance": "123.258102766",
+     "multiplier": "1.000000000000000000"
+    },
+    {
+     "symbol": "AMZN",
+     "asset_id": 5,
+     "balance": "105.1986279983",
+     "locked_balance": "0.000000",
+     "margin_mode": "disabled",
+     "margin_balance": "105.1986279983",
+     "multiplier": "1.000000000000000000"
+    },
+    {
+     "symbol": "META",
+     "asset_id": 7,
+     "balance": "17.5546883347",
+     "locked_balance": "0.000000",
+     "margin_mode": "disabled",
+     "margin_balance": "17.5546883347",
+     "multiplier": "1.001069140634572141"
+    },
+    {
+     "symbol": "TSLA",
+     "asset_id": 10,
+     "balance": "67.2919334779",
+     "locked_balance": "0.000000",
+     "margin_mode": "disabled",
+     "margin_balance": "67.2919334779",
+     "multiplier": "1.000000000000000000"
+    },
+    {
+     "symbol": "BE",
+     "asset_id": 14,
+     "balance": "118.7204440159",
+     "locked_balance": "0.000000",
+     "margin_mode": "disabled",
+     "margin_balance": "118.7204440159",
+     "multiplier": "1.000000000000000000"
+    },
+    {
+     "symbol": "SGOV",
+     "asset_id": 21,
+     "balance": "0.0000587164",
+     "locked_balance": "0.000000",
+     "margin_mode": "disabled",
+     "margin_balance": "0.0000587164",
+     "multiplier": "1.014055319104033074"
+    },
+    {
+     "symbol": "AMD",
+     "asset_id": 23,
+     "balance": "47.8302667737",
+     "locked_balance": "0.000000",
+     "margin_mode": "disabled",
+     "margin_balance": "47.8302667737",
+     "multiplier": "1.000000000000000000"
+    },
+    {
+     "symbol": "INTC",
+     "asset_id": 24,
+     "balance": "460.9227018053",
+     "locked_balance": "0.000000",
+     "margin_mode": "disabled",
+     "margin_balance": "460.9227018053",
+     "multiplier": "1.000000000000000000"
+    },
+    {
+     "symbol": "PONS",
+     "asset_id": 29,
+     "balance": "543656.36412110",
+     "locked_balance": "0.00000000",
+     "margin_mode": "disabled",
+     "margin_balance": "543656.36412110",
+     "multiplier": "1.000000000000000000"
+    },
+    {
+     "symbol": "MSFT",
+     "asset_id": 8,
+     "balance": "54.9070040796",
+     "locked_balance": "0.000000",
+     "margin_mode": "disabled",
+     "margin_balance": "54.9070040796",
+     "multiplier": "1.001737154378546732"
+    },
+    {
+     "symbol": "USO",
+     "asset_id": 16,
+     "balance": "0.0000815643",
+     "locked_balance": "0.000000",
+     "margin_mode": "disabled",
+     "margin_balance": "0.0000815643",
+     "multiplier": "1.000000000000000000"
+    },
+    {
+     "symbol": "COIN",
+     "asset_id": 17,
+     "balance": "280.6382593134",
+     "locked_balance": "0.000000",
+     "margin_mode": "disabled",
+     "margin_balance": "280.6382593134",
+     "multiplier": "1.000000000000000000"
+    },
+    {
+     "symbol": "QQQ",
+     "asset_id": 19,
+     "balance": "40.7897256397",
+     "locked_balance": "0.000000",
+     "margin_mode": "disabled",
+     "margin_balance": "40.7897256397",
+     "multiplier": "1.001904344008846442"
+    },
+    {
+     "symbol": "SPY",
+     "asset_id": 20,
+     "balance": "0.0000301412",
+     "locked_balance": "0.000000",
+     "margin_mode": "disabled",
+     "margin_balance": "0.0000301412",
+     "multiplier": "1.003984856563594557"
+    },
+    {
+     "symbol": "SNDK",
+     "asset_id": 26,
+     "balance": "27.3173239972",
+     "locked_balance": "0.000000",
+     "margin_mode": "disabled",
+     "margin_balance": "27.3173239972",
+     "multiplier": "8.000000000000000000"
+    },
+    {
+     "symbol": "USDG",
+     "asset_id": 3,
+     "balance": "159848.875102204385",
+     "locked_balance": "0.000000",
+     "margin_mode": "disabled",
+     "margin_balance": "1179999.529809763408",
+     "multiplier": "1.000000000000000000"
+    },
+    {
+     "symbol": "GOOGL",
+     "asset_id": 6,
+     "balance": "58.015173437",
+     "locked_balance": "0.000000",
+     "margin_mode": "disabled",
+     "margin_balance": "58.015173437",
+     "multiplier": "1.000728137618901666"
+    },
+    {
+     "symbol": "NVDA",
+     "asset_id": 9,
+     "balance": "178.7846424295",
+     "locked_balance": "0.000000",
+     "margin_mode": "disabled",
+     "margin_balance": "178.7846424295",
+     "multiplier": "1.001881931119260730"
+    },
+    {
+     "symbol": "SPCX",
+     "asset_id": 12,
+     "balance": "160.7723502949",
+     "locked_balance": "0.000000",
+     "margin_mode": "disabled",
+     "margin_balance": "160.7723502949",
+     "multiplier": "1.000000000000000000"
+    },
+    {
+     "symbol": "SLV",
+     "asset_id": 22,
+     "balance": "0.000267486",
+     "locked_balance": "0.000000",
+     "margin_mode": "disabled",
+     "margin_balance": "0.000267486",
+     "multiplier": "1.000000000000000000"
+    },
+    {
+     "symbol": "MU",
+     "asset_id": 25,
+     "balance": "42.5375144264",
+     "locked_balance": "0.000000",
+     "margin_mode": "disabled",
+     "margin_balance": "42.5375144264",
+     "multiplier": "1.000183456682946507"
+    }
+   ]
+  }
+ ]
+}

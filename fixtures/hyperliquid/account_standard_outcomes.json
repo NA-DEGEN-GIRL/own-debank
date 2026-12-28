@@ -1,0 +1,383 @@
+{
+ "_note": "Raw info responses captured 2026-12-28 (KST) within ~5 s of each other; spotAssetCtxs trimmed to held tokens and to markPx/midPx; portfolio trimmed to last 2 points; empty perp dexes dropped.",
+ "user": "0xd08201b7b37b1bfb9666764d732d06b8fbfcdc8f",
+ "userAbstraction": "disabled",
+ "spotClearinghouseState": {
+  "balances": [
+   {
+    "coin": "USDC",
+    "token": 0,
+    "total": "916.43091396",
+    "hold": "0.0",
+    "entryNtl": "0.0"
+   },
+   {
+    "coin": "+600430",
+    "total": "298.0",
+    "hold": "0.0",
+    "entryNtl": "6.93304217"
+   },
+   {
+    "coin": "+600431",
+    "total": "298.0",
+    "hold": "0.0",
+    "entryNtl": "290.28496625"
+   },
+   {
+    "coin": "+583820",
+    "total": "27.0",
+    "hold": "0.0",
+    "entryNtl": "3.56358"
+   },
+   {
+    "coin": "+583821",
+    "total": "27.0",
+    "hold": "0.0",
+    "entryNtl": "23.64519093"
+   },
+   {
+    "coin": "+894150",
+    "total": "159.0",
+    "hold": "0.0",
+    "entryNtl": "35.80219676"
+   },
+   {
+    "coin": "+894151",
+    "total": "159.0",
+    "hold": "0.0",
+    "entryNtl": "123.33218926"
+   },
+   {
+    "coin": "+883010",
+    "total": "57.0",
+    "hold": "0.0",
+    "entryNtl": "26.65207145"
+   },
+   {
+    "coin": "+883011",
+    "total": "57.0",
+    "hold": "0.0",
+    "entryNtl": "31.22675092"
+   },
+   {
+    "coin": "+811900",
+    "total": "156.0",
+    "hold": "0.0",
+    "entryNtl": "41.84420967"
+   },
+   {
+    "coin": "+811901",
+    "total": "156.0",
+    "hold": "0.0",
+    "entryNtl": "112.48806074"
+   },
+   {
+    "coin": "+812190",
+    "total": "500.0",
+    "hold": "0.0",
+    "entryNtl": "407.3580657"
+   },
+   {
+    "coin": "+812191",
+    "total": "500.0",
+    "hold": "0.0",
+    "entryNtl": "45.50500013"
+   },
+   {
+    "coin": "+812210",
+    "total": "320.0",
+    "hold": "0.0",
+    "entryNtl": "142.17919995"
+   },
+   {
+    "coin": "+812211",
+    "total": "320.0",
+    "hold": "0.0",
+    "entryNtl": "180.77306464"
+   },
+   {
+    "coin": "+812370",
+    "total": "132.0",
+    "hold": "0.0",
+    "entryNtl": "103.01563"
+   },
+   {
+    "coin": "+812371",
+    "total": "132.0",
+    "hold": "0.0",
+    "entryNtl": "28.32895181"
+   },
+   {
+    "coin": "+812380",
+    "total": "230.0",
+    "hold": "0.0",
+    "entryNtl": "111.41066573"
+   },
+   {
+    "coin": "+812381",
+    "total": "230.0",
+    "hold": "0.0",
+    "entryNtl": "124.87978914"
+   },
+   {
+    "coin": "+812390",
+    "total": "383.0",
+    "hold": "0.0",
+    "entryNtl": "224.65850684"
+   },
+   {
+    "coin": "+812391",
+    "total": "383.0",
+    "hold": "0.0",
+    "entryNtl": "173.66752"
+   },
+   {
+    "coin": "+784630",
+    "total": "35.0",
+    "hold": "0.0",
+    "entryNtl": "3.55424987"
+   },
+   {
+    "coin": "+784631",
+    "total": "35.0",
+    "hold": "0.0",
+    "entryNtl": "31.12069044"
+   },
+   {
+    "coin": "+784660",
+    "total": "91.0",
+    "hold": "0.0",
+    "entryNtl": "3.39220279"
+   },
+   {
+    "coin": "+784661",
+    "total": "91.0",
+    "hold": "0.0",
+    "entryNtl": "87.13966"
+   },
+   {
+    "coin": "+813740",
+    "total": "295.0",
+    "hold": "0.0",
+    "entryNtl": "191.86972963"
+   },
+   {
+    "coin": "+813741",
+    "total": "295.0",
+    "hold": "0.0",
+    "entryNtl": "97.89869999"
+   },
+   {
+    "coin": "+813750",
+    "total": "199.0",
+    "hold": "0.0",
+    "entryNtl": "141.01062547"
+   },
+   {
+    "coin": "+813751",
+    "total": "199.0",
+    "hold": "0.0",
+    "entryNtl": "55.6607425"
+   }
+  ]
+ },
+ "clearinghouseState": {},
+ "userVaultEquities": [],
+ "delegatorSummary": {
+  "delegated": "0.0",
+  "undelegated": "0.0",
+  "totalPendingWithdrawal": "0.0",
+  "nPendingWithdrawals": 0
+ },
+ "borrowLendUserState": {
+  "tokenToState": [],
+  "health": "healthy",
+  "healthFactor": null
+ },
+ "spotAssetCtxs": {
+  "#583820": {
+   "markPx": "0.11663",
+   "midPx": "0.35061"
+  },
+  "#583821": {
+   "markPx": "0.88337",
+   "midPx": "0.64939"
+  },
+  "#600430": {
+   "markPx": "0.01301",
+   "midPx": "0.09149"
+  },
+  "#600431": {
+   "markPx": "0.98699",
+   "midPx": "0.90851"
+  },
+  "#784630": {
+   "markPx": "0.10719",
+   "midPx": "0.10812"
+  },
+  "#784631": {
+   "markPx": "0.89281",
+   "midPx": "0.89188"
+  },
+  "#784660": {
+   "markPx": "0.03728",
+   "midPx": "0.03677"
+  },
+  "#784661": {
+   "markPx": "0.96272",
+   "midPx": "0.96323"
+  },
+  "#811900": {
+   "markPx": "0.02",
+   "midPx": "0.015"
+  },
+  "#811901": {
+   "markPx": "0.98",
+   "midPx": "0.985"
+  },
+  "#812190": {
+   "markPx": "0.90831",
+   "midPx": "0.90783"
+  },
+  "#812191": {
+   "markPx": "0.09169",
+   "midPx": "0.09217"
+  },
+  "#812210": {
+   "markPx": "0.444625",
+   "midPx": "0.444385"
+  },
+  "#812211": {
+   "markPx": "0.555375",
+   "midPx": "0.555615"
+  },
+  "#812370": {
+   "markPx": "0.78539",
+   "midPx": "0.785595"
+  },
+  "#812371": {
+   "markPx": "0.21461",
+   "midPx": "0.214405"
+  },
+  "#812380": {
+   "markPx": "0.48434",
+   "midPx": "0.48434"
+  },
+  "#812381": {
+   "markPx": "0.51566",
+   "midPx": "0.51566"
+  },
+  "#812390": {
+   "markPx": "0.546565",
+   "midPx": "0.546565"
+  },
+  "#812391": {
+   "markPx": "0.453435",
+   "midPx": "0.453435"
+  },
+  "#813740": {
+   "markPx": "0.67148",
+   "midPx": "0.669115"
+  },
+  "#813741": {
+   "markPx": "0.32852",
+   "midPx": "0.330885"
+  },
+  "#813750": {
+   "markPx": "0.7517",
+   "midPx": "0.75082"
+  },
+  "#813751": {
+   "markPx": "0.2483",
+   "midPx": "0.24918"
+  },
+  "#883010": {
+   "markPx": "0.46163",
+   "midPx": "0.461335"
+  },
+  "#883011": {
+   "markPx": "0.53837",
+   "midPx": "0.538665"
+  },
+  "#894150": {
+   "markPx": "0.22533",
+   "midPx": "0.225285"
+  },
+  "#894151": {
+   "markPx": "0.77467",
+   "midPx": "0.774715"
+  },
+  "@107": {
+   "markPx": "69.531",
+   "midPx": "69.5305"
+  },
+  "@150": {
+   "markPx": "0.9999",
+   "midPx": "1.0"
+  },
+  "@166": {
+   "markPx": "0.9996",
+   "midPx": "0.999525"
+  },
+  "@207": {
+   "markPx": "69.666",
+   "midPx": "69.641"
+  },
+  "@230": {
+   "markPx": "0.99432",
+   "midPx": "0.99741"
+  },
+  "@232": {
+   "markPx": "63.129",
+   "midPx": null
+  },
+  "@255": {
+   "markPx": "69.506",
+   "midPx": "69.5615"
+  }
+ },
+ "portfolio": [
+  [
+   "day",
+   {
+    "accountValueHistory": [
+     [
+      1798386840078,
+      "3844.239319"
+     ],
+     [
+      1798393236319,
+      "3798.430913"
+     ]
+    ]
+   }
+  ],
+  [
+   "perpDay",
+   {
+    "accountValueHistory": [
+     [
+      1798386840078,
+      "0.0"
+     ],
+     [
+      1798393236319,
+      "0.0"
+     ]
+    ]
+   }
+  ]
+ ],
+ "expected": {
+  "computedTotal": 3798.43,
+  "portfolioTotal": "3798.430913",
+  "components": {
+   "spotTokens": 916.43,
+   "outcomes": 2882.0,
+   "perpAccountValueAllDexes": 0.0,
+   "vaults": 0,
+   "staking": 0.0,
+   "borrowLendNet": 0
+  }
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "code": 200,
+ "public_pools": [
+  {
+   "code": 0,
+   "account_index": 281474976622846,
+   "created_at": 1772688890,
+   "master_account_index": 716856,
+   "account_type": 2,
+   "name": "[ Systemic Strategies ] Peter Schiff's vault",
+   "l1_address": "0x2b804617c6f63c040377e95bb276811747006f4b",
+   "annual_percentage_yield": 41.28830634519568,
+   "sharpe_ratio": -0.6537252996189283,
+   "status": 0,
+   "operator_fee": "10.0000",
+   "total_asset_value": "577470.9732049998",
+   "total_spot_value": "0",
+   "total_perps_value": "577470.973205",
+   "total_shares": 1559321900,
+   "assets": [
+    {
+     "symbol": "USDC",
+     "asset_id": 3,
+     "balance": "0.000000",
+     "locked_balance": "0.000000",
+     "margin_mode": "disabled",
+     "margin_balance": "890463.795578845479",
+     "multiplier": "1.000000000000000000"
+    }
+   ]
+  }
+ ]
+}

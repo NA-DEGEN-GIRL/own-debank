@@ -1,0 +1,61 @@
+{
+ "code": 200,
+ "total": 1,
+ "accounts": [
+  {
+   "code": 0,
+   "account_type": 0,
+   "index": 429451,
+   "l1_address": "0x1fcf6Ed58c1dfe329c2765A7BE391991EA329C8E",
+   "cancel_all_time": 0,
+   "total_order_count": 0,
+   "total_isolated_order_count": 0,
+   "pending_order_count": 0,
+   "available_balance": "0.000000",
+   "status": 0,
+   "collateral": "-0.173925",
+   "transaction_time": 1791338477683417,
+   "account_trading_mode": 1,
+   "account_index": 429451,
+   "name": "",
+   "description": "",
+   "can_invite": true,
+   "referral_points_percentage": "",
+   "can_rfq": true,
+   "can_rfq_market_ids": [],
+   "agent_enabled": false,
+   "created_at": 0,
+   "metadata": {
+    "color": ""
+   },
+   "positions": [],
+   "bo_positions": [],
+   "assets": [
+    {
+     "symbol": "ETH",
+     "asset_id": 1,
+     "balance": "0.00000000",
+     "locked_balance": "0.00000000",
+     "margin_mode": "enabled",
+     "margin_balance": "0.000078312",
+     "multiplier": "1.000000000000000000"
+    },
+    {
+     "symbol": "USDC",
+     "asset_id": 3,
+     "balance": "0.000000",
+     "locked_balance": "0.000000",
+     "margin_mode": "enabled",
+     "margin_balance": "-0.173924609395",
+     "multiplier": "1.000000000000000000"
+    }
+   ],
+   "total_asset_value": "-0.173925",
+   "cross_asset_value": "-0.061316999999999997",
+   "cross_initial_margin_requirement": "0.000000",
+   "cross_maintenance_margin_requirement": "0.000000",
+   "shares": [],
+   "pending_unlocks": []
+  }
+ ]
+}

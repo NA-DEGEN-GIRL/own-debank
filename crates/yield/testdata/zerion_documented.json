@@ -1,0 +1,786 @@
+{
+ "links": {
+  "self": "https://api.zerion.io/v1/wallets/0x42b9df65b219b3dd36ff330a4dd8f327a6ada990/positions/"
+ },
+ "data": [
+  {
+   "type": "positions",
+   "id": "a",
+   "attributes": {
+    "parent": null,
+    "protocol": "Uniswap V2",
+    "protocol_module": "liquidity_pool",
+    "name": "Asset",
+    "group_id": "lp1",
+    "position_type": "deposit",
+    "quantity": {
+     "int": "12345678",
+     "decimals": 5,
+     "float": 0.05,
+     "numeric": "0.05"
+    },
+    "value": 80.0,
+    "price": 1600.0,
+    "changes": null,
+    "fungible_info": {
+     "name": "ETH",
+     "symbol": "ETH",
+     "icon": null,
+     "flags": {
+      "verified": true
+     },
+     "implementations": [
+      {
+       "chain_id": "ethereum",
+       "address": null,
+       "decimals": 18
+      },
+      {
+       "chain_id": "base",
+       "address": null,
+       "decimals": 18
+      }
+     ]
+    },
+    "flags": {
+     "displayable": true,
+     "is_trash": false
+    },
+    "updated_at": "2023-11-10T23:00:00Z",
+    "updated_at_block": 1,
+    "application_metadata": {
+     "name": "Uniswap V2",
+     "icon": {
+      "url": "https://cdn.zerion.io/x.png"
+     },
+     "url": "https://app.example.org/"
+    },
+    "receipt": {
+     "fungible_info": {
+      "name": "UNI-V2",
+      "symbol": "UNI-V2",
+      "icon": null,
+      "flags": {
+       "verified": true
+      },
+      "implementations": [
+       {
+        "chain_id": "ethereum",
+        "address": "0xb4e16d0168e52d35cacd2c6185b44281ec28c9dc",
+        "decimals": 18
+       }
+      ]
+     },
+     "quantity": {
+      "int": "1",
+      "decimals": 18,
+      "float": 1e-18,
+      "numeric": "0.000000000000000001"
+     }
+    }
+   },
+   "relationships": {
+    "chain": {
+     "links": {
+      "related": "https://api.zerion.io/v1/chains/ethereum"
+     },
+     "data": {
+      "type": "chains",
+      "id": "ethereum"
+     }
+    },
+    "fungible": {
+     "links": {
+      "related": "https://api.zerion.io/v1/fungibles/x"
+     },
+     "data": {
+      "type": "fungibles",
+      "id": "x"
+     }
+    },
+    "dapp": {
+     "data": {
+      "type": "dapps",
+      "id": "uniswap-v2"
+     }
+    }
+   }
+  },
+  {
+   "type": "positions",
+   "id": "b",
+   "attributes": {
+    "parent": null,
+    "protocol": "Uniswap V2",
+    "protocol_module": "liquidity_pool",
+    "name": "Asset",
+    "group_id": "lp1",
+    "position_type": "deposit",
+    "quantity": {
+     "int": "12345678",
+     "decimals": 5,
+     "float": 123.45678,
+     "numeric": "123.45678"
+    },
+    "value": 123.45678,
+    "price": 1.0,
+    "changes": null,
+    "fungible_info": {
+     "name": "USDC",
+     "symbol": "USDC",
+     "icon": null,
+     "flags": {
+      "verified": true
+     },
+     "implementations": [
+      {
+       "chain_id": "ethereum",
+       "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+       "decimals": 6
+      },
+      {
+       "chain_id": "base",
+       "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+       "decimals": 6
+      }
+     ]
+    },
+    "flags": {
+     "displayable": true,
+     "is_trash": false
+    },
+    "updated_at": "2023-11-10T23:00:00Z",
+    "updated_at_block": 1,
+    "application_metadata": {
+     "name": "Uniswap V2",
+     "icon": {
+      "url": "https://cdn.zerion.io/x.png"
+     },
+     "url": "https://app.example.org/"
+    },
+    "receipt": {
+     "fungible_info": {
+      "name": "UNI-V2",
+      "symbol": "UNI-V2",
+      "icon": null,
+      "flags": {
+       "verified": true
+      },
+      "implementations": [
+       {
+        "chain_id": "ethereum",
+        "address": "0xb4e16d0168e52d35cacd2c6185b44281ec28c9dc",
+        "decimals": 18
+       }
+      ]
+     },
+     "quantity": {
+      "int": "1",
+      "decimals": 18,
+      "float": 1e-18,
+      "numeric": "0.000000000000000001"
+     }
+    }
+   },
+   "relationships": {
+    "chain": {
+     "links": {
+      "related": "https://api.zerion.io/v1/chains/ethereum"
+     },
+     "data": {
+      "type": "chains",
+      "id": "ethereum"
+     }
+    },
+    "fungible": {
+     "links": {
+      "related": "https://api.zerion.io/v1/fungibles/x"
+     },
+     "data": {
+      "type": "fungibles",
+      "id": "x"
+     }
+    },
+    "dapp": {
+     "data": {
+      "type": "dapps",
+      "id": "uniswap-v2"
+     }
+    }
+   }
+  },
+  {
+   "type": "positions",
+   "id": "c",
+   "attributes": {
+    "parent": null,
+    "protocol": "Uniswap V2",
+    "protocol_module": "liquidity_pool",
+    "name": "Asset",
+    "group_id": "lp1",
+    "position_type": "reward",
+    "quantity": {
+     "int": "12345678",
+     "decimals": 5,
+     "float": 0.5,
+     "numeric": "0.5"
+    },
+    "value": 0.5,
+    "price": 1.0,
+    "changes": null,
+    "fungible_info": {
+     "name": "USDC",
+     "symbol": "USDC",
+     "icon": null,
+     "flags": {
+      "verified": true
+     },
+     "implementations": [
+      {
+       "chain_id": "ethereum",
+       "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+       "decimals": 6
+      },
+      {
+       "chain_id": "base",
+       "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+       "decimals": 6
+      }
+     ]
+    },
+    "flags": {
+     "displayable": true,
+     "is_trash": false
+    },
+    "updated_at": "2023-11-10T23:00:00Z",
+    "updated_at_block": 1,
+    "application_metadata": {
+     "name": "Uniswap V2",
+     "icon": {
+      "url": "https://cdn.zerion.io/x.png"
+     },
+     "url": "https://app.example.org/"
+    }
+   },
+   "relationships": {
+    "chain": {
+     "links": {
+      "related": "https://api.zerion.io/v1/chains/ethereum"
+     },
+     "data": {
+      "type": "chains",
+      "id": "ethereum"
+     }
+    },
+    "fungible": {
+     "links": {
+      "related": "https://api.zerion.io/v1/fungibles/x"
+     },
+     "data": {
+      "type": "fungibles",
+      "id": "x"
+     }
+    },
+    "dapp": {
+     "data": {
+      "type": "dapps",
+      "id": "uniswap-v2"
+     }
+    }
+   }
+  },
+  {
+   "type": "positions",
+   "id": "d",
+   "attributes": {
+    "parent": null,
+    "protocol": "AAVE",
+    "protocol_module": "lending",
+    "name": "Asset",
+    "group_id": "g2",
+    "position_type": "deposit",
+    "quantity": {
+     "int": "12345678",
+     "decimals": 5,
+     "float": 10.0,
+     "numeric": "10.0"
+    },
+    "value": 10.0,
+    "price": 1.0,
+    "changes": null,
+    "fungible_info": {
+     "name": "USDC",
+     "symbol": "USDC",
+     "icon": null,
+     "flags": {
+      "verified": true
+     },
+     "implementations": [
+      {
+       "chain_id": "ethereum",
+       "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+       "decimals": 6
+      },
+      {
+       "chain_id": "base",
+       "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+       "decimals": 6
+      }
+     ]
+    },
+    "flags": {
+     "displayable": true,
+     "is_trash": false
+    },
+    "updated_at": "2023-11-10T23:00:00Z",
+    "updated_at_block": 1,
+    "application_metadata": {
+     "name": "AAVE",
+     "icon": {
+      "url": "https://cdn.zerion.io/x.png"
+     },
+     "url": "https://app.example.org/"
+    }
+   },
+   "relationships": {
+    "chain": {
+     "links": {
+      "related": "https://api.zerion.io/v1/chains/ethereum"
+     },
+     "data": {
+      "type": "chains",
+      "id": "ethereum"
+     }
+    },
+    "fungible": {
+     "links": {
+      "related": "https://api.zerion.io/v1/fungibles/x"
+     },
+     "data": {
+      "type": "fungibles",
+      "id": "x"
+     }
+    },
+    "dapp": {
+     "data": {
+      "type": "dapps",
+      "id": "aave-v3"
+     }
+    }
+   }
+  },
+  {
+   "type": "positions",
+   "id": "e",
+   "attributes": {
+    "parent": null,
+    "protocol": "Some Vault",
+    "protocol_module": "yield",
+    "name": "Asset",
+    "group_id": "g3",
+    "position_type": "staked",
+    "quantity": {
+     "int": "12345678",
+     "decimals": 5,
+     "float": 1.0,
+     "numeric": "1.0"
+    },
+    "value": 1600.0,
+    "price": 1600.0,
+    "changes": null,
+    "fungible_info": {
+     "name": "ETH",
+     "symbol": "ETH",
+     "icon": null,
+     "flags": {
+      "verified": true
+     },
+     "implementations": [
+      {
+       "chain_id": "ethereum",
+       "address": null,
+       "decimals": 18
+      },
+      {
+       "chain_id": "base",
+       "address": null,
+       "decimals": 18
+      }
+     ]
+    },
+    "flags": {
+     "displayable": true,
+     "is_trash": false
+    },
+    "updated_at": "2023-11-10T23:00:00Z",
+    "updated_at_block": 1,
+    "application_metadata": {
+     "name": "Some Vault",
+     "icon": {
+      "url": "https://cdn.zerion.io/x.png"
+     },
+     "url": "https://app.example.org/"
+    },
+    "receipt": {
+     "fungible_info": {
+      "name": "stETH",
+      "symbol": "stETH",
+      "icon": null,
+      "flags": {
+       "verified": true
+      },
+      "implementations": [
+       {
+        "chain_id": "ethereum",
+        "address": "0xae7ab96520de3a18e5e111b5eaab095312d7fe84",
+        "decimals": 18
+       }
+      ]
+     },
+     "quantity": {
+      "int": "1",
+      "decimals": 18,
+      "float": 1e-18,
+      "numeric": "0.000000000000000001"
+     }
+    }
+   },
+   "relationships": {
+    "chain": {
+     "links": {
+      "related": "https://api.zerion.io/v1/chains/ethereum"
+     },
+     "data": {
+      "type": "chains",
+      "id": "ethereum"
+     }
+    },
+    "fungible": {
+     "links": {
+      "related": "https://api.zerion.io/v1/fungibles/x"
+     },
+     "data": {
+      "type": "fungibles",
+      "id": "x"
+     }
+    }
+   }
+  },
+  {
+   "type": "positions",
+   "id": "f",
+   "attributes": {
+    "parent": null,
+    "protocol": "Moonwell",
+    "protocol_module": "lending",
+    "name": "Asset",
+    "group_id": "loan1",
+    "position_type": "deposit",
+    "quantity": {
+     "int": "12345678",
+     "decimals": 5,
+     "float": 2.0,
+     "numeric": "2.0"
+    },
+    "value": 3200.0,
+    "price": 1600.0,
+    "changes": null,
+    "fungible_info": {
+     "name": "ETH",
+     "symbol": "ETH",
+     "icon": null,
+     "flags": {
+      "verified": true
+     },
+     "implementations": [
+      {
+       "chain_id": "ethereum",
+       "address": null,
+       "decimals": 18
+      },
+      {
+       "chain_id": "base",
+       "address": null,
+       "decimals": 18
+      }
+     ]
+    },
+    "flags": {
+     "displayable": true,
+     "is_trash": false
+    },
+    "updated_at": "2023-11-10T23:00:00Z",
+    "updated_at_block": 1,
+    "application_metadata": {
+     "name": "Moonwell",
+     "icon": {
+      "url": "https://cdn.zerion.io/x.png"
+     },
+     "url": "https://app.example.org/"
+    },
+    "health_factor": 1.85
+   },
+   "relationships": {
+    "chain": {
+     "links": {
+      "related": "https://api.zerion.io/v1/chains/base"
+     },
+     "data": {
+      "type": "chains",
+      "id": "base"
+     }
+    },
+    "fungible": {
+     "links": {
+      "related": "https://api.zerion.io/v1/fungibles/x"
+     },
+     "data": {
+      "type": "fungibles",
+      "id": "x"
+     }
+    },
+    "dapp": {
+     "data": {
+      "type": "dapps",
+      "id": "moonwell"
+     }
+    }
+   }
+  },
+  {
+   "type": "positions",
+   "id": "g",
+   "attributes": {
+    "parent": null,
+    "protocol": "Moonwell",
+    "protocol_module": "lending",
+    "name": "Asset",
+    "group_id": "loan1",
+    "position_type": "loan",
+    "quantity": {
+     "int": "12345678",
+     "decimals": 5,
+     "float": 100.0,
+     "numeric": "100.0"
+    },
+    "value": null,
+    "price": null,
+    "changes": null,
+    "fungible_info": {
+     "name": "USDC",
+     "symbol": "USDC",
+     "icon": null,
+     "flags": {
+      "verified": true
+     },
+     "implementations": [
+      {
+       "chain_id": "ethereum",
+       "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+       "decimals": 6
+      },
+      {
+       "chain_id": "base",
+       "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+       "decimals": 6
+      }
+     ]
+    },
+    "flags": {
+     "displayable": true,
+     "is_trash": false
+    },
+    "updated_at": "2023-11-10T23:00:00Z",
+    "updated_at_block": 1,
+    "application_metadata": {
+     "name": "Moonwell",
+     "icon": {
+      "url": "https://cdn.zerion.io/x.png"
+     },
+     "url": "https://app.example.org/"
+    },
+    "health_factor": 1.85
+   },
+   "relationships": {
+    "chain": {
+     "links": {
+      "related": "https://api.zerion.io/v1/chains/base"
+     },
+     "data": {
+      "type": "chains",
+      "id": "base"
+     }
+    },
+    "fungible": {
+     "links": {
+      "related": "https://api.zerion.io/v1/fungibles/x"
+     },
+     "data": {
+      "type": "fungibles",
+      "id": "x"
+     }
+    },
+    "dapp": {
+     "data": {
+      "type": "dapps",
+      "id": "moonwell"
+     }
+    }
+   }
+  },
+  {
+   "type": "positions",
+   "id": "h",
+   "attributes": {
+    "parent": null,
+    "protocol": "QuickSwap",
+    "protocol_module": "liquidity_pool",
+    "name": "Asset",
+    "group_id": "g5",
+    "position_type": "deposit",
+    "quantity": {
+     "int": "12345678",
+     "decimals": 5,
+     "float": 1.0,
+     "numeric": "1.0"
+    },
+    "value": 1.0,
+    "price": 1.0,
+    "changes": null,
+    "fungible_info": {
+     "name": "USDC",
+     "symbol": "USDC",
+     "icon": null,
+     "flags": {
+      "verified": true
+     },
+     "implementations": [
+      {
+       "chain_id": "ethereum",
+       "address": "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48",
+       "decimals": 6
+      },
+      {
+       "chain_id": "base",
+       "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+       "decimals": 6
+      }
+     ]
+    },
+    "flags": {
+     "displayable": true,
+     "is_trash": false
+    },
+    "updated_at": "2023-11-10T23:00:00Z",
+    "updated_at_block": 1,
+    "application_metadata": {
+     "name": "QuickSwap",
+     "icon": {
+      "url": "https://cdn.zerion.io/x.png"
+     },
+     "url": "https://app.example.org/"
+    }
+   },
+   "relationships": {
+    "chain": {
+     "links": {
+      "related": "https://api.zerion.io/v1/chains/polygon"
+     },
+     "data": {
+      "type": "chains",
+      "id": "polygon"
+     }
+    },
+    "fungible": {
+     "links": {
+      "related": "https://api.zerion.io/v1/fungibles/x"
+     },
+     "data": {
+      "type": "fungibles",
+      "id": "x"
+     }
+    },
+    "dapp": {
+     "data": {
+      "type": "dapps",
+      "id": "quickswap"
+     }
+    }
+   }
+  },
+  {
+   "type": "positions",
+   "id": "single",
+   "attributes": {
+    "parent": null,
+    "protocol": "Ubeswap",
+    "protocol_module": null,
+    "name": "Asset",
+    "position_type": null,
+    "quantity": {
+     "int": "12345678",
+     "decimals": 5,
+     "float": 3.0,
+     "numeric": "3.0"
+    },
+    "value": 0.30000000000000004,
+    "price": 0.1,
+    "changes": null,
+    "fungible_info": {
+     "name": "CELO",
+     "symbol": "CELO",
+     "icon": null,
+     "flags": {
+      "verified": true
+     },
+     "implementations": [
+      {
+       "chain_id": "celo",
+       "address": null,
+       "decimals": 18
+      }
+     ]
+    },
+    "flags": {
+     "displayable": false,
+     "is_trash": false
+    },
+    "updated_at": "2023-11-10T23:00:00Z",
+    "updated_at_block": 1,
+    "application_metadata": {
+     "name": "Ubeswap",
+     "icon": {
+      "url": "https://cdn.zerion.io/x.png"
+     },
+     "url": "https://app.example.org/"
+    }
+   },
+   "relationships": {
+    "chain": {
+     "links": {
+      "related": "https://api.zerion.io/v1/chains/celo"
+     },
+     "data": {
+      "type": "chains",
+      "id": "celo"
+     }
+    },
+    "fungible": {
+     "links": {
+      "related": "https://api.zerion.io/v1/fungibles/x"
+     },
+     "data": {
+      "type": "fungibles",
+      "id": "x"
+     }
+    },
+    "dapp": {
+     "data": {
+      "type": "dapps",
+      "id": "ubeswap"
+     }
+    }
+   }
+  }
+ ]
+}

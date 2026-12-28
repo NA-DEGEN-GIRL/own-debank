@@ -1,0 +1,80 @@
+{
+ "code": 200,
+ "total": 1,
+ "accounts": [
+  {
+   "code": 0,
+   "account_type": 0,
+   "index": 1198,
+   "l1_address": "0xC30D672580dcB30a08744B9020799e2b78125bc6",
+   "cancel_all_time": 0,
+   "total_order_count": 0,
+   "total_isolated_order_count": 0,
+   "pending_order_count": 0,
+   "available_balance": "41532.219950",
+   "status": 0,
+   "collateral": "41532.219950",
+   "transaction_time": 1789731050734925,
+   "account_trading_mode": 1,
+   "account_index": 1198,
+   "name": "",
+   "description": "",
+   "can_invite": true,
+   "referral_points_percentage": "",
+   "can_rfq": true,
+   "can_rfq_market_ids": [],
+   "agent_enabled": false,
+   "created_at": 0,
+   "metadata": {
+    "color": ""
+   },
+   "positions": [],
+   "bo_positions": [],
+   "assets": [
+    {
+     "symbol": "USDG",
+     "asset_id": 3,
+     "balance": "0.000000",
+     "locked_balance": "0.000000",
+     "margin_mode": "enabled",
+     "margin_balance": "41532.219950",
+     "multiplier": "1.000000000000000000"
+    },
+    {
+     "symbol": "PONS",
+     "asset_id": 29,
+     "balance": "0.01137327",
+     "locked_balance": "0.00000000",
+     "margin_mode": "disabled",
+     "margin_balance": "0.00000000",
+     "multiplier": "1.000000000000000000"
+    }
+   ],
+   "total_asset_value": "41532.21995",
+   "cross_asset_value": "41532.21995",
+   "cross_initial_margin_requirement": "0.000000",
+   "cross_maintenance_margin_requirement": "0.000000",
+   "shares": [
+    {
+     "public_pool_index": 281474976710654,
+     "shares_amount": 723815848,
+     "entry_usdc": "1063286.309087",
+     "principal_amount": "1063286.309087",
+     "entry_timestamp": 1787128413081
+    }
+   ],
+   "pending_unlocks": [],
+   "approved_integrators": [
+    {
+     "account_index": 18971,
+     "name": "Lighter",
+     "max_perps_taker_fee": 10000,
+     "max_perps_maker_fee": 10000,
+     "max_spot_taker_fee": 20000,
+     "max_spot_maker_fee": 20000,
+     "approval_expiry": 1819815583154
+    }
+   ]
+  }
+ ]
+}

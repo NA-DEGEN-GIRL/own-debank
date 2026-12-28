@@ -1,0 +1,24 @@
+[package]
+name = "own-debank-android"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[lib]
+# Also named in AndroidManifest.xml.
+name = "own_debank"
+crate-type = ["cdylib"]
+
+[features]
+mock = ["odb-ui/mock"]
+
+[target.'cfg(target_os = "android")'.dependencies]
+odb-engine.workspace = true
+odb-ui.workspace = true
+odb-wallet.workspace = true
+odb-hyperliquid.workspace = true
+odb-lighter.workspace = true
+odb-lending.workspace = true
+odb-liquidity.workspace = true
+odb-yield.workspace = true

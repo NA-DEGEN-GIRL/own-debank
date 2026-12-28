@@ -1,0 +1,67 @@
+[
+ [
+  0,
+  {
+   "borrowYearlyRate": "0.05",
+   "supplyYearlyRate": "0.0295732274",
+   "balance": "208194235.3142943084",
+   "utilization": "0.6571828308",
+   "oraclePx": "1.0",
+   "ltv": "0.0",
+   "totalSupplied": "607303510.0389994383",
+   "totalBorrowed": "399109439.9087485075"
+  }
+ ],
+ [
+  150,
+  {
+   "borrowYearlyRate": "0.05",
+   "supplyYearlyRate": "0.0",
+   "balance": "16523270.5668911096",
+   "utilization": "0.0",
+   "oraclePx": "69.586856",
+   "ltv": "0.65",
+   "totalSupplied": "16523270.5668911096",
+   "totalBorrowed": "0.0"
+  }
+ ],
+ [
+  197,
+  {
+   "borrowYearlyRate": "0.05",
+   "supplyYearlyRate": "0.0",
+   "balance": "4375.0287611843",
+   "utilization": "0.0",
+   "oraclePx": "49951.0",
+   "ltv": "0.5",
+   "totalSupplied": "4375.0287611843",
+   "totalBorrowed": "0.0"
+  }
+ ],
+ [
+  268,
+  {
+   "borrowYearlyRate": "0.05",
+   "supplyYearlyRate": "0.0169837937",
+   "balance": "1995668.91800789",
+   "utilization": "0.3774176388",
+   "oraclePx": "0.99955",
+   "ltv": "0.0",
+   "totalSupplied": "3205469.5327743399",
+   "totalBorrowed": "1209800.7422966"
+  }
+ ],
+ [
+  360,
+  {
+   "borrowYearlyRate": "0.05",
+   "supplyYearlyRate": "0.0058043",
+   "balance": "121374.93949588",
+   "utilization": "0.1289844436",
+   "oraclePx": "1.0",
+   "ltv": "0.0",
+   "totalSupplied": "139348.33232428",
+   "totalBorrowed": "17973.76711634"
+  }
+ ]
+]

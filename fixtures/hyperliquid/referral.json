@@ -1,0 +1,47 @@
+{
+ "referredBy": null,
+ "cumVlm": "10759656.6300000008",
+ "unclaimedRewards": "1968.10423204",
+ "claimedRewards": "0.0",
+ "builderRewards": "0.0",
+ "referrerState": null,
+ "rewardHistory": [],
+ "tokenToState": [
+  [
+   0,
+   {
+    "cumVlm": "10759656.6300000008",
+    "unclaimedRewards": "1968.10423204",
+    "claimedRewards": "0.0",
+    "builderRewards": "0.0"
+   }
+  ],
+  [
+   235,
+   {
+    "cumVlm": "36969.99",
+    "unclaimedRewards": "36.684618",
+    "claimedRewards": "0.0",
+    "builderRewards": "0.0"
+   }
+  ],
+  [
+   268,
+   {
+    "cumVlm": "215747.08",
+    "unclaimedRewards": "26.4488392",
+    "claimedRewards": "0.0",
+    "builderRewards": "0.0"
+   }
+  ],
+  [
+   360,
+   {
+    "cumVlm": "563456.29",
+    "unclaimedRewards": "20.40296526",
+    "claimedRewards": "0.0",
+    "builderRewards": "0.0"
+   }
+  ]
+ ]
+}

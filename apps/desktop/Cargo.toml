@@ -1,0 +1,26 @@
+[package]
+name = "own-debank-desktop"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "own-debank"
+path = "src/main.rs"
+
+[features]
+mock = ["odb-ui/mock"]
+
+[dependencies]
+odb-engine.workspace = true
+odb-ui.workspace = true
+odb-wallet.workspace = true
+odb-hyperliquid.workspace = true
+odb-lighter.workspace = true
+odb-lending.workspace = true
+odb-liquidity.workspace = true
+odb-yield.workspace = true
+
+[build-dependencies]
+embed-resource = "3.0"

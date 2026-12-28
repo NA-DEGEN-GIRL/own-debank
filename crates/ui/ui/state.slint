@@ -1,0 +1,114 @@
+import { Tone } from "theme.slint";
+
+export enum RowKind { hero, chips, empty, card, columns, section, token, perp, link, more, note, footer }
+export enum Page { none, accounts, sources, settings }
+
+export struct PerpCells { size: string, notional: string, entry: string, mark: string, liquidation: string, funding: string }
+
+/// One line of the main list. Every card is a run of rows, so the list stays virtual.
+export struct Row {
+    kind: RowKind,
+    /// Unique in the list; also tells `tap` what to do.
+    id: string,
+    title: string,
+    sub: string,
+    value: string,
+    amount: string,
+    price: string,
+    change: string,
+    note: string,
+    tag: string,
+    badge: string,
+    color: color,
+    tone: Tone,
+    change-tone: Tone,
+    note-tone: Tone,
+    tag-tone: Tone,
+    expanded: bool,
+    /// Last row of its card.
+    last: bool,
+    perp: PerpCells,
+}
+
+/// `label` is what is shown, `name` what the user typed.
+export struct AccountItem { address: string, sub: string, label: string, name: string, badge: string, color: color, enabled: bool, selected: bool }
+export struct ChainItem { id: int, name: string, value: string, on: bool }
+export struct SourceItem { title: string, sub: string, problem: string, tone: Tone }
+export struct TokenItem { id: string, title: string }
+
+/// Everything Rust fills in, and everything it is told.
+export global State {
+    in-out property <Page> page;
+    in-out property <int> tab;
+    in-out property <length> chips-x;
+    in-out property <bool> wide;
+    in property <bool> mobile;
+
+    in property <[Row]> rows;
+    in property <string> account-title;
+    in property <string> total;
+    in property <string> change;
+    in property <Tone> change-tone;
+    in property <string> updated;
+    in property <Tone> updated-tone;
+    in property <string> problem;
+    in property <string> history-span;
+    /// Bumped when the line must be drawn again.
+    in property <int> history-version;
+    in property <bool> has-history;
+    in property <bool> refreshing;
+    in property <float> progress;
+    in property <int> chain;
+
+    in property <[ChainItem]> chains;
+    in property <[AccountItem]> accounts;
+    in property <[SourceItem]> sources;
+
+    in property <bool> krw;
+    in property <string> quicknode-state;
+    in property <string> zerion-state;
+    in property <int> interval;
+    in property <int> hide-small;
+    in property <[ChainItem]> all-chains;
+    in property <[TokenItem]> tokens;
+    in property <string> version;
+
+    in-out property <string> new-address;
+    in-out property <string> new-label;
+    in-out property <string> new-quicknode;
+    in-out property <string> new-zerion;
+    in-out property <string> new-token;
+    in-out property <int> new-token-chain: 1;
+    in-out property <string> editing;
+    in-out property <string> edit-label;
+    in property <bool> adding;
+    in property <string> account-error;
+    in property <string> settings-error;
+
+    /// From Rust to itself, to get back onto the UI thread.
+    callback engine-changed();
+    callback settings-changed();
+
+    callback tap(string);
+    callback tab-selected();
+    callback select-account(string);
+    callback select-chain(int);
+    callback toggle-currency();
+    callback refresh();
+    callback focus-returned();
+    pure callback history-path(width: length, height: length, version: int) -> string;
+
+    /// Not available in the Android backend of Slint.
+    public function open-link(url: string) { Platform.open-url(url); }
+
+    callback add-account(string, string);
+    callback save-account(address: string, label: string, enabled: bool);
+    callback remove-account(string);
+    callback set-chain(int, bool);
+    callback save-quicknode(string);
+    callback save-zerion(string);
+    callback add-token(int, string);
+    callback remove-token(string);
+    callback set-interval(int);
+    callback set-hide-small(int);
+}

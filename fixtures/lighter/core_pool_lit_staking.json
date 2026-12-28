@@ -1,0 +1,33 @@
+{
+ "code": 200,
+ "public_pools": [
+  {
+   "code": 0,
+   "account_index": 281474976624800,
+   "created_at": 1768411784,
+   "master_account_index": 0,
+   "account_type": 4,
+   "name": "",
+   "l1_address": "0x0000000000000000000000000000000000000000",
+   "annual_percentage_yield": 66.53012380209994,
+   "sharpe_ratio": 0.8120803456656733,
+   "status": 0,
+   "operator_fee": "0.0000",
+   "total_asset_value": "0",
+   "total_spot_value": "270527940.456211",
+   "total_perps_value": "0",
+   "total_shares": 9582420440364,
+   "assets": [
+    {
+     "symbol": "LIT",
+     "asset_id": 2,
+     "balance": "101895912.10067390",
+     "locked_balance": "0.00000000",
+     "margin_mode": "disabled",
+     "margin_balance": "0.00000000",
+     "multiplier": "1.000000000000000000"
+    }
+   ]
+  }
+ ]
+}

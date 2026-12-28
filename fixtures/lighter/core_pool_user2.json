@@ -1,0 +1,33 @@
+{
+ "code": 200,
+ "public_pools": [
+  {
+   "code": 0,
+   "account_index": 281474976688087,
+   "created_at": 1758178783,
+   "master_account_index": 106757,
+   "account_type": 2,
+   "name": "Edge & Hedge (L/S Factors)",
+   "l1_address": "0x42623454883485FC818082DF6187f60ec980Af8c",
+   "annual_percentage_yield": 20.895864020923838,
+   "sharpe_ratio": 0.9330875728033179,
+   "status": 0,
+   "operator_fee": "20.0000",
+   "total_asset_value": "535241.6685909999",
+   "total_spot_value": "0",
+   "total_perps_value": "535241.668591",
+   "total_shares": 363699877,
+   "assets": [
+    {
+     "symbol": "USDC",
+     "asset_id": 3,
+     "balance": "0.000000",
+     "locked_balance": "0.000000",
+     "margin_mode": "disabled",
+     "margin_balance": "448278.232300341909",
+     "multiplier": "1.000000000000000000"
+    }
+   ]
+  }
+ ]
+}

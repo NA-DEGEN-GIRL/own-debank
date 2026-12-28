@@ -1,0 +1,23 @@
+{
+ "channel": "spotState",
+ "data": {
+  "user": "0x617eb09d7869de4ea8a9768c5c657ff7c2d80f97",
+  "spotState": {
+   "balances": [
+    {
+     "coin": "USDC",
+     "token": 0,
+     "total": "870136.4070551901",
+     "hold": "704960.6876470001",
+     "entryNtl": "0.0"
+    }
+   ],
+   "tokenToAvailableAfterMaintenance": [
+    [
+     0,
+     "652413.51860219"
+    ]
+   ]
+  }
+ }
+}

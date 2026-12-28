@@ -1,0 +1,287 @@
+{
+ "channel": "allDexsClearinghouseState",
+ "data": {
+  "user": "0x617eb09d7869de4ea8a9768c5c657ff7c2d80f97",
+  "clearinghouseStates": [
+   [
+    "",
+    {
+     "marginSummary": {
+      "accountValue": "551125.625612",
+      "totalNtlPos": "5451399.1990250004",
+      "totalRawUsd": "3968911.8844189998",
+      "totalMarginUsed": "556928.317453"
+     },
+     "crossMarginSummary": {
+      "accountValue": "551125.625612",
+      "totalNtlPos": "5451399.1990250004",
+      "totalRawUsd": "3968911.8844189998",
+      "totalMarginUsed": "556928.317453"
+     },
+     "crossMaintenanceMarginUsed": "189945.218718",
+     "withdrawable": "0.0",
+     "assetPositions": [
+      {
+       "type": "oneWay",
+       "position": {
+        "coin": "BTC",
+        "szi": "-46.10909",
+        "leverage": {
+         "type": "cross",
+         "value": 20
+        },
+        "entryPx": "55601.3",
+        "positionValue": "2300935.8091799999",
+        "unrealizedPnl": "262790.04328",
+        "returnOnEquity": "2.0500635279",
+        "liquidationPx": "63876.6637966025",
+        "marginUsed": "115046.790459",
+        "maxLeverage": 40,
+        "cumFunding": {
+         "allTime": "-12134.280602",
+         "sinceOpen": "-12134.280602",
+         "sinceChange": "-6008.148895"
+        }
+       }
+      }
+     ],
+     "time": 1798392835684
+    }
+   ],
+   [
+    "abcd",
+    {
+     "marginSummary": {
+      "accountValue": "0.0",
+      "totalNtlPos": "0.0",
+      "totalRawUsd": "0.0",
+      "totalMarginUsed": "0.0"
+     },
+     "crossMarginSummary": {
+      "accountValue": "0.0",
+      "totalNtlPos": "0.0",
+      "totalRawUsd": "0.0",
+      "totalMarginUsed": "0.0"
+     },
+     "crossMaintenanceMarginUsed": "0.0",
+     "withdrawable": "0.0",
+     "assetPositions": [],
+     "time": 1798392835684
+    }
+   ],
+   [
+    "cash",
+    {
+     "marginSummary": {
+      "accountValue": "0.0",
+      "totalNtlPos": "0.0",
+      "totalRawUsd": "0.0",
+      "totalMarginUsed": "0.0"
+     },
+     "crossMarginSummary": {
+      "accountValue": "0.0",
+      "totalNtlPos": "0.0",
+      "totalRawUsd": "0.0",
+      "totalMarginUsed": "0.0"
+     },
+     "crossMaintenanceMarginUsed": "0.0",
+     "withdrawable": "0.0",
+     "assetPositions": [],
+     "time": 1798392835684
+    }
+   ],
+   [
+    "flx",
+    {
+     "marginSummary": {
+      "accountValue": "0.0",
+      "totalNtlPos": "0.0",
+      "totalRawUsd": "0.0",
+      "totalMarginUsed": "0.0"
+     },
+     "crossMarginSummary": {
+      "accountValue": "0.0",
+      "totalNtlPos": "0.0",
+      "totalRawUsd": "0.0",
+      "totalMarginUsed": "0.0"
+     },
+     "crossMaintenanceMarginUsed": "0.0",
+     "withdrawable": "0.0",
+     "assetPositions": [],
+     "time": 1798392835684
+    }
+   ],
+   [
+    "hyna",
+    {
+     "marginSummary": {
+      "accountValue": "0.0",
+      "totalNtlPos": "0.0",
+      "totalRawUsd": "0.0",
+      "totalMarginUsed": "0.0"
+     },
+     "crossMarginSummary": {
+      "accountValue": "0.0",
+      "totalNtlPos": "0.0",
+      "totalRawUsd": "0.0",
+      "totalMarginUsed": "0.0"
+     },
+     "crossMaintenanceMarginUsed": "0.0",
+     "withdrawable": "0.0",
+     "assetPositions": [],
+     "time": 1798392835684
+    }
+   ],
+   [
+    "io",
+    {
+     "marginSummary": {
+      "accountValue": "0.0",
+      "totalNtlPos": "0.0",
+      "totalRawUsd": "0.0",
+      "totalMarginUsed": "0.0"
+     },
+     "crossMarginSummary": {
+      "accountValue": "0.0",
+      "totalNtlPos": "0.0",
+      "totalRawUsd": "0.0",
+      "totalMarginUsed": "0.0"
+     },
+     "crossMaintenanceMarginUsed": "0.0",
+     "withdrawable": "0.0",
+     "assetPositions": [],
+     "time": 1798392835684
+    }
+   ],
+   [
+    "km",
+    {
+     "marginSummary": {
+      "accountValue": "0.0",
+      "totalNtlPos": "0.0",
+      "totalRawUsd": "0.0",
+      "totalMarginUsed": "0.0"
+     },
+     "crossMarginSummary": {
+      "accountValue": "0.0",
+      "totalNtlPos": "0.0",
+      "totalRawUsd": "0.0",
+      "totalMarginUsed": "0.0"
+     },
+     "crossMaintenanceMarginUsed": "0.0",
+     "withdrawable": "0.0",
+     "assetPositions": [],
+     "time": 1798392835684
+    }
+   ],
+   [
+    "mkts",
+    {
+     "marginSummary": {
+      "accountValue": "0.0",
+      "totalNtlPos": "0.0",
+      "totalRawUsd": "0.0",
+      "totalMarginUsed": "0.0"
+     },
+     "crossMarginSummary": {
+      "accountValue": "0.0",
+      "totalNtlPos": "0.0",
+      "totalRawUsd": "0.0",
+      "totalMarginUsed": "0.0"
+     },
+     "crossMaintenanceMarginUsed": "0.0",
+     "withdrawable": "0.0",
+     "assetPositions": [],
+     "time": 1798392835684
+    }
+   ],
+   [
+    "para",
+    {
+     "marginSummary": {
+      "accountValue": "0.0",
+      "totalNtlPos": "0.0",
+      "totalRawUsd": "0.0",
+      "totalMarginUsed": "0.0"
+     },
+     "crossMarginSummary": {
+      "accountValue": "0.0",
+      "totalNtlPos": "0.0",
+      "totalRawUsd": "0.0",
+      "totalMarginUsed": "0.0"
+     },
+     "crossMaintenanceMarginUsed": "0.0",
+     "withdrawable": "0.0",
+     "assetPositions": [],
+     "time": 1798392835684
+    }
+   ],
+   [
+    "vntl",
+    {
+     "marginSummary": {
+      "accountValue": "0.0",
+      "totalNtlPos": "0.0",
+      "totalRawUsd": "0.0",
+      "totalMarginUsed": "0.0"
+     },
+     "crossMarginSummary": {
+      "accountValue": "0.0",
+      "totalNtlPos": "0.0",
+      "totalRawUsd": "0.0",
+      "totalMarginUsed": "0.0"
+     },
+     "crossMaintenanceMarginUsed": "0.0",
+     "withdrawable": "0.0",
+     "assetPositions": [],
+     "time": 1798392835684
+    }
+   ],
+   [
+    "xyz",
+    {
+     "marginSummary": {
+      "accountValue": "31720.206421",
+      "totalNtlPos": "298833.717",
+      "totalRawUsd": "330553.923421",
+      "totalMarginUsed": "32985.579735"
+     },
+     "crossMarginSummary": {
+      "accountValue": "9150.446686",
+      "totalNtlPos": "208316.4",
+      "totalRawUsd": "217466.846686",
+      "totalMarginUsed": "10415.82"
+     },
+     "crossMaintenanceMarginUsed": "5207.91",
+     "withdrawable": "0.0",
+     "assetPositions": [
+      {
+       "type": "oneWay",
+       "position": {
+        "coin": "xyz:SPCX",
+        "szi": "-1340.0",
+        "leverage": {
+         "type": "cross",
+         "value": 20
+        },
+        "entryPx": "144.1739",
+        "positionValue": "208316.4",
+        "unrealizedPnl": "-15123.3073",
+        "returnOnEquity": "-1.5656157359",
+        "liquidationPx": "630.4607416105",
+        "marginUsed": "10415.82",
+        "maxLeverage": 20,
+        "cumFunding": {
+         "allTime": "-318.101684",
+         "sinceOpen": "-318.101684",
+         "sinceChange": "-164.494552"
+        }
+       }
+      }
+     ],
+     "time": 1798392835684
+    }
+   ]
+  ]
+ }
+}

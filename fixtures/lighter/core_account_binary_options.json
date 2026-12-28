@@ -1,0 +1,113 @@
+{
+ "code": 200,
+ "total": 1,
+ "accounts": [
+  {
+   "code": 0,
+   "account_type": 0,
+   "index": 763239,
+   "l1_address": "0xa0B4ED5CCFC91Ef092636aA33807962FC3acE05c",
+   "cancel_all_time": 0,
+   "total_order_count": 0,
+   "total_isolated_order_count": 0,
+   "pending_order_count": 0,
+   "available_balance": "2186.958055",
+   "status": 1,
+   "collateral": "2186.958055",
+   "transaction_time": 1798393426940106,
+   "account_trading_mode": 1,
+   "account_index": 763239,
+   "name": "",
+   "description": "",
+   "can_invite": true,
+   "referral_points_percentage": "",
+   "can_rfq": true,
+   "can_rfq_market_ids": [],
+   "agent_enabled": false,
+   "created_at": 0,
+   "metadata": {
+    "color": ""
+   },
+   "positions": [],
+   "bo_positions": [
+    {
+     "market_id": 26084,
+     "entry_quote": "39.193800",
+     "avg_entry_price": "0.84",
+     "sign": 1,
+     "size": "46.6600"
+    },
+    {
+     "market_id": 26085,
+     "entry_quote": "6.140000",
+     "avg_entry_price": "0.31",
+     "sign": -1,
+     "size": "20.0000"
+    },
+    {
+     "market_id": 26094,
+     "entry_quote": "21.600000",
+     "avg_entry_price": "0.31",
+     "sign": -1,
+     "size": "70.0000"
+    },
+    {
+     "market_id": 26095,
+     "entry_quote": "48.700000",
+     "avg_entry_price": "0.32",
+     "sign": -1,
+     "size": "150.0000"
+    },
+    {
+     "market_id": 26218,
+     "entry_quote": "5.025000",
+     "avg_entry_price": "0.50",
+     "sign": 1,
+     "size": "10.0000"
+    },
+    {
+     "market_id": 26222,
+     "entry_quote": "1.850000",
+     "avg_entry_price": "0.37",
+     "sign": -1,
+     "size": "5.0000"
+    },
+    {
+     "market_id": 26223,
+     "entry_quote": "9.950000",
+     "avg_entry_price": "0.40",
+     "sign": -1,
+     "size": "25.0000"
+    }
+   ],
+   "assets": [
+    {
+     "symbol": "USDC",
+     "asset_id": 3,
+     "balance": "0.000000",
+     "locked_balance": "0.000000",
+     "margin_mode": "enabled",
+     "margin_balance": "2186.95805585",
+     "multiplier": "1.000000000000000000"
+    }
+   ],
+   "total_asset_value": "2319.416855",
+   "cross_asset_value": "2186.958055",
+   "cross_initial_margin_requirement": "0.000000",
+   "cross_maintenance_margin_requirement": "0.000000",
+   "shares": [],
+   "pending_unlocks": [],
+   "approved_integrators": [
+    {
+     "account_index": 281474976496476,
+     "name": "Lighter",
+     "max_perps_taker_fee": 1000,
+     "max_perps_maker_fee": 1000,
+     "max_spot_taker_fee": 10000,
+     "max_spot_maker_fee": 10000,
+     "approval_expiry": 1824272919905
+    }
+   ]
+  }
+ ]
+}

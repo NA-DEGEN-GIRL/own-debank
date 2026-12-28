@@ -1,0 +1,375 @@
+{
+ "_note": "Raw info responses captured 2026-12-28 (KST) within ~5 s of each other; spotAssetCtxs trimmed to held tokens and to markPx/midPx; portfolio trimmed to last 2 points; empty perp dexes dropped.",
+ "user": "0x0afe2b931a1f8b8772c22d07ad495c83df839465",
+ "userAbstraction": "disabled",
+ "spotClearinghouseState": {
+  "balances": [
+   {
+    "coin": "USDC",
+    "token": 0,
+    "total": "0.006152",
+    "hold": "0.0",
+    "entryNtl": "0.0"
+   },
+   {
+    "coin": "PILL",
+    "token": 45,
+    "total": "0.53953273",
+    "hold": "0.0",
+    "entryNtl": "0.00777308"
+   },
+   {
+    "coin": "LADY",
+    "token": 47,
+    "total": "4484.5398976",
+    "hold": "0.0",
+    "entryNtl": "510.5459607"
+   },
+   {
+    "coin": "MEOW",
+    "token": 61,
+    "total": "285.647657",
+    "hold": "0.0",
+    "entryNtl": "0.0164533"
+   },
+   {
+    "coin": "NEIRO",
+    "token": 78,
+    "total": "25.971938",
+    "hold": "0.0",
+    "entryNtl": "0.00262836"
+   },
+   {
+    "coin": "BERA",
+    "token": 80,
+    "total": "2.95128",
+    "hold": "0.0",
+    "entryNtl": "0.00291438"
+   },
+   {
+    "coin": "WOW",
+    "token": 98,
+    "total": "291.40588",
+    "hold": "0.0",
+    "entryNtl": "0.02914058"
+   },
+   {
+    "coin": "VAULT",
+    "token": 106,
+    "total": "11.51961604",
+    "hold": "0.0",
+    "entryNtl": "0.01151961"
+   },
+   {
+    "coin": "BUSSY",
+    "token": 125,
+    "total": "0.01227482",
+    "hold": "0.0",
+    "entryNtl": "0.02404636"
+   },
+   {
+    "coin": "MUNCH",
+    "token": 146,
+    "total": "1252.56644",
+    "hold": "0.0",
+    "entryNtl": "0.00463449"
+   },
+   {
+    "coin": "HYPE",
+    "token": 150,
+    "total": "1998.45693325",
+    "hold": "0.0",
+    "entryNtl": "137882.57931367"
+   },
+   {
+    "coin": "STAR",
+    "token": 154,
+    "total": "71.33577701",
+    "hold": "0.0",
+    "entryNtl": "0.00713357"
+   },
+   {
+    "coin": "FLASK",
+    "token": 162,
+    "total": "1031.56882946",
+    "hold": "0.0",
+    "entryNtl": "2012.75853"
+   },
+   {
+    "coin": "HYENA",
+    "token": 168,
+    "total": "487.16943163",
+    "hold": "0.0",
+    "entryNtl": "3238.779788"
+   },
+   {
+    "coin": "USOL",
+    "token": 254,
+    "total": "999.65202139",
+    "hold": "0.0",
+    "entryNtl": "95371.783848"
+   },
+   {
+    "coin": "USDT0",
+    "token": 268,
+    "total": "0.04585867",
+    "hold": "0.0",
+    "entryNtl": "0.04581546"
+   },
+   {
+    "coin": "LICKO",
+    "token": 307,
+    "total": "110.87568101",
+    "hold": "0.0",
+    "entryNtl": "0.00066525"
+   },
+   {
+    "coin": "USDH",
+    "token": 360,
+    "total": "0.01275757",
+    "hold": "0.0",
+    "entryNtl": "0.0127619"
+   },
+   {
+    "coin": "MAX",
+    "token": 734,
+    "total": "162909174.6412470043",
+    "hold": "0.0",
+    "entryNtl": "981.34918816"
+   }
+  ]
+ },
+ "clearinghouseState": {
+  "": {
+   "marginSummary": {
+    "accountValue": "74.81271",
+    "totalNtlPos": "0.0",
+    "totalRawUsd": "74.81271",
+    "totalMarginUsed": "0.0"
+   },
+   "crossMarginSummary": {
+    "accountValue": "74.81271",
+    "totalNtlPos": "0.0",
+    "totalRawUsd": "74.81271",
+    "totalMarginUsed": "0.0"
+   },
+   "crossMaintenanceMarginUsed": "0.0",
+   "withdrawable": "74.81271",
+   "assetPositions": [],
+   "time": 1798393310061
+  },
+  "xyz": {
+   "marginSummary": {
+    "accountValue": "58492.543435",
+    "totalNtlPos": "29240.49752",
+    "totalRawUsd": "29252.045915",
+    "totalMarginUsed": "29240.49752"
+   },
+   "crossMarginSummary": {
+    "accountValue": "58492.543435",
+    "totalNtlPos": "29240.49752",
+    "totalRawUsd": "29252.045915",
+    "totalMarginUsed": "29240.49752"
+   },
+   "crossMaintenanceMarginUsed": "1462.024876",
+   "withdrawable": "29252.045915",
+   "assetPositions": [
+    {
+     "type": "oneWay",
+     "position": {
+      "coin": "xyz:MU",
+      "szi": "38.636",
+      "leverage": {
+       "type": "cross",
+       "value": 1
+      },
+      "entryPx": "757.25",
+      "positionValue": "29240.49752",
+      "unrealizedPnl": "-16.61348",
+      "returnOnEquity": "-0.0005678442",
+      "liquidationPx": null,
+      "marginUsed": "29240.49752",
+      "maxLeverage": 10,
+      "cumFunding": {
+       "allTime": "56.032273",
+       "sinceOpen": "4.365434",
+       "sinceChange": "4.365434"
+      }
+     }
+    }
+   ],
+   "time": 1798393310149
+  }
+ },
+ "userVaultEquities": [
+  {
+   "vaultAddress": "0x654016a8c9fcf0c4cb7ed6078aba21f7f399f7b7",
+   "equity": "2963.081177",
+   "lockedUntilTimestamp": 1794975058621
+  },
+  {
+   "vaultAddress": "0xc179e03922afe8fa9533d3f896338b9fb87ce0c8",
+   "equity": "63.513285",
+   "lockedUntilTimestamp": 1794975070733
+  }
+ ],
+ "delegatorSummary": {
+  "delegated": "5745.61364222",
+  "undelegated": "0.0",
+  "totalPendingWithdrawal": "0.0",
+  "nPendingWithdrawals": 0
+ },
+ "borrowLendUserState": {
+  "tokenToState": [
+   [
+    0,
+    {
+     "borrow": {
+      "basis": "0.0",
+      "value": "0.0"
+     },
+     "supply": {
+      "basis": "56330.49828139",
+      "value": "56806.23677591"
+     }
+    }
+   ]
+  ],
+  "health": "healthy",
+  "healthFactor": null
+ },
+ "spotAssetCtxs": {
+  "@107": {
+   "markPx": "69.524",
+   "midPx": "69.5235"
+  },
+  "@109": {
+   "markPx": "0.00021",
+   "midPx": "0.0006045"
+  },
+  "@112": {
+   "markPx": "0.0004211",
+   "midPx": "0.0004217"
+  },
+  "@113": {
+   "markPx": "0.0001151",
+   "midPx": "0.0001637"
+  },
+  "@116": {
+   "markPx": "0.00001078",
+   "midPx": "0.00001079"
+  },
+  "@117": {
+   "markPx": "0.000574",
+   "midPx": "0.0009794"
+  },
+  "@124": {
+   "markPx": "0.005003",
+   "midPx": "0.007411"
+  },
+  "@125": {
+   "markPx": "0.002028",
+   "midPx": "0.003088"
+  },
+  "@127": {
+   "markPx": "0.019167",
+   "midPx": "0.019196"
+  },
+  "@134": {
+   "markPx": "0.000281",
+   "midPx": "0.000833"
+  },
+  "@150": {
+   "markPx": "0.9999",
+   "midPx": "1.0"
+  },
+  "@156": {
+   "markPx": "60.59",
+   "midPx": "60.589"
+  },
+  "@166": {
+   "markPx": "0.99955",
+   "midPx": "0.9995"
+  },
+  "@187": {
+   "markPx": "0.000014",
+   "midPx": "0.000035"
+  },
+  "@207": {
+   "markPx": "69.666",
+   "midPx": "69.674"
+  },
+  "@230": {
+   "markPx": "0.99433",
+   "midPx": "0.997415"
+  },
+  "@232": {
+   "markPx": "63.129",
+   "midPx": null
+  },
+  "@255": {
+   "markPx": "69.468",
+   "midPx": "69.5425"
+  },
+  "@39": {
+   "markPx": "0.000043",
+   "midPx": "0.00008"
+  },
+  "@42": {
+   "markPx": "0.000522",
+   "midPx": "0.000886"
+  },
+  "@591": {
+   "markPx": "0.0000001",
+   "midPx": null
+  },
+  "@82": {
+   "markPx": "0.039963",
+   "midPx": "0.040394"
+  }
+ },
+ "portfolio": [
+  [
+   "day",
+   {
+    "accountValueHistory": [
+     [
+      1798387560034,
+      "719065.582909"
+     ],
+     [
+      1798393311159,
+      "717493.106795"
+     ]
+    ]
+   }
+  ],
+  [
+   "perpDay",
+   {
+    "accountValueHistory": [
+     [
+      1798387560034,
+      "58678.857108"
+     ],
+     [
+      1798393311159,
+      "58567.356145"
+     ]
+    ]
+   }
+  ]
+ ],
+ "expected": {
+  "computedTotal": 717401.31,
+  "portfolioTotal": "717493.106795",
+  "components": {
+   "spotTokens": 199543.08,
+   "outcomes": 0,
+   "perpAccountValueAllDexes": 58567.36,
+   "vaults": 3026.59,
+   "staking": 399458.04,
+   "borrowLendNet": 56806.24
+  }
+ }
+}

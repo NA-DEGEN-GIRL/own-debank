@@ -1,0 +1,111 @@
+import { Button, LineEdit, ListView } from "std-widgets.slint";
+
+export struct Row { title: string, sub: string, value: string }
+
+export component App inherits Window {
+    in property <[Row]> rows;
+    in property <string> status;
+    in property <string> error;
+    in property <bool> loading;
+    in property <string> font;
+    property <int> selected: -1;
+    // `if` destroys its subtree, so page state that must survive navigation lives here.
+    property <string> address-text;
+    property <length> list-y;
+    callback refresh();
+    pure callback valid-address(string) -> bool;
+
+    title: "자산 보기 스파이크";
+    background: #0f1115;
+    default-font-family: root.font;
+    default-font-size: 14px;
+    preferred-width: 420px;
+    preferred-height: 760px;
+
+    // Everything sits in one FocusScope so an unhandled Back/Escape bubbles up to it.
+    forward-focus: scope;
+    scope := FocusScope {
+        x: root.safe-area-insets.left;
+        y: root.safe-area-insets.top;
+        width: root.width - root.safe-area-insets.left - root.safe-area-insets.right;
+        height: root.height - root.safe-area-insets.top - max(root.safe-area-insets.bottom, root.virtual-keyboard-size.height);
+        key-pressed(e) => {
+            if (root.selected >= 0 && (e.text == Key.Back || e.text == Key.Escape)) {
+                root.selected = -1;
+                return accept;
+            }
+            return reject; // rejected Back => the Android backend finishes the activity
+        }
+
+        if root.selected < 0: VerticalLayout {
+            padding: 14px;
+            spacing: 10px;
+            Text { text: "내 자산"; font-size: 24px; font-weight: 700; color: #f2f4f8; }
+            HorizontalLayout {
+                spacing: 8px;
+                address := LineEdit {
+                    placeholder-text: "0x 주소 붙여넣기";
+                    horizontal-stretch: 1;
+                    text <=> root.address-text;
+                    accepted => { scope.focus(); }
+                }
+                Button {
+                    text: "붙여넣기";
+                    clicked => { address.select-all(); address.paste(); }
+                }
+            }
+            Text {
+                text: address.text == "" ? "주소를 입력하세요"
+                    : root.valid-address(address.text) ? "올바른 주소입니다" : "주소 형식이 아닙니다";
+                color: address.text == "" ? #8b93a3 : root.valid-address(address.text) ? #3ddc97 : #ff6b6b;
+                font-size: 12px;
+            }
+            HorizontalLayout {
+                spacing: 8px;
+                Text {
+                    text: root.status;
+                    color: #c5cad6;
+                    vertical-alignment: center;
+                    horizontal-stretch: 1;
+                    overflow: elide;
+                }
+                Button {
+                    text: root.loading ? "조회 중" : "새로고침";
+                    enabled: !root.loading;
+                    clicked => { root.refresh(); }
+                }
+            }
+            if root.error != "": Text { text: root.error; color: #ffb454; font-size: 12px; wrap: word-wrap; }
+            ListView {
+                vertical-stretch: 1;
+                content-y <=> root.list-y;
+                for row[i] in root.rows: Rectangle {
+                    height: 60px;
+                    background: touch.pressed ? #1d212b : transparent;
+                    touch := TouchArea { clicked => { root.selected = i; scope.focus(); } }
+                    HorizontalLayout {
+                        padding: 10px;
+                        padding-right: 16px;
+                        spacing: 10px;
+                        VerticalLayout {
+                            horizontal-stretch: 1;
+                            alignment: center;
+                            Text { text: row.title; color: #f2f4f8; overflow: elide; }
+                            Text { text: row.sub; color: #8b93a3; font-size: 12px; overflow: elide; }
+                        }
+                        Text { text: row.value; color: #f2f4f8; vertical-alignment: center; }
+                    }
+                    Rectangle { y: parent.height - 1px; height: 1px; background: #1d212b; }
+                }
+            }
+        }
+        if root.selected >= 0: VerticalLayout {
+            padding: 14px;
+            spacing: 12px;
+            alignment: start;
+            Button { text: "뒤로"; clicked => { root.selected = -1; scope.focus(); } }
+            Text { text: root.rows[root.selected].title; font-size: 24px; color: #f2f4f8; }
+            Text { text: root.rows[root.selected].value; font-size: 18px; color: #3ddc97; }
+        }
+    }
+}

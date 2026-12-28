@@ -1,0 +1,26 @@
+[package]
+name = "odb-ui"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[features]
+# Sample portfolio instead of the real engine, for work on the UI.
+mock = []
+
+[dependencies]
+odb-core.workspace = true
+odb-engine.workspace = true
+slint = { version = "=1.19.1", default-features = false, features = ["std", "compat-1-2"] }
+
+[target.'cfg(windows)'.dependencies]
+slint = { version = "=1.19.1", default-features = false, features = ["backend-winit", "renderer-software", "software-renderer-path", "accessibility"] }
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security", "Win32_System_LibraryLoader", "Win32_System_Threading", "Win32_UI_WindowsAndMessaging"] }
+
+[target.'cfg(target_os = "android")'.dependencies]
+slint = { version = "=1.19.1", default-features = false, features = ["backend-android-activity-06"] }
+jni = "0.22"
+
+[build-dependencies]
+slint-build = "=1.19.1"
