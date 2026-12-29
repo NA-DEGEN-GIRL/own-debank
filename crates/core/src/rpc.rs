@@ -1,6 +1,10 @@
 use crate::{Address, Error, Result, U256, abi::{Call, Data, hex, unhex}, chains, http::Http, now};
 use serde_json::{Value, json};
-use std::{collections::HashMap, sync::{Arc, atomic::{AtomicU64, Ordering}}};
+use std::{
+    collections::HashMap,
+    sync::{Arc, Mutex, MutexGuard, atomic::{AtomicU64, Ordering}},
+    time::{Duration, Instant},
+};
 
 pub const MULTICALL3: &str = "0xcA11bde05977b3631167028862bE2a173976CA11";
 
@@ -8,6 +12,8 @@ pub const MULTICALL3: &str = "0xcA11bde05977b3631167028862bE2a173976CA11";
 const GOOD: u64 = u64::MAX;
 const WRONG_CHAIN: u64 = u64::MAX - 1;
 const RECHECK: u64 = 60;
+/// All sources ask for the latest block of the same chains within moments.
+const BLOCK_AGE: Duration = Duration::from_secs(3);
 
 struct Endpoint {
     url: String,
@@ -18,6 +24,7 @@ struct Endpoint {
 pub struct RpcPool {
     http: Arc<Http>,
     chains: HashMap<u64, Vec<Endpoint>>,
+    blocks: Mutex<HashMap<u64, (Instant, u64)>>,
 }
 
 #[derive(Clone)]
@@ -39,7 +46,7 @@ impl RpcPool {
             let public = c.rpcs.iter().map(|u| Endpoint { url: (*u).into(), state: AtomicU64::new(GOOD) });
             (c.id, mine.chain(public).collect())
         });
-        Self { http, chains: chains.collect() }
+        Self { http, chains: chains.collect(), blocks: Mutex::default() }
     }
 
     fn usable(&self, chain: u64, e: &Endpoint) -> bool {
@@ -64,7 +71,7 @@ impl RpcPool {
     fn post(&self, url: &str, calls: &[(&str, Value)]) -> Result<Vec<Result<Value>>> {
         let one = |i: usize| json!({"jsonrpc":"2.0","id":i,"method":calls[i].0,"params":calls[i].1});
         let body = if calls.len() == 1 { one(0) } else { Value::Array((0..calls.len()).map(one).collect()) };
-        let bytes = self.http.post_once(url, &serde_json::to_vec(&body)?)?;
+        let bytes = self.http.post_once(url, &serde_json::to_vec(&body)?, calls.len() as f64)?;
         let v: Value = serde_json::from_slice(&bytes)?;
         let err = |e: &Value| Error::Rpc {
             code: e["code"].as_i64().unwrap_or(0),
@@ -130,9 +137,23 @@ impl RpcPool {
         partial.ok_or(last)
     }
 
+    /// The latest block, or the one of a few seconds ago.
     pub fn block_number(&self, chain: u64) -> Result<u64> {
+        if let Some((_, block)) = self.blocks().get(&chain).filter(|b| b.0.elapsed() < BLOCK_AGE) {
+            return Ok(*block);
+        }
+        let asked = Instant::now();
         let v = self.call(chain, "eth_blockNumber", json!([]))?;
-        u64::from_str_radix(v.as_str().unwrap_or("").trim_start_matches("0x"), 16).map_err(Error::decode)
+        let block = u64::from_str_radix(v.as_str().unwrap_or("").trim_start_matches("0x"), 16).map_err(Error::decode)?;
+        self.blocks().insert(chain, (asked, block));
+        Ok(block)
+    }
+    /// After a node did not know the block.
+    pub fn forget_block(&self, chain: u64) {
+        self.blocks().remove(&chain);
+    }
+    fn blocks(&self) -> MutexGuard<'_, HashMap<u64, (Instant, u64)>> {
+        self.blocks.lock().unwrap_or_else(|e| e.into_inner())
     }
 
     /// `block`: "latest" or a hex number.
@@ -254,8 +275,19 @@ mod tests {
         let split = node(r#"{"jsonrpc":"2.0","id":0,"error":{"code":-32000,"message":"out of gas"}}"#);
         let busy = node(r#"{"jsonrpc":"2.0","id":0,"error":{"code":-32005,"message":"rate limit"}}"#);
         let eps = [split, busy].map(|url| Endpoint { url, state: AtomicU64::new(GOOD) });
-        let p = RpcPool { http: Arc::new(Http::new()), chains: [(1, eps.into())].into() };
+        let p = RpcPool { http: Arc::new(Http::new()), chains: [(1, eps.into())].into(), blocks: Mutex::default() };
         assert!(p.call(1, "eth_call", json!([])).unwrap_err().wants_split());
+    }
+
+    #[test]
+    fn the_latest_block_is_shared_for_a_moment() {
+        let eps = vec![Endpoint { url: node(r#"{"jsonrpc":"2.0","id":0,"result":"0x10"}"#), state: AtomicU64::new(GOOD) }];
+        let mut p = RpcPool { http: Arc::new(Http::new()), chains: [(1, eps)].into(), blocks: Mutex::default() };
+        assert_eq!(p.block_number(1).unwrap(), 16);
+        p.chains.clear();
+        assert_eq!(p.block_number(1).unwrap(), 16);
+        p.forget_block(1);
+        assert!(p.block_number(1).is_err());
     }
 
     #[test]

@@ -116,11 +116,8 @@ impl Wallet {
     /// `Err` when nothing at all was read.
     fn read(&self, ctx: &Ctx, account: Address, tokens: &[Address], warnings: &mut Vec<String>) -> Result<Read> {
         let chain = self.chain.id;
-        let head = [("eth_blockNumber", json!([])), ("eth_getBalance", json!([account, "latest"]))];
-        let mut head = ctx.rpc.batch(chain, &head)?;
-        let native = head.remove(1).and_then(|v| quantity(&v));
-        let block = head.remove(0).ok().and_then(|v| Some(v.as_str()?.to_owned()));
-        let block = block.as_deref().unwrap_or("latest");
+        let block = format!("0x{:x}", ctx.rpc.block_number(chain)?);
+        let native = ctx.rpc.call(chain, "eth_getBalance", json!([account, "latest"])).and_then(|v| quantity(&v));
 
         let mut read = Read { native: native.as_ref().ok().copied(), tokens: Vec::new(), missed: Vec::new() };
         let mut error = None;
@@ -128,7 +125,7 @@ impl Wallet {
             // After a connection failure or rate limit the rest would only add waiting.
             let result = match &error {
                 Some(e) if matches!(e, Error::Network(_)) || e.is_rate_limit() => Err(e.clone()),
-                _ => scan(&ctx.rpc, chain, account, part, block),
+                _ => scan(&ctx.rpc, chain, account, part, &block),
             };
             match result {
                 Ok(f) => read.tokens.extend(f),

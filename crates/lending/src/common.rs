@@ -117,7 +117,10 @@ pub fn by_chain(
         let once = || read(&Reader::latest(ctx, chain)?);
         let result = match once() {
             // A lagging node may not know the pinned block yet: once more with a new one.
-            Err(e @ Error::Rpc { .. }) if !e.is_rate_limit() => once(),
+            Err(e @ Error::Rpc { .. }) if !e.is_rate_limit() => {
+                ctx.rpc.forget_block(chain);
+                once()
+            }
             r => r,
         };
         Outcome { id: format!("{source}:{chain}"), label: chain_name(chain).into(), result }

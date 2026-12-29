@@ -330,6 +330,25 @@ fn concurrency_dedup_and_coalescing() {
 }
 
 #[test]
+fn a_paid_rpc_reads_more_at_once_but_other_services_do_not() {
+    let dir = Dir::new();
+    let slow = |_: &Ctx, _: Address, _: Option<&Snapshot>| {
+        sleep(Duration::from_millis(60));
+        Ok(wallet(1.0))
+    };
+    let (chain, venue, api) = (Mock::new("wallet-1", slow), Mock::new("lighter", slow), Mock::new("fluid", slow));
+    let e = engine(&dir, &[&chain, &venue, &api]);
+    e.edit_settings(|s| {
+        s.quicknode_url = "https://a.quiknode.pro/KEY/".into();
+        s.accounts = (1..=9).map(|i| Account { address: Address([i; 20]), label: String::new(), enabled: true }).collect();
+    })
+    .unwrap();
+    settle(&e);
+    assert_eq!([&chain, &venue, &api].map(|s| s.calls()), [9; 3]);
+    assert_eq!([&chain, &venue, &api].map(|s| s.max_running.load(SeqCst)), [3, 2, 2]);
+}
+
+#[test]
 fn rate_limit_is_retried() {
     let dir = Dir::new();
     let n = AtomicUsize::new(0);

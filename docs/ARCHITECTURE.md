@@ -25,3 +25,4 @@ No web view, async runtime, database or background service. Read-only: addresses
 6. Each adapter reads all of its sub-calls at one block where the RPC allows it.
 7. Permissionless markets contain fake tokens: a holding without a trusted price is shown but not added. A priced debt always counts, and a section with an untrusted leg is never below zero. A price is untrusted when the holding could not be sold: more than half of the deepest pool (wallet), or far more than the bids and a day's volume (Hyperliquid spot).
 8. UI text is Korean.
+9. With a QuickNode URL the engine runs 12 fetches at once instead of 6. All QuickNode hosts share one budget (`http.rs`). Exchanges and other APIs are not read any faster.

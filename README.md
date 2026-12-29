@@ -61,6 +61,7 @@ Rust 타깃 `aarch64-linux-android`가 필요합니다. Gradle은 쓰지 않습�
 
 - **QuickNode 주소**: `https://이름.quiknode.pro/토큰/` 형식의 주소 하나를 넣으면 나머지 체인의 주소를 만들어 공개 RPC보다 먼저 씁니다.
   다른 체인까지 쓰려면 QuickNode에서 그 엔드포인트의 Multichain을 켜야 합니다. 실패한 체인은 공개 RPC로 넘어갑니다.
+  QuickNode를 쓰면 한 번에 더 많이 조회합니다. 모든 체인을 합쳐 초당 80건을 넘지 않으며, 요금제 한도에 걸리면(429) 스스로 속도를 낮춥니다.
 - **Zerion 키**: 이 앱이 직접 읽지 않는 프로토콜의 포지션을 보완합니다. 실제 키로 시험하지는 못했습니다.
 
 ### 데이터와 개인정보
@@ -141,6 +142,7 @@ The app works with both left empty.
 
 - **QuickNode URL**: enter one URL of the form `https://name.quiknode.pro/token/`. The app derives the URLs of the other chains from it and tries them before public RPCs.
   Other chains need Multichain turned on for that endpoint in QuickNode. Chains that fail fall back to public RPCs.
+  With QuickNode the app reads more at once: up to 80 requests per second over all chains, less when the plan's limit is hit (429).
 - **Zerion key**: adds positions in protocols the app does not read itself. This has not been tested with a real key.
 
 ### Data and privacy

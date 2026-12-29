@@ -12,9 +12,6 @@ pub enum Job {
     Fetch { key: Key, attempt: usize },
 }
 
-/// One throttled host must not occupy every worker.
-const PER_SOURCE: usize = 2;
-
 pub enum Pick {
     Run(Job),
     /// Only delayed jobs are left.
@@ -39,10 +36,11 @@ impl Queue {
     pub fn push(&mut self, job: Job, rank: (u8, u64), delay: Duration) {
         self.items.push(Item { job, rank, ready: Instant::now() + delay });
     }
-    pub fn pick(&mut self) -> Pick {
+    /// `most`: how many fetches of a source may run at once. One throttled host must not occupy every worker.
+    pub fn pick(&mut self, most: impl Fn(usize) -> usize) -> Pick {
         let now = Instant::now();
         let free = |j: &Job| match j {
-            Job::Fetch { key, .. } => self.running.iter().filter(|s| **s == key.1).count() < PER_SOURCE,
+            Job::Fetch { key, .. } => self.running.iter().filter(|s| **s == key.1).count() < most(key.1),
             _ => true,
         };
         let best = self.items.iter().enumerate().filter(|(_, i)| i.ready <= now && free(&i.job)).min_by_key(|(n, i)| (i.rank, *n));

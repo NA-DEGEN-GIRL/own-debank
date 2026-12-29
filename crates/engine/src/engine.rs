@@ -29,7 +29,9 @@ pub struct Deps {
     pub on_change: Arc<dyn Fn() + Send + Sync>,
 }
 
-const MAX_WORKERS: usize = 6;
+/// Fetches at once, in all and per source. A paid RPC takes more than the free ones; other services do not.
+const WORKERS: (usize, usize) = (6, 2);
+const FAST_WORKERS: (usize, usize) = (12, 3);
 /// Reserved, not committed. Room for TLS and JSON parsing in debug builds.
 const STACK: usize = 1024 * 1024;
 const NOTIFY_WINDOW: Duration = Duration::from_millis(50);
@@ -429,7 +431,7 @@ impl Engine {
             return;
         }
         s.queue.push(Job::Notify, (0, 0), Duration::ZERO);
-        for _ in 0..s.queue.len().min(MAX_WORKERS - s.workers) {
+        for _ in 0..s.queue.len().min(s.workers().0.saturating_sub(s.workers)) {
             let me = self.clone();
             if thread::Builder::new().name("odb-worker".into()).stack_size(STACK).spawn(move || me.work()).is_err() {
                 break;
@@ -454,7 +456,8 @@ impl Engine {
     fn next_job(&self) -> Option<Job> {
         let mut s = guard(&self.state);
         while !s.stopped {
-            match s.queue.pick() {
+            let per_source = s.workers().1;
+            match s.queue.pick(|i| if has_own_api(self.deps.sources[i].id()) { WORKERS.1 } else { per_source }) {
                 Pick::Run(job) => return Some(job),
                 Pick::Wait(d) if !s.waiting => {
                     s.waiting = true;
@@ -658,6 +661,9 @@ impl State {
     fn snapshot(&self, k: Key) -> Option<&Arc<Snapshot>> {
         self.entries.get(&k)?.snapshot.as_ref()
     }
+    fn workers(&self) -> (usize, usize) {
+        if self.settings.quicknode_url.is_empty() { WORKERS } else { FAST_WORKERS }
+    }
     fn busy(&self) -> bool {
         !self.pending.is_empty() || self.price_phase != PricePhase::Idle
     }
@@ -711,6 +717,10 @@ impl State {
 /// Fast exchanges with their own balances: shown first, and independent of chain settings.
 fn is_venue(id: &str) -> bool {
     ["hyperliquid", "lighter", "arcus"].iter().any(|v| id.starts_with(v))
+}
+/// Mostly read from a service of its own instead of an RPC.
+fn has_own_api(id: &str) -> bool {
+    is_venue(id) || ["fluid", "euler", "morpho", "merkl", "zerion"].contains(&id)
 }
 fn build_ctx(http: &Arc<Http>, store: &Store, s: &Settings, derive: UrlDeriver) -> Ctx {
     Ctx {
