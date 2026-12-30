@@ -37,6 +37,8 @@ pub struct Folds {
     show_small: bool,
     /// Tokens whose accounts are listed.
     tokens: HashSet<String>,
+    /// Of those, the ones that also list the accounts with next to nothing.
+    all_accounts: HashSet<String>,
 }
 
 pub enum Action {
@@ -58,6 +60,12 @@ impl Folds {
             Some(("token", t)) => {
                 if !self.tokens.remove(t) {
                     self.tokens.insert(t.to_owned());
+                }
+                Action::Changed
+            }
+            Some(("rest", t)) => {
+                if !self.all_accounts.remove(t) {
+                    self.all_accounts.insert(t.to_owned());
                 }
                 Action::Changed
             }
@@ -281,7 +289,12 @@ impl Context<'_> {
         if !expanded {
             return;
         }
-        out.extend(h.parts.iter().enumerate().map(|(i, (account, amount, usd))| {
+        // The total is worth showing, so an account with next to nothing is only noise. With no account above
+        // the limit all are listed: they are what makes up the total. Unknown values are never small.
+        let small = |usd: Option<f64>| !h.row.excluded && usd.is_some_and(|u| u < self.hide_small);
+        let (rest, main): (Vec<_>, Vec<_>) = h.parts.iter().enumerate().partition(|(_, p)| small(p.2));
+        let (main, rest) = if main.is_empty() { (rest, main) } else { (main, rest) };
+        let part = |(i, (account, amount, usd)): (usize, &(String, f64, Option<f64>))| {
             let (value, tone) = self.value(&RowView { usd: *usd, ..h.row.clone() });
             Row {
                 kind: RowKind::Part,
@@ -292,7 +305,22 @@ impl Context<'_> {
                 tone,
                 ..Default::default()
             }
-        }));
+        };
+        out.extend(main.into_iter().map(part));
+        if !rest.is_empty() {
+            let all = self.folds.all_accounts.contains(&token.to_string());
+            let sum = rest.iter().filter_map(|(_, p)| p.2).sum();
+            let verb = if all { "접기" } else { "보기" };
+            out.push(Row {
+                kind: RowKind::Rest,
+                id: format!("rest:{token}").into(),
+                title: format!("소액 계정 {}개 ({}) {verb}", rest.len(), self.money.value(sum)).into(),
+                ..Default::default()
+            });
+            if all {
+                out.extend(rest.into_iter().map(part));
+            }
+        }
         if !link.contract.is_empty() {
             out.push(link);
         }
@@ -651,5 +679,32 @@ mod tests {
         assert!(r.iter().all(|r| r.kind != RowKind::Contract) && r[r.len() - 2].last);
         // One account alone has nothing to open.
         assert!(!find(&rows(vec![group(WALLET, vec![one(1)])], &folds, Tab::Wallet), "ETH").foldable);
+    }
+
+    #[test]
+    fn accounts_with_next_to_nothing_are_folded() {
+        let token = TokenRef::native(1);
+        let id = format!("token:{}", token);
+        // What is listed below the opened token, for the value each account holds. The limit is $1.
+        let list = |usd: &[Option<f64>], folds: &Folds| -> Vec<String> {
+            let sections = usd.iter().enumerate().map(|(i, usd)| {
+                let r = RowView { token: Some(token), amount: usd.unwrap_or(1.0), ..row("ETH", Role::Asset, *usd) };
+                SectionView { account: Address([i as u8; 20]), account_label: format!("계정 {i}"), ..section(Kind::Wallet, vec![r]) }
+            });
+            let r = rows(vec![group(WALLET, sections.collect())], folds, Tab::Wallet);
+            r.iter().filter(|r| matches!(r.kind, RowKind::Part | RowKind::Rest)).map(|r| r.title.to_string()).collect()
+        };
+        let mut folds = Folds::default();
+        folds.tap(Tab::Wallet, &id);
+        let mixed = [Some(0.25), Some(50.0), Some(0.5), Some(1.0)];
+        assert_eq!(list(&mixed, &folds), ["계정 1", "계정 3", "소액 계정 2개 ($0.75) 보기"]);
+        // Together above the limit, each below it.
+        assert_eq!(list(&[Some(0.6), Some(0.7)], &folds), ["계정 1", "계정 0"]);
+        assert_eq!(list(&[Some(5.0), Some(6.0)], &folds), ["계정 1", "계정 0"]);
+        folds.tap(Tab::Wallet, &id.replace("token:", "rest:"));
+        assert_eq!(list(&mixed, &folds), ["계정 1", "계정 3", "소액 계정 2개 ($0.75) 접기", "계정 2", "계정 0"]);
+        // Without a trusted price nothing is called small. Such tokens are listed after another tap.
+        folds.tap(Tab::Wallet, "small:tokens");
+        assert_eq!(list(&[None, None], &folds), ["계정 0", "계정 1"]);
     }
 }

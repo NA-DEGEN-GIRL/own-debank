@@ -30,6 +30,8 @@ impl Mock {
             accounts: vec![
                 account("0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045", "주 지갑"),
                 account("0x000000000000000000000000000000000000dEaD", ""),
+                account("0x0000000000000000000000000000000000000001", "거의 빈 지갑"),
+                account("0x0000000000000000000000000000000000000002", ""),
             ],
             quicknode_url: "https://sample.quiknode.pro/not-a-real-key".into(),
             custom_tokens: vec![TokenRef::new(8453, addr("0x4200000000000000000000000000000000000006"))],
@@ -98,12 +100,21 @@ impl Backend for Mock {
         let settings = self.settings();
         let read = *self.read.lock().unwrap_or_else(|e| e.into_inner());
         let mut groups = Vec::new();
-        for a in settings.accounts.iter().filter(|a| a.enabled && f.account.is_none_or(|x| x == a.address)) {
-            // The first account has everything, the others only a wallet.
-            let full = a.address == settings.accounts[0].address;
-            for g in sample(a, read, self.round.load(Ordering::Relaxed)) {
+        for (i, a) in settings.accounts.iter().enumerate().filter(|(_, a)| a.enabled && f.account.is_none_or(|x| x == a.address)) {
+            // The first account has everything, the others only a wallet. From the third on it is nearly empty.
+            let full = i == 0;
+            for mut g in sample(a, read, self.round.load(Ordering::Relaxed)) {
                 if g.id != "wallet" && !full {
                     continue;
+                }
+                if i > 1 {
+                    for s in &mut g.sections {
+                        s.usd *= 1e-6;
+                        for r in &mut s.rows {
+                            r.amount *= 1e-6;
+                            r.usd = r.usd.map(|u| u * 1e-6);
+                        }
+                    }
                 }
                 match groups.iter_mut().find(|x: &&mut GroupView| x.id == g.id) {
                     Some(x) => x.sections.extend(g.sections),

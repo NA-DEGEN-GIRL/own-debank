@@ -266,7 +266,7 @@ export component RowView {
     property <bool> table: self.width >= 680px;
     property <bool> in-card: item.kind != RowKind.hero && item.kind != RowKind.chips && item.kind != RowKind.empty && item.kind != RowKind.footer;
     property <bool> clickable: item.kind == RowKind.card || item.kind == RowKind.link || item.kind == RowKind.more
-        || item.kind == RowKind.token || item.kind == RowKind.contract;
+        || item.kind == RowKind.token || item.kind == RowKind.rest || item.kind == RowKind.contract;
     function activate() {
         if item.kind == RowKind.contract || (item.kind == RowKind.token && !item.foldable) {
             State.token = item;
@@ -287,7 +287,7 @@ export component RowView {
         : item.kind == RowKind.section ? 46px
         : item.kind == RowKind.token ? 56px
         : item.kind == RowKind.part ? 34px
-        : item.kind == RowKind.contract ? 44px
+        : item.kind == RowKind.rest || item.kind == RowKind.contract ? 44px
         : item.kind == RowKind.perp ? (root.table ? 82px : 122px)
         : item.kind == RowKind.link ? 46px
         : item.kind == RowKind.more ? 56px
@@ -355,10 +355,10 @@ export component RowView {
             if item.kind == RowKind.section: SectionRow { item: item; }
             if item.kind == RowKind.token: TokenRow { item: item; wide: root.table; }
             if item.kind == RowKind.part: PartRow { item: item; wide: root.table; }
-            if item.kind == RowKind.contract: Text {
+            if item.kind == RowKind.rest || item.kind == RowKind.contract: Text {
                 x: 30px;
                 width: parent.width - 44px;
-                text: "컨트랙트 주소 " + item.sub;
+                text: item.kind == RowKind.rest ? item.title : "컨트랙트 주소 " + item.sub;
                 color: Theme.accent;
                 font-size: 13px;
                 overflow: elide;
